@@ -6,7 +6,7 @@ Keep the original export private. The repository version removes the prefilled s
 
 ## Reusable ChatGPT deployment prompt
 
-The original December 17 handoff follows. Its Porkbun instructions are historical. The domain is already registered and managed through Vercel. Use section C for the current setup. For future edits to this repository, supply the current `index.html` alongside the private export. Keep the existing seven files and the Vercel link.
+The original December 17 handoff follows. Its Porkbun instructions are historical. The domain is already registered and managed through Vercel. Use section C for the current setup. For future edits to this repository, supply the current `index.html` alongside the private export. Keep the eight root files and the Vercel link. Follow INSTRUCTIONS.md and PRD.md first. Only West Hartford has a receipt in the current preview. Keep the other four towns marked “Coming soon” and withhold unverified dates.
 
 ```text
 You are my deployment engineer for a hobby static website called TownDollars.

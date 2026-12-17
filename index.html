@@ -195,9 +195,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .titem .when{font-family:"Receipt Mono",monospace;font-size:13px;font-weight:700}
   /* compare */
   .compare{display:grid;gap:10px;margin-top:14px}
-  .crow{display:grid;grid-template-columns:120px 1fr 86px;gap:10px;align-items:center;font-size:14px}
-  .bar{height:12px;background:var(--panel2);border-radius:999px;overflow:hidden} .bar i{display:block;height:100%;background:var(--green);border-radius:999px}
-  .crow.current{font-weight:800} .crow.current .bar i{background:var(--amber)}
+  .crow{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;font-size:14px}
+  .crow.current{font-weight:800}
   /* checklist */
   .steps{list-style:none;padding:0;margin:12px 0;display:grid;gap:10px}
   .steps li{display:flex;gap:12px;background:var(--panel2);border-radius:12px;padding:13px 14px}
@@ -222,7 +221,6 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .seg button:focus-visible{outline:3px solid var(--ink)}
   .grid2>*,.searchrow>*,.cols>*,.cat>*,.crow>*,.kpis>*{min-width:0}
   .wrap{overflow-wrap:anywhere}
-  .bar{align-self:center}
   .crow .mono{text-align:right}
   .rrow .mono{flex-shrink:0;max-width:56%;text-align:right}
   .range-row input{accent-color:var(--green)}
@@ -254,11 +252,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .steps li{gap:8px;padding:10px}
   }
   @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-  @media(max-width:560px){.kpis{grid-template-columns:1fr} .crow{grid-template-columns:96px 1fr 72px} .titem{grid-template-columns:1fr}}
+  @media(max-width:560px){.kpis{grid-template-columns:1fr} .titem{grid-template-columns:1fr}}
   [hidden]{display:none!important}
   .chip small{display:block;font-size:11px;margin-top:2px}
   .chips{align-items:stretch}
-  .crow{grid-template-columns:1fr auto;padding:10px 0;border-bottom:1px solid var(--line)}
+  .crow{padding:10px 0;border-bottom:1px solid var(--line)}
   .crow:last-child{border:0}
   .deadline a{color:inherit;text-decoration:underline}
   .references{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px 20px;margin:16px 0}
@@ -409,7 +407,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
 </main>
 
-<footer><div class="wrap"><b style="color:var(--ink)">TownDollars — concept mockup</b> · Hobby project idea, not a live service and not affiliated with the Town of West Hartford or any municipality. All budgets, mill rates, dates, and household figures are illustrative examples for design purposes. For real figures and deadlines, use your town's official budget, Assessor, and Board of Assessment Appeals pages. Domain noted in the project notes: towndollars.com — availability and price were checked earlier in the project and can change; nothing here is a purchase or reservation.
+<footer><div class="wrap"><b style="color:var(--ink)">TownDollars · West Hartford preview</b> · Independent hobby project. No affiliation with the Town of West Hartford or any municipality. All budgets, mill rates, dates, and household figures are illustrative examples for design purposes. For real figures and deadlines, use your town's official budget, Assessor, and Board of Assessment Appeals pages.
   <p><b style="color:var(--ink)">This is not a financial audit.</b> The receipt illustrates a share of pooled spending by applying each budget percentage to your estimated tax. It does not trace individual tax payments.</p>
   <p>Corrections: <a href="https://github.com/dennisxli/towndollars/issues">report an issue on GitHub</a> with the town, item and public source. Leave out your address and personal details. Verified corrections are dated in the project history.</p>
 </div></footer>
@@ -483,7 +481,7 @@ function renderBudget(town, annual) {
       <span class="dot" style="background:${COLORS[i]}"></span>
       <div><b>${name} <span class="change ${direction}">${badge}</span></b>
       <small>${description}</small></div>
-      <div class="amt">${fmt(dollars[i])}<small>${mine ? "your share / year · " + percent + "%" : percent + "% of town budget"}</small></div>`;
+      <div class="amt">${fmt(dollars[i])} <small>${mine ? "your share / year · " + percent + "%" : percent + "% of town budget"}</small></div>`;
     byId("catList").appendChild(row);
   });
 }
