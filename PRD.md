@@ -32,6 +32,12 @@ Test comprehension and interest with one static page. The five sample towns demo
 
 **Gate.** Observe five West Hartford homeowners for two minutes each without coaching. At least four must explain their receipt, biggest change and next deadline. At least two must ask to be notified when reviewed data is available. Record interest during interviews. The mock alert collects nothing. Technical verification cannot substitute for this study.
 
+### West Hartford rollout · December 17, 2026
+
+The public preview now covers West Hartford only. This scope change supersedes the public five-town comparison above. Keep the original five-town concept in project history. The selector, shortcuts and comparison must mark Glastonbury, Farmington, Hartford and Simsbury “Coming soon.” Do not calculate or expose figures for them. A request for an unavailable town must explain its status without showing a mismatched receipt. Switching back restores the West Hartford estimate and the user's home value.
+
+Keep the West Hartford receipt illustrative until the following review gates pass. Show official sources separately from estimates, link the assessor and appeals board, and withhold unverified dates. Preserve the two-minute homeowner test and record outstanding evidence. The next release uses the FY 2026–27 adopted General Fund, its FY 2025–26 adopted baseline and a separate FY 2026–27 proposal. Never infer a bill from a subsequent revaluation using an earlier fiscal year's rate. Other towns need their own comparable, approved data before activation.
+
 ## Release 2 · One real West Hartford budget cycle
 
 Publish a single fiscal cycle after review. Register the official budget versions, mill rate, grand list, assessor materials, meeting notices and agendas. Separate proposed, adopted, amended and actual amounts. Preserve original labels and map them to comparable categories. Show the source and stage beside each material change. Use a publication checklist and a dated, public correction log.
