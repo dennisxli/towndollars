@@ -2,9 +2,11 @@
 
 **Every town budget. Your dollars, explained.**
 
-TownDollars turns a home value and a town budget into a personal receipt. Start with West Hartford, change the home value, compare the same house across five Connecticut towns, and see how a change in the budget might affect a household.
+TownDollars turns a home value and a town budget into a personal receipt. Start with West Hartford, change the home value, switch between personal and town-wide amounts, and see how a change in the budget might affect a household.
 
 > **Concept only.** Every dollar figure, rate, share, change and date in this demo is illustrative. These are unverified examples, including the West Hartford figures. Check the town's official budget, Assessor and Board of Assessment Appeals pages before acting. This is **not a financial audit**.
+
+West Hartford is the only active preview. Glastonbury, Farmington, Hartford and Simsbury show **Coming soon** without a rate or receipt. The next step is a reviewed FY 2026–27 General Fund receipt. See the [publication gates](PRD.md#release-2--one-real-west-hartford-budget-cycle). The [town’s financial records](https://www.westhartfordct.gov/town-departments/financial-services) are separate from the sample calculations.
 
 ## Open it locally
 
@@ -20,6 +22,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 | File | Purpose |
 | --- | --- |
+| [INSTRUCTIONS.md](INSTRUCTIONS.md) | Working rules and reading order |
 | [index.html](index.html) | Complete static site, including both color schemes and the illustrative town records |
 | [README.md](README.md) | Local preview, checks and hosting |
 | [PRD.md](PRD.md) | Three releases, users, evidence and acceptance tests |
@@ -37,7 +40,7 @@ Select West Hartford. At the **illustrative** 44.42 mills, multiply market value
 | $500,000 | $350,000 | $15,547.00 | $15,547 | $1,296 | $42.59 |
 | $620,000 | $434,000 | $19,278.28 | $19,278 | $1,607 | $52.82 |
 
-Try **Hartford** and **West Hartford** separately. Confirm the heading, receipt and highlighted comparison agree. Switch between **My share** and **Whole town**. The category percentages stay fixed and dollar amounts add to their respective totals. **Alert me** and both packet buttons only explain the concept.
+Try **Hartford** and **West Hartford** separately. Confirm Hartford shows **Coming soon** with no receipt and returning to West Hartford restores the value and view. Check the other three town shortcuts too. Switch between **My share** and **Whole town**. The category percentages stay fixed and dollar amounts add to their respective totals. **Alert me** and both packet buttons only explain the concept.
 
 ## Hosting
 
