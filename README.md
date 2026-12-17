@@ -43,7 +43,7 @@ Try **Hartford** and **West Hartford** separately. Confirm the heading, receipt 
 
 Use the [GitHub repository](https://github.com/dennisxli/towndollars) with the Vercel project `towndollars` on Hobby for personal, non-commercial use. The production branch is `main`. Use the repository root, framework **Other**, no build or install command and no environment variables. Check the deployment's commit before sharing a URL. Treat the Markdown files as public too.
 
-[Deployment guide](CHATGPT-DEPLOY.md) covers preview, a manual Netlify Drop alternative and the separate Porkbun domain step. Preserve the original export privately. The public version uses a town-only placeholder.
+Vercel manages [towndollars.com](https://towndollars.com/) and its DNS. The `www` address redirects to the root. See the [deployment guide](CHATGPT-DEPLOY.md) for release checks and the manual Netlify Drop alternative. Preserve the original export privately. The public version uses a town-only placeholder.
 
 ## Guardrails
 
