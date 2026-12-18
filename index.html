@@ -833,7 +833,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 @media(max-width:53rem){.routes{grid-template-columns:1fr} .homeTitle br:first-child{display:none}.homeTitle{font-size:clamp(2.1rem,9vw,3.25rem)}}
 </style>
 <style>
-#sectionLinks #taxRoute{color:var(--green);font-weight:700;display:inline-flex;gap:0;text-decoration:underline;text-underline-offset:.26rem}
+#sectionLinks #taxRoute{display:inline-flex;gap:0}
+#sectionLinks a:hover,#changeTown:hover{background:transparent;text-decoration:none;color:var(--green)}
+#sectionLinks a[aria-current]{color:var(--green);text-decoration:underline;text-underline-offset:.26rem}
+:where(main,section,article)[tabindex="-1"]:focus{outline:none;box-shadow:none}
+
+#ticket:focus{box-shadow:0 13px 28px -14px rgba(31,55,37,.24),0 2px 6px rgba(31,55,37,.04)}
+@media(min-width:53.01rem) and (max-width:57rem){
+  #sectionLinks #taxRoute span,#topAppeal svg{display:none}
+  #sectionLinks #taxRoute{text-transform:capitalize}
+  .nav{gap:.5rem}#topAppeal{padding:.7rem}
+}
 #sectionLinks.switch-only #taxRoute{display:none}
 @media(max-width:53rem){#sectionLinks #taxRoute span{display:none}#sectionLinks #taxRoute{text-transform:capitalize}}
 #whatIf,.sampleBox{border-radius:.85rem;padding:clamp(.85rem,2vw,1.45rem);background:var(--soft);color:var(--ink);min-width:0}
@@ -866,7 +876,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </style><style>
 #services .freeRoute{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem 1.25rem;margin-bottom:1.2rem}
 #services .freeRoute a{min-height:44px;display:inline-flex;align-items:center;font-weight:700}
-#municipalities{margin:2rem 0;padding:clamp(1rem,3vw,1.6rem);background:var(--soft);border-radius:.9rem;scroll-margin-top:calc(var(--header-height,6rem) + 1rem)}
+#municipalities{margin:2rem 0;padding:clamp(1rem,3vw,1.6rem);background:var(--soft);border-radius:.9rem;scroll-margin-top:1rem}
 #municipalities h2{margin-top:0}
 #municipalities a{font-weight:700}
 #servicesTitle,#deadlineTitle{overflow-wrap:anywhere;text-wrap:balance}
@@ -2252,7 +2262,36 @@ for(const input of [amount,nextInput,rateInput]){
 range.oninput=()=>{amount.value=val(range.valueAsNumber);clearDraft();render()};
 byId("printBtn").onclick=()=>{if(receiptText){document.body.classList.remove("print-note");window.print()}};
 byId("copyBtn").onclick=()=>{if(receiptText)copyText(receiptText,byId("actionToast"),"Summary copied without your address or parcel ID.")};
+// Track the visible section independently of the last hash. Never rewrite history on scroll.
+const sectionLinks=[...document.querySelectorAll("#sectionLinks a,#topAppeal")];
+let navFrame=0;
+function syncNav(){
+  navFrame=0;
+  const page=!byId("about").hidden?"about":!byId("municipalities").hidden?"municipalities":null;
+  let current=page;
+  if(!page&&!byId("townContent").hidden){
+    const line=Math.max(0,header.getBoundingClientRect().bottom)+Math.min(120,innerHeight*.22);
+    for(const id of ["receipt","deadlines","budget"]){
+      const rect=byId(id).getBoundingClientRect();
+      if(rect.top<=line&&rect.bottom>line)current=id;
+    }
+    if(scrollY<=1)current=location.hash==="#receipt"?"receipt":null;
+  }
+  for(const link of sectionLinks){
+    if(link.hash==="#"+current)link.setAttribute("aria-current",page?"page":"location");
+    else link.removeAttribute("aria-current");
+  }
+}
+function queueNav(){
+  if(!navFrame)navFrame=requestAnimationFrame(syncNav);
+}
+for(const event of ["scroll","resize","pageshow"])window.addEventListener(event,queueNav,{passive:true});
+if(window.ResizeObserver){
+  const watch=new ResizeObserver(queueNav);
+  for(const id of ["main","receipt","budget","deadlines"])watch.observe(byId(id));
+}
 function showPage(){
+  queueNav();
   const about=["#about","#municipalities"].includes(location.hash), west=activeTown==="west-hartford";
   show("municipalities",location.hash==="#municipalities");show("about",location.hash==="#about");show("townContent",!about&&west);show("unavailable",!about&&!west);
   byId("sectionLinks").classList.toggle("switch-only",!about&&!west);
@@ -2268,7 +2307,7 @@ function showPage(){
   const target=byId(location.hash.slice(1));
   if(!location.hash||location.hash==="#main")window.scrollTo(0,0);
   if(target && (target.tagName==="DETAILS"))target.open=true;
-  if(target && target.getBoundingClientRect().height>0)target.scrollIntoView({block:"start"});
+  if(target && target.id!=="main" && target.getBoundingClientRect().height>0)target.scrollIntoView({block:"start"});
 }
 function chooseTown(key){
   activeTown=key;
@@ -2281,12 +2320,16 @@ function chooseTown(key){
   if(key!=="west-hartford"){search.clear();resetFields()}
   if(location.hash){try{history.replaceState(null,"",location.href.split("#")[0])}catch(e){location.hash=""}}
   showPage();
-  jumpTo(byId(key==="west-hartford"?"receipt":"unavailable"));
+  if(key==="west-hartford"){byId("receipt").focus({preventScroll:true});window.scrollTo(0,0)}
+  else jumpTo(byId("unavailable"));
 }
 byId("townSelect").addEventListener("change",e=>chooseTown(e.target.value));
 document.querySelectorAll("[data-town]").forEach(b=>b.addEventListener("click",()=>chooseTown(b.dataset.town)));
 byId("viewWest").addEventListener("click",()=>chooseTown("west-hartford"));
 window.addEventListener("hashchange",showPage);
+for(const link of sectionLinks)link.addEventListener("click",()=>{
+  if(link.hash===location.hash)requestAnimationFrame(showPage);
+});
 // An opening request requires separate consent. No checkout.
 let selectedPlan=null;
 const acknowledgmentCopies=new Map(),pendingIds=new Map(),saving=new Set();

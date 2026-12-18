@@ -55,3 +55,6 @@ Use “Show yearly figures” in the General Fund breakdown. Open a category to 
 
 ### Year selection and partnerships
 Use a dedicated Town partnerships page on the same website, linked from the header, About and footer. Explain the proposed collaboration, public trust, staff workload and resident participation without implying endorsement or sharing leads. In yearly view, let residents choose any nonempty subset of the four fiscal years, defaulting to the two latest. FY 2023–24 covers schools only. Show only selected years and compare changes only between two selected budgets. Return to the current receipt for My share. Keep the complete export labeled separately.
+
+### Header navigation
+Start with no current link on a fresh visit. Use aria-current for the visible section or standalone page, independently of the last hash. Hover must not mark a link current. Keep keyboard outlines on interactive controls, without framing a whole destination section. Check back/forward, direct links, repeated clicks, scrolling and return from a coming-soon town with python tools/navigation-uat.py.
