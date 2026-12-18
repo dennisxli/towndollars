@@ -69,7 +69,6 @@
     }
     const csv=budgetCSV();test(csv.split("\r\n").filter(row=>row.startsWith('"Detail"')).length===598,"CSV");
     test(csv.includes('5112')&&csv.includes('81528591')&&csv.includes(ledger.sources[0].sha256),"provenance");
-    const prices={evaluation:[4999,2500,2499],proposal:[9999,5000,4999],consult:[29900,14950,14950]};
     for(const btn of document.querySelectorAll("[data-plan]")){
       btn.click();
       test(!$("disclosurePanel").hidden&&!$("acknowledge").checked&&document.activeElement===$("scopeTitle"),"initial disclosure");
@@ -78,11 +77,13 @@
       $("viewOnly").click();
       test(!$("availabilityStep").hidden&&$("termsStep").hidden&&document.activeElement===$("availabilityTitle"),"availability without saving");
       test($("savedCopy").hidden&&$("saveConfirmation").hidden&&!acknowledgmentCopies.has(btn.dataset.plan),"no passive consent");
-      const [price,deposit,balance]=prices[btn.dataset.plan];
-      test(cents($("packagePrice"))===price&&cents($("depositPrice"))===deposit&&cents($("balancePrice"))===balance,"50% credit "+btn.dataset.plan);
-      test($("centNote").hidden===(price%2===0),"rounding note");
-      test($("depositTerms").hidden===!offerWindow(Date.now()).current,"offer cutoff");
-      test($("availabilityStep").textContent.includes("January 15, 2027")&&$("availabilityStep").textContent.includes("No payment today.")&&$("freeNext").hash==="#deadlines","free path + terms");
+      test($("openingPackage").textContent===$("scopePlan").textContent,"package");
+      test(!$("leadConsent").checked&&$("leadConsent").required&&$("leadEmail").required&&$("leadName").required&&!$("leadPhone").required,"consent");
+      test($("freeNext").hash==="#deadlines"&&!$("openingForm").checkValidity(),"free path and required fields");
+      $("leadName").value="Example";$("leadEmail").value="qa@example.invalid";
+      test(!$("openingForm").checkValidity(),"permission required");
+      $("leadConsent").checked=true;test($("openingForm").checkValidity(),"valid without phone");
+      $("openingForm").reset();
       layout("availability");
       $("reviewAgain").click();
       test(!$("termsStep").hidden&&$("availabilityStep").hidden&&!$("acknowledge").checked,"back to disclosure");
@@ -112,7 +113,7 @@
     location.hash="about";await next();test(!$("about").hidden&&$("townContent").hidden,"about");layout("about");
     location.hash="deadlines";await next();test(!$("townContent").hidden&&$("about").hidden,"guide");
     $("suggestion").value="<b>escaped</b>";prepareNote();test(!$("note").querySelector("b"),"note plain text");
-    test(!document.querySelector("form,script[src],iframe"),"no payment forms");
+    test(!document.querySelector("form:not(#openingForm),script[src],iframe"),"no payment forms");
   }catch(error){console.error("ERROR",error.stack);failed.push("error")}
   console.error("COMPLETE",checks.length,failed.length,failed.join(" | "));
 })();

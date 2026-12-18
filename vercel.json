@@ -1,0 +1,10 @@
+{
+  "crons": [
+    {
+      "path": "/api/expire-openings",
+      "schedule": "7 * * * *"
+    }
+  ],
+  "buildCommand": "node lib/check-intake.mjs",
+  "outputDirectory": "."
+}

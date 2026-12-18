@@ -1,5 +1,5 @@
 {
-  "version": "2026-12-18.3",
+  "version": "2026-12-18.4",
   "packages": {
     "evaluation": "Evaluation · $49.99",
     "proposal": "Simple appeal proposal · $99.99",
@@ -8,7 +8,7 @@
   "terms": [
     "We use available records to help you understand how an assessor may have valued your home and organize facts for your appeal. We don’t speak for the assessor. We provide no legal advice, appraisal or representation.",
     "No outcome is guaranteed. Your assessment or tax bill may stay the same or increase. You decide whether to appeal, verify the evidence, check deadlines, sign and file with the town.",
-    "Checking the box opens availability and deposit terms. It does not sign you up, reserve a spot, authorize payment or file an appeal.",
+    "Checking the box shows appointment availability. It does not sign you up, reserve a spot, authorize payment or file an appeal.",
     "Optional · We save the disclosure, package, price, time and a random receipt ID privately for 730 days. We exclude your name, address and questionnaire answers. You can download a copy."
   ],
   "acknowledgment": "I’ve read and understand these limits. Save my acknowledgment and show availability."

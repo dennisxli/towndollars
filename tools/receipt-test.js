@@ -81,8 +81,8 @@
     document.addEventListener('submit', e => {e.preventDefault();attempts.push('submit');}, true);
     document.addEventListener('securitypolicyviolation', e => attempts.push(e.violatedDirective));
     const csp = document.querySelector('meta[http-equiv="Content-Security-Policy"]').content;
-    check(csp.includes("connect-src https://towndollars.com/api/acknowledgment;") && csp.includes("form-action 'none'"),'no forms and only the disclosure endpoint');
-    check(!document.querySelector('form,script[src],iframe'),'no live embeds');
+    check(csp.includes("connect-src https://towndollars.com/api/acknowledgment https://towndollars.com/api/openings;") && csp.includes("form-action 'none'"),'no direct form navigation, two private endpoints');
+    check(!document.querySelector('form:not(#openingForm),script[src],iframe'),'no live embeds');
     layout('initial');
     searchFor('105 a');
     check(visible('addressList') && $('addressList').children.length > 1,'partial suggestions');

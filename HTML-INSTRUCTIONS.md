@@ -1,6 +1,6 @@
 # TownDollars HTML implementation
 
-Follow [the current PRD](PRD.md) for the West Hartford preview. The December 17, 2026 export `towndollars-mockup.html` remains the original visual reference. Keep the calculator and budget in a single build-free `index.html` with embedded fonts, HTML, CSS and JavaScript. The optional acknowledgment is the only server action. Preserve the warm paper receipt, green accent, clear numerals and light and dark themes. Avoid municipal seals, partisan framing and labels alleging waste or fraud.
+Follow [the current PRD](PRD.md) for the West Hartford preview. The December 17, 2026 export `towndollars-mockup.html` remains the original visual reference. Keep the calculator and budget in a single build-free `index.html` with embedded fonts, HTML, CSS and JavaScript. Separate the optional acknowledgment and appointment request. Preserve the warm paper receipt, green accent, clear numerals and light and dark themes. Avoid municipal seals, partisan framing and labels alleging waste or fraud.
 
 ## Identity
 
@@ -40,11 +40,8 @@ Keep **Packages** in navigation and **See appeal options** beside the free path 
 1. **Check availability** opens the selected package’s scope and price. Focus the disclosure heading. Show filing responsibilities, exclusions, absence of guarantees, private receipt details and 730-day retention before the optional unchecked box. Keep **View availability without saving** accessible. Choosing it sends nothing.
 2. On production, a deliberate check sends only the package key, disclosure version, random reference and affirmative action. Announce progress and prevent duplicate submissions. Confirm the server response against the selected terms before showing success. Offline and preview hosts make personal copies only.
 3. Advance to the availability heading on confirmation while the selected panel is active. Preserve the receipt download. If the user moved away, keep the result with that package and provide **Continue to availability** on return. On failure, offer **Retry and continue** with the same reference and keep the view-only path. Do not infer a successful save from a checked box.
-4. Display the full price, refundable deposit and balance from the [package table](README.md#appeal-support-and-availability). Compute the deposit in cents with `Math.floor((priceCents + 1) / 2)`. Subtract it from the price to obtain the balance. Explain the half-cent rounding where applicable. Keep first access, full credit, no guaranteed appointment and the conditional refund beside the amounts.
-5. Show no openings through December 31, 2026. At midnight Eastern on January 1, switch to unconfirmed availability. If no appointment has been offered, the proposal calls for initiating a full refund to the original payment method by January 15, 2027. Allow for bank processing. At midnight Eastern on January 16, remove the dated terms. Never infer demand or new openings.
-6. Link to the Board’s filing dates and free guide. Restore focus when visitors return to the disclosure or package. Keep all routes free of contact collection, enrollment, booking, payment and filing. No data goes to the private CRM or operations database.
-
-Test all three choices at narrow widths, with keyboard navigation and enlarged text. Exercise both date boundaries, a failed save, a lost response, retry, duplicate clicks, package changes while saving, download and return. Verify the selected package, reference and amount stay together. Confirm the free guide remains usable throughout.
+4. Keep the selected price visible. Show the December closure until January 1 Eastern. Collect full name, email, optional phone and explicit email consent on a separate form. No preselection. Clear fields on package change. Confirm only a successful save. On failure retain fields for retry.
+5. Test all packages, missing consent, invalid fields, repeated requests, keyboard use, phone and desktop, server failure and the free guide. No payment or booking.
 
 ## Color and meaning
 

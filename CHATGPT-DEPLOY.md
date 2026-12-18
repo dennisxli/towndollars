@@ -2,22 +2,22 @@
 
 Use the existing GitHub repository and linked Vercel Pro deployment. The production branch is `main`. Keep the domain and Git connection intact. Follow [INSTRUCTIONS.md](INSTRUCTIONS.md), the [current PRD](PRD.md) and the [HTML instructions](HTML-INSTRUCTIONS.md).
 
-Publish the reviewed site, matching disclosure function, versioned contract and dependency manifest together. Keep raw exports, credentials and resident records out of Git. Keep `/tools/` and `/supabase/` in `.vercelignore`. Do not run database migrations as part of a website deployment. Only the production domain saves anonymous disclosures to the private Vercel Blob store. Keep the private operations database and CRM disconnected. Never add their credentials to the public site.
+Publish the reviewed site, matching disclosure function, versioned contract and dependency manifest together. Keep raw exports, credentials and resident records out of Git. Keep `/tools/` and `/supabase/` in `.vercelignore`. Do not run database migrations as part of a website deployment. Only the production domain saves anonymous disclosures to the private Vercel Blob store. Keep production-only TD_OPENINGS and CRON_SECRET server-side. The production build checks connectivity without creating a lead. The hourly purge removes expired requests. Install the migrations once in order and provision the token digest separately. Never commit credentials.
 
 ## Publication checks
 
 - Run `node tools/packages/build.cjs` after package template changes. Keep the client and server disclosure text, package prices and version synchronized. Run `npm test` before release.
 - Verify parcel source pages, the two household estimates, local amendments and restore, one-page print, budget toggles and the General Fund ledger. A revised town report or mill rate requires new review.
-- Exercise **Check availability** on each package, followed by **View availability without saving**. Verify focus moves to the availability heading. Confirm the [proposed deposits and balances](README.md#appeal-support-and-availability), first access, no guaranteed appointment and conditional refund. Check both sides of January 1 and January 16, 2027 at midnight Eastern.
+- Exercise **Check availability** on each package, followed by **View availability without saving**. Verify focus moves to the availability heading. Verify signup fields, notification permission, phone validation and no booking.
 - Use previews and isolated tests to verify receipt download, retries with the original reference, duplicate clicks and returning to the selected package. Check that a background response cannot change a different package. Preview receipts stay local. In production, verify the view-only route and rejection of public reads. Test private write, read and expiry with synthetic records under `checks/` only. Never submit a resident acknowledgment as a deployment test.
-- Keep checkout, contacts, priority enrollment, bookings and refunds disabled. Opening sales requires a separate release decision covering business identity, qualifications, permitted scope, customer support, payment provider, separate contact and payment consent, offer deadlines, decline and cancellation rules, refunds and retention.
+- Keep checkout, paid priority, bookings and refunds disabled. Opening sales requires a separate release decision covering business identity, qualifications, permitted scope, customer support, payment provider, separate contact and payment consent, offer deadlines, decline and cancellation rules, refunds and retention.
 
 ## Reusable ChatGPT deployment prompt
 
 ```text
 Deploy the approved TownDollars revision through the existing GitHub and Vercel connection. Read INSTRUCTIONS.md, PRD.md and HTML-INSTRUCTIONS.md first. Preserve the West Hartford receipt, sourced budget, illustrative household allocation, free appeal guide and “not a financial audit” disclaimer.
 
-Run the publication checks in CHATGPT-DEPLOY.md. Test all three package paths, voluntary disclosure, retries, availability, rounding and date cutoffs. Keep the public release informational. Leave checkout, customer enrollment, CRM sync and filings disabled.
+Run the publication checks in CHATGPT-DEPLOY.md. Test all three package paths, voluntary disclosure, retries, availability, rounding and date cutoffs. Keep the public release informational. Allow only voluntary opening requests. Keep checkout and filings disabled.
 
 Verify the intended production commit, HTTPS and domain redirect. Report changed files, expected and observed tax estimates, mobile and desktop checks, unresolved issues and any remaining human decisions. Leave sign-in, account connections, purchases and DNS changes to the owner. Never request secrets in chat.
 ```
@@ -36,7 +36,7 @@ The owner handles sign-in, account permissions, purchases and DNS edits directly
 
 1. In the [Vercel dashboard](https://vercel.com/dashboard), select the Pro team hosting TownDollars. If asked, choose **Log In → Continue with GitHub** and complete the provider's sign-in.
 2. Open **Settings → Git** and check **Connected Git Repository** against the intended repository. For a missing connection, the owner selects **Connect Git Repository → GitHub** and confirms the intended repository. Keep unrelated connections intact.
-3. Check **Framework Preset → Other** and the repository root. Leave dependency installation and builds on automatic settings. Keep the private Blob store connected and all credentials server-side.
+3. Check **Framework Preset → Other** and the repository root. Use automatic installation and the build check in vercel.json. Keep the private Blob store connected and all credentials server-side.
 4. Push reviewed changes to the approved branch. Never promote a temporary test build.
 5. Open **Deployments**. Match the branch and commit to GitHub. Wait for **Ready**, open the deployment, and check whether the target is Preview or Production. A protected preview may ask the owner to sign in. Keep protection in place. Pushes to the production branch deploy to production, and other branches can be tested in preview.
 6. For a reviewed preview that should go live, use **Deployments → selected deployment → … → Promote to Production** and review the target before confirming. Skip this if the intended commit is already in production. Recheck the production URL. For a bad release, revert the change in Git and verify the replacement deployment.
@@ -58,6 +58,6 @@ Vercel manages registration and DNS for [towndollars.com](https://towndollars.co
 - [ ] Copy and print the household receipt. Confirm calculation basis and year on both. Test the correction note without GitHub.
 - [ ] Check all budget source links, totals, the school search and the illustrative household notice. The Board link and “not a financial audit” remain visible.
 - [ ] The host URL uses HTTPS. Check custom DNS, both certificates and redirect separately if connected.
-- [ ] Check the dated availability and proposed refund text. Verify that viewing availability creates no signup or payment. Preserve the original export privately and the deployable version in Git.
+- [ ] Check the availability and email consent. Verify that viewing availability creates no signup or payment. Preserve the original export privately and the deployable version in Git.
 
 Provider references include [Vercel Git](https://vercel.com/docs/git), [static settings](https://vercel.com/docs/builds/configure-a-build), [Pro plan](https://vercel.com/docs/plans/pro-plan), [domains](https://vercel.com/docs/domains/working-with-domains/add-a-domain) and [Netlify Drop](https://docs.netlify.com/start/choose-your-path/).

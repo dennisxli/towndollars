@@ -1,0 +1,23 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {handler,valid} from '../lib/openings.mjs';
+const lead={name:'Example',email:'test@example.invalid',phone:'',plan:'proposal',consent:true,version:'opening-1'};
+test('opt-in, minimal payload, private writes and accurate failures',async()=>{
+  for(const plan of ['consult','evaluation','proposal'])assert(valid({...lead,plan}));
+  assert(valid({...lead,phone:'(860) 555-0100'}));
+  for(const change of [{name:' '},{email:'no'},{phone:'abc'},{consent:false},{consent:'true'},{plan:'other'},{version:'old'},{address:'test'},{reference:'test'}])assert(!valid({...lead,...change}));
+  process.env.VERCEL_ENV='production';
+  const headers={host:'towndollars.com',origin:'https://towndollars.com','content-type':'application/json'};
+  const req={method:'POST',url:'/api/openings',headers,body:lead};
+  const res={setHeader(){},status(x){this.code=x;return this},end(){return this.code},json(data){assert.deepEqual(data,{accepted:true});return this.code}};
+  let calls=0;
+  const run=handler(async body=>{assert.deepEqual(body,lead);calls++});
+  assert.equal(await run({...req,method:'GET'},res),405);
+  assert.equal(await run({...req,headers:{...headers,origin:'null'}},res),403);
+  assert.equal(await run({...req,body:{...lead,consent:false}},res),400);
+  assert.equal(calls,0);
+  assert.equal(await run(req,res),200);assert.equal(calls,1);
+  assert.equal(await handler(async()=>{throw Error()})(req,res),503);
+  process.env.VERCEL_ENV='preview';
+  assert.equal(await run(req,res),403);
+});

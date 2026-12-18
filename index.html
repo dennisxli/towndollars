@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://towndollars.com/api/acknowledgment; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://towndollars.com/api/acknowledgment https://towndollars.com/api/openings; form-action 'none'; base-uri 'none'">
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlRvd25Eb2xsYXJzIiA+PHRpdGxlPlRvd25Eb2xsYXJzPC90aXRsZT48c3R5bGU+QG1lZGlhKHByZWZlcnMtY29sb3Itc2NoZW1lOmRhcmspey5he2ZpbGw6IzhCRTVCMX0uYntmaWxsOiMxMDJCMjB9fTwvc3R5bGU+PHBhdGggY2xhc3M9ImEiIGZpbGw9IiMwRDVBM0YiIGQ9Ik04IDAgMTYgNVY2SDBWNVpNMiA3SDE0VjE2TDEyIDE0LjUgMTAgMTYgOCAxNC41IDYgMTYgNCAxNC41IDIgMTZaIi8+PHBhdGggY2xhc3M9ImIiIGZpbGw9IiNGRkZERjUiIGQ9Ik00IDlIOVYxMEg0Wk00IDEySDhWMTNINFoiLz48Y2lyY2xlIGN4PSI4IiBjeT0iMy43IiByPSIxLjM1IiBjbGFzcz0iYiIgZmlsbD0iI0Y0Qjg0NiIvPjxwYXRoIGNsYXNzPSJiIiBmaWxsPSIjRjRCODQ2IiBkPSJNMTAgOUgxMlYxMEgxMFpNMTAgMTJIMTJWMTNIMTBaIi8+PC9zdmc+">
@@ -798,6 +798,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     #disclosurePanel .offer-card{margin-left:-.35rem;margin-right:-.35rem}
     #disclosurePanel .no-booking{padding:.75rem}
   }
+  #openingForm label{display:block;padding:0;background:none;font-weight:600;cursor:auto}
+  #openingForm input:not([type=checkbox]){display:block;width:100%;min-width:0;margin-top:.3rem;padding:.65rem;background:var(--panel);color:var(--ink);border:1px solid var(--track);border-radius:.4rem;font:inherit;font-weight:400}
+  #openingForm label.opt{display:flex;cursor:pointer;font-weight:500}
+  #leadConsent{flex:0 0 1.4rem;width:1.4rem;height:1.4rem;margin:.15rem .6rem 0 0;accent-color:var(--green)}
+  #openingPackage,#leadResult{font-weight:600;color:var(--green)}
+  #leadResult:empty{display:none}
+  #openingForm button:disabled{opacity:.65}
+  @media(max-width:22rem){#openingForm label.opt{display:block}}
 /* packages:end */
 </style>
 </head>
@@ -1022,7 +1030,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <div class="eyebrow">West Hartford · Appeal support</div>
   <h2 id="servicesTitle">Compare appeal packages</h2>
   <p class="lede">Use the <a href="#deadlines">free appeal guide</a> to file on your own, or compare the help we plan to offer.</p>
-  <p class="plan-availability"><strong id="availabilitySummary">Reservations are closed.</strong> <span id="availabilityIntro">Review the proposed 50% deposit and refund terms below. No signup or payment is available today.</span></p>
+  <p class="plan-availability"><strong id="availabilitySummary">Reservations are closed.</strong> <span id="availabilityIntro">Choose a package to get an email when a spot opens. Joining is free.</span></p>
   <div class="package-jumps" role="group" aria-label="Jump to a package"><a href="#evaluationPackage"><span>Evaluation</span><b>$49.99</b></a><a href="#proposalPackage"><span>Simple appeal proposal</span><b>$99.99</b></a><a href="#consultPackage"><span>In-depth review</span><b>$299</b></a></div>
   <div class="plan-options">
     <article id="evaluationPackage" tabindex="-1" aria-labelledby="evaluationName">
@@ -1104,7 +1112,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <h3 id="scopeTitle" tabindex="-1">Before you continue</h3>
       <p id="scopeTerms">We use available records to help you understand how an assessor may have valued your home and organize facts for your appeal. We don’t speak for the assessor. We provide no legal advice, appraisal or representation.</p>
       <p id="scopeLimits"><strong>No outcome is guaranteed.</strong> Your assessment or tax bill may stay the same or increase. You decide whether to appeal, verify the evidence, check deadlines, sign and file with the town.</p>
-      <p id="scopeStatus">Checking the box opens availability and deposit terms. It does not sign you up, reserve a spot, authorize payment or file an appeal.</p>
+      <p id="scopeStatus">Checking the box shows appointment availability. It does not sign you up, reserve a spot, authorize payment or file an appeal.</p>
       <p class="small" id="scopeRecord">Optional · We save the disclosure, package, price, time and a random receipt ID privately for 730 days. We exclude your name, address and questionnaire answers. You can download a copy.</p>
       <p class="small" id="scopeOffline" hidden>Preview only. Checking this box creates a personal copy in this tab. You can download it. TownDollars receives no record.</p>
       <label for="acknowledge"><input type="checkbox" id="acknowledge" autocomplete="off" aria-describedby="scopeRecord"><span id="scopeCheck">I’ve read and understand these limits. Save my acknowledgment and show availability.</span></label>
@@ -1117,18 +1125,21 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <h3 id="availabilityTitle" tabindex="-1" aria-describedby="saveConfirmation availabilityNotice">Appointment availability</h3>
       <p class="small" id="saveConfirmation" hidden></p>
       <p id="availabilityNotice"></p>
-      <div class="offer-card" id="depositTerms">
-        <h4>Proposed 50% deposit</h4>
-        <dl>
-          <div><dt>Package price</dt><dd id="packagePrice"></dd></div>
-          <div><dt>Refundable deposit</dt><dd id="depositPrice"></dd></div>
-          <div><dt>Remaining balance</dt><dd id="balancePrice"></dd></div>
-        </dl>
-        <p class="small" id="centNote">The deposit rounds up by half a cent. The balance accounts for the difference.</p>
-        <p><strong>First chance at an opening.</strong> If reservations open, deposit holders will get first access to available appointments. Your deposit goes toward the full price. It doesn’t guarantee an appointment.</p>
-        <p><strong>Full refund if no offer.</strong> If we haven’t offered you an appointment, we’ll initiate a full refund to your original payment method by <time datetime="2027-01-15">January 15, 2027</time>. Your bank may take additional time to post it.</p>
+      <div class="offer-card" id="openingCard">
+        <h4>Get the next opening by email</h4>
+        <p id="openingPackage"></p>
+        <p class="small">Free to join. No payment required. Joining doesn’t reserve an appointment. We’ll email you once if a spot opens within 90 days.</p>
+        <form id="openingForm" method="post">
+          <label>Full name<input id="leadName" required autocomplete="name" maxlength="100" pattern=".*\S.*"></label>
+          <label>Email address<input id="leadEmail" required type="email" autocomplete="email" maxlength="254" pattern=".+@.+[.].+"></label>
+          <label>Phone number (optional)<input id="leadPhone" type="tel" autocomplete="tel" maxlength="30" aria-describedby="phoneHint"></label>
+          <p class="small" id="phoneHint">We won’t call or text you without separate permission.</p>
+          <label class="opt"><input type="checkbox" required id="leadConsent" autocomplete="off"><span>Email me once when an appointment opens for this package.</span></label>
+          <p class="small">We keep this request privately for 90 days. No marketing. Your property search and disclosure receipt stay separate.</p>
+          <button id="notify" type="submit" class="primary">Notify me when available</button>
+        </form>
+        <p id="leadResult" role="status" tabindex="-1"></p>
       </div>
-      <p class="no-booking"><strong>No payment today.</strong> We haven’t booked an appointment, added you to a waitlist or collected your contact details.</p>
       <p>Don’t wait for an opening to check your filing deadline. <a href="https://www.westhartfordct.gov/government-services/boards-commisions/board-of-assessment-appeals">Check the town’s dates and forms</a>.</p>
       <div class="saved-copy" id="savedCopy" hidden>
         <p id="savedStatus" role="status"></p>
@@ -1244,7 +1255,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <div class="baseline"><strong>© 2026 TownDollars</strong><a href="#about">About</a><a href="#corrections">Suggest a correction</a><a href="#privacy">Privacy</a></div>
   <p>Independent of the Town of West Hartford. This is not a financial audit, appraisal or legal advice.</p>
   <details id="privacy"><summary>How your information is handled</summary><p>Searches, calculations and changes to values run in this tab. TownDollars does not save your search, send your address to a server or sell your information. Links to official sites open their own services. Anyone you share a tax receipt with can see the values it contains.</p>
-  <p>The appeal questionnaire stays in this tab. If you check the separate disclosure box on TownDollars.com, we store an anonymous acknowledgment in private Vercel storage for 730 days, with deletion at the next UTC midnight. The receipt holds only the package and price, disclosure and version, checkbox action, time, random reference and checksum. It does not identify who checked the box. Our hosting provider processes ordinary network information to serve the site. Keep your downloaded copy if you need the reference later.</p></details>
+  <p>Opening notifications are optional. We store your name, email, optional phone, package, consent and time privately for 90 days. We use the list only for appointment availability. We don’t sell it. The appeal questionnaire stays in this tab. If you check the separate disclosure box on TownDollars.com, we store an anonymous acknowledgment in private Vercel storage for 730 days, with deletion at the next UTC midnight. The receipt holds only the package and price, disclosure and version, checkbox action, time, random reference and checksum. It does not identify who checked the box. Our hosting provider processes ordinary network information to serve the site. Keep your downloaded copy if you need the reference later.</p></details>
 </div></footer>
 <div id="printReceipt"></div>
 <div id="printCorrection"><h1><span class="sr-only">TownDollars </span><svg class="td-logo" width="340" height="64" viewBox="0 0 340 64" aria-hidden="true"><use href="#td-logo"/></svg>Correction note</h1><p id="printedNote"></p><p>This is a local draft. No report has been submitted.</p></div>
@@ -1925,34 +1936,61 @@ byId("townSelect").addEventListener("change",e=>chooseTown(e.target.value));
 document.querySelectorAll("[data-town]").forEach(b=>b.addEventListener("click",()=>chooseTown(b.dataset.town)));
 byId("viewWest").addEventListener("click",()=>chooseTown("west-hartford"));
 window.addEventListener("hashchange",showPage);
-// Availability is a dated notice only. No contact details or payment are requested.
+// An opening request requires separate consent. No checkout.
 let selectedPlan=null;
 const acknowledgmentCopies=new Map(),pendingIds=new Map(),saving=new Set();
 const checkBox=byId("acknowledge");
 const plans=document.querySelectorAll("[data-plan]");
-const disclosureVersion="2026-12-18.3";
+const disclosureVersion="2026-12-18.4";
 const keepReceipt=location.origin==="https://towndollars.com";
 show("scopeRecord",keepReceipt);show("scopeOffline",!keepReceipt);
 checkBox.setAttribute("aria-describedby",keepReceipt?"scopeRecord":"scopeOffline");
 
-function offerWindow(now){
-  // Both cutoffs are at midnight Eastern Standard Time after the inclusive date.
-  return {closed:now<Date.parse("2027-01-01T00:00:00-05:00"),
-          current:now<Date.parse("2027-01-16T00:00:00-05:00")};
-}
-function splitPrice(cents){
-  const deposit=Math.floor((cents+1)/2);
-  return {deposit,balance:cents-deposit};
-}
+const openingForm=byId("openingForm"),joined=new Set(),joining=new Set();
 function refreshAvailability(){
-  const period=offerWindow(Date.now());
-  put("availabilitySummary",period.closed?"No appointments through December 31, 2026.":"Reservations are closed.");
-  put("availabilityTitle",period.closed?"No openings in 2026":"Appointments are unavailable");
-  put("availabilityNotice",period.closed?"No appointments are available through December 31. We haven’t released January dates yet.":
-      period.current?"We haven’t confirmed new appointment times.":"The January 15 priority offer period has ended. New terms and dates haven’t been announced.");
-  show("depositTerms",period.current);
-  if(!period.current)put("availabilityIntro","The January offer period has ended. No new dates or deposits are available.");
+  const closed=Date.now()<Date.parse("2027-01-01T00:00:00-05:00");
+  put("availabilitySummary",closed?"No appointments through December 31, 2026.":"Appointments are unavailable.");
+  put("availabilityTitle",closed?"No openings in 2026":"No openings right now");
+  put("availabilityNotice",closed?"No appointments are available through December 31. January dates haven’t been released.":"New dates haven’t been released.");
 }
+function renderOpening(message=""){
+  const key=selectedPlan.dataset.plan,busy=joining.has(key),done=joined.has(key);
+  put("openingPackage",byId("scopePlan").textContent);
+  show("openingForm",!done);
+  byId("notify").disabled=busy||!keepReceipt;
+  put("notify",busy?"Joining…":"Notify me when available");
+  put("leadResult",done?"You’re on the notification list. We’ll email you if a spot opens within 90 days. No appointment has been booked.":
+    !keepReceipt?"Preview only. Join on TownDollars.com.":message);
+  byId("leadResult").classList.toggle("save-failed",!!message);
+}
+byId("leadPhone").oninput=()=>byId("leadPhone").setCustomValidity("");
+openingForm.onsubmit=async event=>{
+  event.preventDefault();
+  if(!selectedPlan||!keepReceipt||byId("availabilityStep").hidden)return;
+  const plan=selectedPlan.dataset.plan;
+  if(joining.has(plan)||joined.has(plan)||!openingForm.reportValidity())return;
+  const phone=byId("leadPhone").value.trim();
+  if(phone&&(!/^[+0-9 ().-]{7,30}$/.test(phone)||!/^\d{7,15}$/.test(phone.replace(/\D/g,"")))){
+    byId("leadPhone").setCustomValidity("Enter a phone number with 7 to 15 digits or leave it blank.");
+    openingForm.reportValidity();return;
+  }
+  const body=JSON.stringify({name:byId("leadName").value.trim(),email:byId("leadEmail").value.trim(),phone,plan,
+    consent:byId("leadConsent").checked,version:"opening-1"});
+  joining.add(plan);renderOpening();
+  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
+  try{
+    const r=await fetch("/api/openings",{method:"POST",credentials:"omit",mode:"same-origin",redirect:"error",
+      referrerPolicy:"strict-origin",headers:{"Content-Type":"application/json"},body,signal:controller.signal});
+    if(r.ok&&(await r.json()).accepted===true)joined.add(plan);
+  }catch{}finally{
+    clearTimeout(timeout);joining.delete(plan);
+    if(selectedPlan&&selectedPlan.dataset.plan===plan){
+      if(joined.has(plan))openingForm.reset();
+      renderOpening(joined.has(plan)?"":"We couldn’t confirm your request. Please try again.");
+      if(!byId("availabilityStep").hidden&&!byId("townContent").hidden)byId("leadResult").focus();
+    }
+  }
+};
 refreshAvailability();
 window.addEventListener("pageshow",refreshAvailability);
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshAvailability()});
@@ -1961,6 +1999,7 @@ function focusPanel(id){
   byId("disclosurePanel").scrollIntoView({block:"start"});
 }
 function selectDisclosure(button){
+  if(button!==selectedPlan){openingForm.reset();byId("leadPhone").setCustomValidity("");put("leadResult","")}
   selectedPlan=button;
   plans.forEach(item=>item.setAttribute("aria-expanded",String(item===button)));
   show("disclosurePanel",!!button);
@@ -2003,13 +2042,7 @@ function displayAcknowledgment(){
 function showAvailability(){
   if(!selectedPlan)return;
   refreshAvailability();
-  const price=selectedPlan.closest("article").querySelector(".plan-price").textContent;
-  const cents=Math.round(Number(price.slice(1))*100);
-  const {deposit,balance}=splitPrice(cents);
-  put("packagePrice",annualFmt(cents/100));
-  put("depositPrice",annualFmt(deposit/100));
-  put("balancePrice",annualFmt(balance/100));
-  show("centNote",cents%2===1);
+  renderOpening();
   show("termsStep",false);show("availabilityStep",true);
   displayAcknowledgment();
   focusPanel("availabilityTitle");

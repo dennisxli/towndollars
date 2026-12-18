@@ -29,25 +29,17 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 1. Select **Check availability** on a package to read its scope and limits.
 2. Choose **View availability without saving** or check the optional acknowledgment. A confirmed save opens availability and provides a downloadable receipt. If confirmation fails, **Retry and continue** reuses the reference. Residents can also continue without retrying.
-3. Review the proposed terms. Use **Back to disclosure** to revisit the limits or **Back to package** to compare services.
+3. Choose **Notify me when available** after entering a full name, email, optional phone and separate consent to one appointment email. Saving a disclosure is independent. Joining costs nothing and does not reserve a spot. No checkout, phone outreach or automatic emails.
 
-**Checkout is closed.** No action signs anyone up, joins a waiting list, grants priority, books an appointment, authorizes a payment or files an appeal. There are no openings through December 31, 2026. January appointments are unconfirmed.
-
-| Proposed package | Price | Refundable 50% deposit | Remaining balance |
-| --- | ---: | ---: | ---: |
-| Evaluation | $49.99 | $25.00 | $24.99 |
-| Simple appeal proposal | $99.99 | $50.00 | $49.99 |
-| In-depth review with a 30-minute consultation | $299.00 | $149.50 | $149.50 |
-
-Under the proposal, half cents round up and the full deposit counts toward the price. Deposit holders would get first access to openings. An appointment is never guaranteed. If no appointment has been offered, the team would initiate a full refund to the original payment method by January 15, 2027. Banks may take additional time to post it. No balance is charged automatically. The dated proposal expires after January 15 Eastern time.
+The evaluation is $49.99, the simple appeal proposal is $99.99 and the in-depth review is $299. Appointments are unavailable through December 31, 2026. Later dates are unconfirmed.
 
 ### Disclosure receipts and privacy
 
 On the production domain the optional checkbox creates a private receipt with the exact disclosure, version, package and price, action, random reference, server time and SHA-256 checksum. The browser sends only a package key, terms version, random reference and affirmative action. Names, properties, answers and device identifiers stay out of the record. Normal hosting traffic metadata is separate.
 
-Only `POST /api/acknowledgment` uses private storage. There is no public read endpoint. The service uses a 730-day retention setting with expiry at the following UTC midnight. Review retention with counsel before taking orders. A checksum helps detect changes. Identity remains unverified. Download the copy before leaving the tab.
+`POST /api/acknowledgment` uses separate private storage. There is no public read endpoint. The service uses a 730-day retention setting with expiry at the following UTC midnight. Review retention with counsel before taking orders. A checksum helps detect changes. Identity remains unverified. Download the copy before leaving the tab.
 
-The private operations database and CRM are separate from the public site. They receive no visitor activity, contact details or anonymous receipts. Enrollment, outreach, checkout and refund processing are disabled.
+The production endpoint in `api/openings.mjs` accepts only the contact fields, package, permission and version. The private Supabase table assigns a case ID and time. Repeated email and package pairs retain the first request and expiration. The hourly job in `api/expire-openings.mjs` purges expired rows. Use only unexpired cases for manual notification. Reconcile the CRM using case IDs only. Keep names, emails, phone numbers, searches and anonymous receipts out of the sync.
 
 Authorized operators can locate the JSON file by receipt reference in **Vercel → Storage → private Blob store → Browser → acknowledgments**. Compare the stored JSON against a visitor copy locally with `node tools/verify-acknowledgment.mjs private.json visitor.txt`. The second argument is optional. The comparator checks the embedded JSON. Keep both files out of Git. Reserve `checks/` for synthetic tests.
 
@@ -108,7 +100,7 @@ Two parsers independently checked all 22,450 source rows. Excluding commercial r
 
 ## Hosting
 
-Use the existing GitHub repository and its linked Vercel Pro deployment. The production branch is `main`. Use the repository root, framework **Other**, automatic dependency installation, default build settings and the connected private Blob store. Never put its credential in the client. Check the deployment's commit before sharing a URL. Treat the Markdown files as public too.
+Use the existing GitHub repository and its linked Vercel Pro deployment. The production branch is `main`. Use the repository root, framework **Other**, automatic dependency installation, the repository build settings and the connected private Blob store. Never put its credential in the client. Check the deployment's commit before sharing a URL. Treat the Markdown files as public too.
 
 Vercel manages [towndollars.com](https://towndollars.com/) and its DNS. The `www` address redirects to the root. See the [deployment guide](CHATGPT-DEPLOY.md) for release checks and the manual Netlify Drop alternative. Preserve the original export privately.
 

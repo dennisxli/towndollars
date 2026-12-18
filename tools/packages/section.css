@@ -109,3 +109,11 @@
     #disclosurePanel .offer-card{margin-left:-.35rem;margin-right:-.35rem}
     #disclosurePanel .no-booking{padding:.75rem}
   }
+  #openingForm label{display:block;padding:0;background:none;font-weight:600;cursor:auto}
+  #openingForm input:not([type=checkbox]){display:block;width:100%;min-width:0;margin-top:.3rem;padding:.65rem;background:var(--panel);color:var(--ink);border:1px solid var(--track);border-radius:.4rem;font:inherit;font-weight:400}
+  #openingForm label.opt{display:flex;cursor:pointer;font-weight:500}
+  #leadConsent{flex:0 0 1.4rem;width:1.4rem;height:1.4rem;margin:.15rem .6rem 0 0;accent-color:var(--green)}
+  #openingPackage,#leadResult{font-weight:600;color:var(--green)}
+  #leadResult:empty{display:none}
+  #openingForm button:disabled{opacity:.65}
+  @media(max-width:22rem){#openingForm label.opt{display:block}}

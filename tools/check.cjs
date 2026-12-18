@@ -60,7 +60,7 @@ for(let market=200000;market<=1200000;market+=10000) {
   verifyAllocation(root,Math.round(annual*100));
 }
 for(const n of [0,1,349,1200678,69999299930])verifyAllocation(root,n);
-assert(!/localStorage|sessionStorage|navigator.sendBeacon|XMLHttpRequest|<script[^>]+src=|<form\b/.test(html));
+assert(!/localStorage|sessionStorage|navigator.sendBeacon|XMLHttpRequest|<script[^>]+src=/.test(html));
 assert(html.includes('not a financial audit')&&html.includes('My share is illustrative.'));
 console.log('PASS · directory coverage, full slider, allocation, disclosure and privacy checks');
 
@@ -72,8 +72,8 @@ for(const id of ['topAppeal','receiptAppeal','appealStart']) {
   const tag=html.match(new RegExp('<a [^>]*id="'+id+'"[^>]*>'))[0];
   assert(tag.includes(id==='receiptAppeal'?'href="#services"':'href="#deadlines"'));
 }
-assert(!/planDraft|<form\b|type="submit"|<iframe|<script[^>]+src=/.test(html));
-assert(html.includes("form-action 'none'") && html.includes("connect-src https://towndollars.com/api/acknowledgment;"));
+assert(!/planDraft|<iframe|<script[^>]+src=/.test(html));
+assert(html.includes("form-action 'none'") && html.includes("connect-src https://towndollars.com/api/acknowledgment https://towndollars.com/api/openings;"));
 for (const price of ['$49.99','$99.99','$299']) {
   assert(html.includes('class="plan-price">'+price+'</strong>'));
   assert(html.includes('<b>'+price+'</b>'));
@@ -84,7 +84,9 @@ assert.equal(html.match(/<a [^>]*href="#services"/g).length,4);
 assert(html.includes('id="restore"') && html.includes('id="editReceipt"'));
 console.log('PASS · report digest, full coverage, editable receipt, appeal links and price cards');
 
-assert(html.includes('Reservations are closed.') && html.includes('50% deposit') && !html.includes('$10 deposit'));
+assert(!html.includes('deposit') && html.includes('Notify me when available'));
+assert.equal(html.match(/<form /g).length,1);
+assert(html.includes('required id="leadConsent"') && html.includes('fetch("/api/openings"'));
 assert(!html.match(/<input [^>]*id="acknowledge"[^>]*checked/i));
 assert(html.match(/<button [^>]*data-plan=/g).length===3);
 assert(html.includes('No outcome is guaranteed.'));
@@ -92,23 +94,12 @@ assert(!html.includes('44.42')&&!html.includes('328 million'));
 console.log('PASS · 598 funded lines, every cent reconciled, 68 school accounts, disclosure and reservation limits');
 
 assert.equal(require('./budget-build.cjs')(html),html);
-assert.equal((html.match(/fetch\(/g)||[]).length,1);
+assert.equal((html.match(/fetch\(/g)||[]).length,2);
 assert(html.includes('fetch("/api/acknowledgment",'));
 assert(html.includes('body:JSON.stringify({plan:key,version:disclosureVersion,checked:true,reference})'));
 assert(html.includes('credentials:"omit"'));
 assert(html.includes('referrerPolicy:"strict-origin"'));
-const datesAndPrices=html.slice(html.indexOf('function offerWindow('),html.indexOf('function refreshAvailability('));
-const {offerWindow,splitPrice}=Function(datesAndPrices+'; return {offerWindow,splitPrice}')();
-for(const [at,closed,current] of [
-  ['2027-01-01T04:59:59.999Z',true,true],['2027-01-01T05:00:00Z',false,true],
-  ['2027-01-16T04:59:59.999Z',false,true],['2027-01-16T05:00:00Z',false,false]
-])assert.deepEqual(offerWindow(Date.parse(at)),{closed,current});
-for(const [price,deposit,balance] of [[4999,2500,2499],[9999,5000,4999],[29900,14950,14950]]){
-  assert.deepEqual(splitPrice(price),{deposit,balance});
-  assert.equal(deposit+balance,price);
-}
-assert(html.includes('datetime="2027-01-15"')&&html.includes("No payment today."));
-console.log("PASS · availability, Eastern cutoffs and deposits + balances");
+assert(html.includes('2027-01-01T00:00:00-05:00'));
 const contract=require('../lib/disclosure.json');
 assert(html.includes('const disclosureVersion="'+contract.version+'";'));
 const label=id=>html.split('id="'+id+'">')[1].split(/<\/(?:span|p)>/)[0].replace(/<[^>]+>/g,'');
