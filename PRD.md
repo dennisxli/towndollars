@@ -73,6 +73,12 @@ This limited change replaces the sample breakdown, informational-only package co
 - Show the limits of the selected service next to an optional unchecked acknowledgment. Offer an exact dated copy to the visitor. With owner approval only, permit one same-origin function and private storage for anonymous records of affirmative acknowledgment. Include receipt ID, server time, version, wording, selected package and price, action and a verification digest. Disclose retention before the click. Reject unrecognized data. Exclude names, addresses, device identifiers, searches, values, supporting evidence and questionnaire answers. No public record lookup. A local copy alone is not a business record. An anonymous record cannot authenticate a person, promise admissibility or serve as booking or payment consent.
 - Recheck desktop, narrow screens, keyboard, large text, correction and print flows, both calculations, toggle behavior, all subtotals, disclosure failure and closed booking state. Gate public changes on owner scope. A technical test is never a resident acknowledgment.
 
+## Release 1.8 · Free opening notifications
+
+Owner approved December 18, 2026. Supersedes the deposit and contact restrictions in 1.7 for this purpose only. Keep all three prices. After reviewing the disclosure, residents may request one email about the next opening for their selected package. Saving the anonymous disclosure remains optional. Require full name, email and separate affirmative email consent. Phone is optional and grants no calling or SMS permission. No marketing, checkout, automatic booking or appeal filing.
+
+Store only the submitted contact fields, package, random case ID, server timestamp, consent text and expiration in private Supabase. Delete after 90 days. Never join with searches, questionnaire answers or anonymous receipts. Use the private CRM for follow-up with opaque IDs. Never expose the shared project's admin credentials. Confirm only after storage succeeds, handle retries and duplicate submissions, and keep the free guide available. The team handles appointment emails manually.
+
 ## Release 1.7 · Availability after disclosure
 
 December 18, 2026. The owner replaces the proposed $10 reservation fee with a 50% refundable deposit for priority consideration. This release supersedes the availability and reservation restrictions in 1.5 and 1.6 only as specified here. It does not authorize taking money before the commercial gates are satisfied.
