@@ -21,6 +21,10 @@ For a local HTTP preview, run this from the repository root and open [localhost:
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
+### Compare packages locally
+
+Run `node tools/packages/build.cjs` from the project root and open `tools/packages/Packages-Preview.html`. Choose **Packages** to compare the proposed $49.99 evaluation, $99.99 simple appeal proposal and $299 in-depth review with a 30-minute consultation. Each includes a list of records to gather. The generated page uses the public directory and has no booking or payment flow. Vercel excludes `tools/` from the free release. Keep automatic valuations and booking rehearsals separate.
+
 ## Files
 
 | File | Purpose |
@@ -30,7 +34,8 @@ python3 -m http.server 8000 --bind 127.0.0.1
 | [brand/](brand/) | Scalable logos, town hall and receipt mark, profile image and link preview |
 | [favicon.svg](favicon.svg), [favicon.ico](favicon.ico), [apple-touch-icon.png](apple-touch-icon.png) | Browser and home screen icons |
 | [tools/parcel_index.py](tools/parcel_index.py) | Build the local search index from the dated town report |
-| [tools/check.cjs](tools/check.cjs) | Check index integrity, tax arithmetic and sample allocation |
+| [tools/check.cjs](tools/check.cjs) | Check index integrity, tax arithmetic, sample allocation and package separation |
+| [tools/packages/](tools/packages/) | Local package comparison generator, HTML and styles |
 | [README.md](README.md) | Local preview, checks and hosting |
 | [PRD.md](PRD.md) | Three releases, users, evidence and acceptance tests |
 | [HTML-INSTRUCTIONS.md](HTML-INSTRUCTIONS.md) | Reference order, controls, math and accessibility |

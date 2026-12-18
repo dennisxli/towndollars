@@ -418,9 +418,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
   .intro{font-size:clamp(1.06rem,1.55vw,1.19rem);line-height:1.5;color:var(--muted);max-width:30rem}
   .entry h1{font-size:clamp(2.5rem,4.7vw,3.9rem);letter-spacing:-.044em}
-  #searchWrap{margin:1.4rem 0 .85rem;position:relative;z-index:2}
-  .searchbox{display:flex;align-items:center;background:var(--panel);border:1.5px solid var(--green);box-shadow:0 3px 6px #1537270a;border-radius:.7rem;padding:0 .25rem 0 1rem;margin-top:.5rem}
-  .searchbox:focus-within{outline:3px solid var(--track);outline-offset:3px}
+  #searchWrap{margin:1rem 0 .8rem;position:relative;z-index:2}
+  .searchbox{display:flex;align-items:center;background:var(--panel);border:1.5px solid var(--track);box-shadow:0 3px 6px #1537270a;border-radius:.65rem;padding:0 .25rem 0 1rem;margin-top:.1rem}
   .searchbox>svg{color:var(--green);width:1.4rem;height:1.4rem}
   #address{flex:1;font-size:1.06rem;line-height:1.35;border:0;background:transparent;min-height:3.65rem;padding:.6rem .72rem;outline:none;box-shadow:none}
   #address::placeholder{color:var(--muted);opacity:1}
@@ -431,13 +430,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   #addressList li:hover,#addressList li[aria-selected=true]{background:var(--soft);box-shadow:inset 4px 0 var(--green)}
   #addressList li strong,#addressList li small{display:block}
   #addressStatus{margin-top:.45rem}
-  .tasks,.privacy,.baseline,.extra,.difference{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem}
-  .tasks>*{min-height:3.45rem;display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:700;line-height:1.25;text-align:center;padding:.8rem .6rem}
-  .tasks .primary{flex:1.14 1 13.4rem}
-  #appealStart{flex:1 1 12rem;text-decoration:none;border:1.5px solid var(--green);border-radius:.7rem}
-  #appealStart:hover{background:var(--soft);text-decoration:underline}
+  .privacy,.baseline,.extra,.difference{display:flex;align-items:center;flex-wrap:wrap;gap:.65rem}
   .privacy,.baseline{justify-content:space-between;margin-top:.45rem;font-size:.92rem;color:var(--muted)}
-  .privacy .text-btn{padding-inline:.05rem;text-decoration:underline;text-underline-offset:.18rem}
   .privacy span{display:inline-flex;align-items:center;gap:.3rem}
   #inputs{margin-top:.7rem;border-top:1px solid var(--line)}
   .extra>div{flex:1 1 10rem}
@@ -485,21 +479,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   #privacy{max-width:44rem}
   .baseline{justify-content:flex-start;gap:.9rem 1.4rem;margin:0 0 .45rem}
   .baseline a{padding:.55rem 0}
-  @media (max-width:58rem){.tasks>*{flex-basis:100%!important}.privacy{gap:.2rem .75rem}}
-  @media (max-width:53rem){.entry h1{font-size:clamp(2.2rem,10vw,3.55rem)}.paper{margin:.6rem 0 1rem}.tasks>*{min-height:3.18rem}.privacy{margin:.5rem 0 .1rem}#searchWrap{margin:1rem 0 .75rem}}
-  @media (max-width:35rem){.intro{font-size:1.025rem}.privacy{justify-content:center}.privacy .text-btn{padding-top:.15rem;padding-bottom:.15rem}.searchbox{padding-left:.65rem}#address{padding:.5rem;font-size:1rem;min-height:3.25rem}.scene{margin:.8rem 0}.paper td{font-size:.88rem}.paper thead th,.paper tbody th{font-size:.875rem}#rAnnual{font-size:1.8rem}.paper-prompt{font-size:.95rem}}
+  @media (max-width:58rem){.privacy{gap:.2rem .75rem}}
+  @media (max-width:53rem){.entry h1{font-size:clamp(2.2rem,10vw,3.55rem)}.paper{margin:.6rem 0 1rem}.privacy{margin:.5rem 0 .1rem}#searchWrap{margin:.7rem 0 .75rem}}
+  @media (max-width:35rem){.intro{font-size:1.025rem}.privacy{justify-content:center}.searchbox{padding-left:.65rem}#address{padding:.5rem;font-size:1rem;min-height:3.25rem}.scene{margin:.8rem 0}.paper td{font-size:.88rem}.paper thead th,.paper tbody th{font-size:.875rem}#rAnnual{font-size:1.8rem}.paper-prompt{font-size:.95rem}}
   @media(max-width:22rem){.entry h1{font-size:2rem}.paper td,.paper tbody th,.paper thead th{font-size:.82rem}.paper th,.paper td{padding-inline:.06rem}}
   @media(forced-colors:active){#addressList li[aria-selected=true]{outline:2px solid Highlight}.scene{forced-color-adjust:none;background:ivory}}
   @media print{#printReceipt p{white-space:pre-line}}
   @supports not (aspect-ratio:1/1){
-    .tasks,.extra,.baseline{margin-inline:-.3rem}
-    .tasks>*,.extra>div,.baseline>*{margin:.3rem}
-    .tasks{margin-block:-.3rem}
-    .tasks .primary svg{margin-left:.35rem}
     .privacy svg{margin-right:.3rem}
     .privacy>span{padding-right:.5rem}
   }
-  @media(min-width:53.01rem){#receipt{align-items:start}.entry{padding-top:1.05rem}.paper{align-self:start!important}}
+  @media(min-width:53.01rem){.paper{align-self:start!important}}
   #receipt,#ticket,#about{scroll-margin-top:1.1rem}
   #viewWest{margin-top:1rem}
   .paper a:focus{outline-offset:2px}
@@ -508,6 +498,42 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   #inputs #inputHint a{font-weight:700}
   @media(min-width:53.01rem) and (min-height:43rem){
     #ticket{position:sticky;top:calc(var(--header-height,5rem) + 1.5rem)}
+  }
+  /* Keep one primary task and a direct route to the free appeal guide. */
+  .entry h1{margin:.86rem 0 .8rem;line-height:1.01}
+  .entry .intro{max-width:28rem}
+  @media(min-width:53.01rem){#receipt .entry:has(#inputs:not([hidden])){align-self:start}}
+  .searchHeading,.appealPaths{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .searchHeading .text-btn{padding:.35rem 0;text-decoration:underline;text-underline-offset:.2em;font-weight:600}
+  .searchHeading label{padding-right:.6rem}
+  .searchbox:focus-within{outline:2px solid var(--green);outline-offset:2px;border-color:var(--green)}
+  #understand,#appealStart{display:flex;align-items:center;justify-content:center;width:100%;font-weight:700;text-align:center}
+  #understand{font-size:1.13rem;min-height:3.65rem;box-shadow:0 3px 6px #10332012}
+  #understand:focus-visible{outline:3px solid #32669c;outline-offset:3px}
+  #understand svg,.receiptNext svg,#appealStart svg{transform:rotate(-90deg);margin-left:.6rem;width:1.1em}
+  #understand,#appealStart,.receiptNext{gap:0}
+  .appealPaths{margin-top:.66rem}
+  #appealStart{border:1px solid var(--green);border-radius:.65rem;font-size:1.04rem;min-height:3.2rem;padding:.65rem;text-decoration:none}
+  #appealStart:hover{background:var(--soft);text-decoration:underline}
+  .privacy{justify-content:center;margin:.8rem 0 0}
+  @media(max-width:34rem){#searchWrap{margin-top:.45rem}.privacy span{padding-right:0}}
+  .receiptNext{display:flex;align-items:center;justify-content:center;min-height:3rem;font-weight:bold;line-height:1.3}
+  .entry .eyebrow{font-size:.86rem;letter-spacing:.095em}
+  @media(min-width:53.01rem){
+    #sectionLinks{flex:0 1 auto;gap:clamp(.8rem,2.9vw,2.2rem)}
+    .nav{gap:1rem}
+    .entry h1{font-size:clamp(2.7rem,4.74vw,3.8rem)}
+    #receipt .entry{align-self:center;padding-top:0}
+    #receipt{align-items:center}
+  }
+  @media(max-width:53rem){
+    .entry h1{margin:.75rem 0}
+    #understand{min-height:3.45rem;font-size:1.06rem}
+    .searchHeading .text-btn{font-size:.92rem}
+  }
+  @media(max-width:22rem){.searchHeading label{font-size:1rem}.searchHeading .text-btn{font-size:.875rem}}
+  @supports not (aspect-ratio:1/1){
+    @media(min-width:53.01rem){#sectionLinks a{margin:0 .78rem}}
   }
 
 </style>
@@ -565,9 +591,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="entry">
         <div class="eyebrow"><svg aria-hidden="true"><use href="#pin"/></svg>West Hartford, CT</div>
         <h1 id="headline">Your property tax,<br><em>explained.</em></h1>
-        <p class="intro">See how your bill adds up, compare your home’s old and new values, and learn how to appeal.</p>
+        <p class="intro">See how your bill adds up, what changed in your assessment and how to appeal.</p>
         <div id="searchWrap">
-          <label for="address">Find your home</label>
+          <div class="searchHeading"><label for="address">Find your home</label>
+            <button class="text-btn" id="manual">Enter values manually</button>
+          </div>
           <div class="searchbox">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
             <input id="address" type="text" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" maxlength="100" placeholder="Street address or parcel ID" aria-describedby="addressStatus">
@@ -578,11 +606,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div>
         <div class="tasks">
           <button class="primary" id="understand">Understand my tax bill <svg aria-hidden="true"><use href="#arrow"/></svg></button>
-          <a href="#deadlines" id="appealStart">Appeal my assessment</a>
+          <div class="appealPaths">
+            <a href="#deadlines" id="appealStart">Appeal my assessment <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <!-- package-action -->
+          </div>
         </div>
         <div class="privacy">
-          <span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Search stays on this device</span>
-          <button class="text-btn" id="manual">Enter values manually</button>
+          <span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Your search stays on this device</span>
         </div>
         <div id="inputs" hidden>
           <div class="field-head"><label for="valueInput">Prior market value</label><button class="text-btn" id="resetBtn">Reset</button></div>
@@ -640,7 +670,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </svg>
 
           <div class="lines"><div><span>Market value</span><b>Town appraisal</b></div><div><span>Assessed value</span><b>70% of market</b></div><div><span>Mill rate</span><b>Tax per $1,000</b></div></div>
-          <p class="paper-prompt">Find your home to see your numbers.</p>
+          <p class="paper-prompt">Enter values from your notice to see your estimate.</p>
         </div>
         <div id="property" hidden>
           <p id="sourceLine"><a id="pageLink" target="_blank" rel="noopener noreferrer">View town record</a> · <span id="pid"></span></p>
@@ -673,6 +703,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </details>
           <div class="paper-actions"><button id="printBtn"><svg aria-hidden="true"><use href="#print"/></svg>Print receipt</button><button id="copyBtn"><svg aria-hidden="true"><use href="#copy"/></svg>Copy summary</button></div>
           <p class="small" id="actionToast" role="status"></p>
+          <a class="receiptNext" href="#deadlines">Review my assessment <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
         <span id="receiptStatus" class="sr-only" role="status" aria-atomic="true"></span>
       </article>
@@ -688,10 +719,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="appeals">
         <p class="eyebrow">Free appeal guide</p>
         <h2 id="deadlineTitle">Does the new value look right?</h2>
-        <p id="appealSummary">An appeal challenges the value the town assigned to your property. Start by checking the details it used.</p>
-        <p>The Board of Assessment Appeals decides your case. You can file directly with the town.</p>
+        <p id="appealSummary">Check how the town described your home. An error in size or condition could affect its value.</p>
+        <p>You can file directly with West Hartford’s Board of Assessment Appeals. The Board decides your case.</p>
         <a class="primary" href="https://www.westhartfordct.gov/government-services/boards-commisions/board-of-assessment-appeals">Check filing dates and forms <svg aria-hidden="true"><use href="#out"/></svg></a>
-        
+        <!-- package-guide -->
       </div>
       <div>
         <h2>Prepare your evidence</h2>
@@ -709,7 +740,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div>
       </div>
     </section>
-    
+    <!-- package-comparison -->
     <section id="budget" class="section" tabindex="-1" aria-labelledby="budgetTitle">
       <div class="eyebrow">Town spending</div>
       <h2 id="budgetTitle">Where your tax dollars go</h2>

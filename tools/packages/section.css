@@ -1,0 +1,59 @@
+  /* The calculator stays primary. Packages are optional. */
+  #sectionLinks a[href="#services"]{color:var(--green);font-weight:700}
+  .appealPaths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem}
+  #appealStart,#packageLink{display:flex;align-items:center;justify-content:center;font-size:1rem;min-height:3.3rem;height:100%;font-weight:700;text-align:center;line-height:1.32;padding:.65rem .48rem}
+  #appealStart svg{display:none}
+  #packageLink{color:var(--green);border-radius:.65rem;background:var(--soft);text-decoration:none}
+  #packageLink:hover{box-shadow:inset 0 0 0 1px var(--green);text-decoration:underline}
+  #packageLink svg{margin-left:.42rem}
+  #services{padding-top:clamp(1.8rem,3.5vw,3rem)}
+  #services .eyebrow{margin:0 0 .65rem}
+  #services .lede{max-width:64rem;margin:.8rem 0 1.65rem}
+  #services .lede a{font-weight:700}
+  #services .plan-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.1rem;align-items:start}
+  #services article{padding:clamp(1rem,2.1vw,1.6rem);border:1px solid var(--line);border-radius:.9rem;background:var(--panel);box-shadow:0 5px 15px #223b2906}
+  #services .plan-line{display:flex;align-items:center;text-transform:uppercase;font-size:.82rem;font-weight:700;letter-spacing:.07em;color:var(--green)}
+  #services .plan-line svg{width:2.05rem;height:2.05rem;margin-right:.66rem}
+  #services .light{stroke:#eda92f;fill:#f7be55}
+  #services h3{font:700 clamp(1.45rem,2.08vw,1.68rem)/1.12 var(--display);letter-spacing:-.03em;margin:1.1rem 0 .5rem}
+  #services .plan-price{display:block;font:700 2.35rem/1.15 var(--digits);color:var(--green);letter-spacing:-.05em;padding-bottom:1rem;border-bottom:1px dashed var(--track)}
+  #services ul{list-style:none;margin:.76rem 0 .9rem;padding:0;line-height:1.45}
+  #services li{position:relative;margin:.72rem 0;padding-left:1.52rem}
+  #services li::before{content:"";position:absolute;left:.12rem;top:.31rem;width:.35rem;height:.68rem;border:solid var(--green);border-width:0 2px 2px 0;transform:rotate(45deg)}
+  #services details{padding:0;border:0;border-top:1px solid var(--line);background:none;margin:0;border-radius:0}
+  #services summary{padding:.78rem 0 .45rem;font-weight:700;min-height:2.95rem;color:var(--green)}
+  #services details p{color:var(--muted);font-size:.975rem;margin:.35rem 0 .75rem}
+  #services .footnote{max-width:64rem}
+  @media(min-width:56.01rem){
+    #services article{display:grid;grid-template-rows:auto auto auto 1fr auto;align-self:stretch}
+    #services .plan-options:has(details[open]) article{align-self:start}
+  }
+  @supports (grid-template-rows:subgrid){
+    @media(min-width:56.01rem){
+      #services .plan-options article{grid-row:span 5;grid-template-rows:subgrid;row-gap:0;align-self:stretch}
+    }
+  }
+  #services .package-jumps{display:none}
+  @media(max-width:56rem){
+    #services .package-jumps{display:block;margin:0 0 1.5rem;border-block:1px solid var(--line)}
+    .package-jumps a{display:flex;min-height:3.15rem;align-items:center;flex-wrap:wrap;padding:.55rem .1rem;font-weight:600;text-decoration:none}
+    .package-jumps a+a{border-top:1px solid var(--line)}
+    .package-jumps a:hover span{text-decoration:underline}
+    .package-jumps span{padding-right:.5rem;flex:1 1 10rem}
+    .package-jumps b{font:700 1.06rem var(--digits);white-space:nowrap}
+    .package-jumps b::after{content:"↓";margin-left:.6rem}
+
+    #services .plan-options{grid-template-columns:1fr}
+    #services article{padding:1.3rem}
+    #services h3{margin:.85rem 0 .4rem}
+    #services .plan-price{font-size:2rem;padding-bottom:.9rem}
+    #services ul{margin:.95rem 0}
+  }
+  @media(max-width:29rem){
+    .appealPaths{grid-template-columns:1fr;gap:.4rem}
+    #packageLink{background:transparent;text-decoration:underline;min-height:2.75rem}
+    .privacy{margin-top:.25rem}
+    #services .eyebrow{font-size:.8rem}
+    #services article{padding:1.15rem}
+  }
+  @media(max-width:22rem){#sectionLinks{column-gap:.27rem}#sectionLinks a{font-size:.81rem}}

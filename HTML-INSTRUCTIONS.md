@@ -11,7 +11,7 @@ The [source artwork](brand/) includes light and dark versions with outlined lett
 ## Path through the site
 
 1. Keep the town selector and links to My bill, Appeals, Spending and About visible at phone and desktop widths.
-2. Start with address search and two distinct actions, **Understand my tax bill** and **Appeal my assessment**. Keep manual entry available. Show the paper receipt alongside on desktop and below on phones.
+2. Place manual entry beside the address label. Follow the search field with one full-width **Understand my tax bill** button and an outlined **Appeal my assessment** link. Link back to the appeal guide from the calculated receipt. Show the paper receipt alongside on desktop and below on phones.
 3. Keep the Tax Office, Assessor and Board links together. The no-cost checklist covers the property card, comparable sales and requested corrections. The Board handles dates, forms and filing.
 4. Offer town budget links and a separate, labeled example that never uses a visitor's address or household amount. Show the spending toggle within that example. Keep the reminder preview and local correction note in the resources section.
 5. Route `#about` to the mission, origins, independence and privacy commitments. Keep the copyright and “not a financial audit” visible in the shared footer.
@@ -32,3 +32,7 @@ The [source artwork](brand/) includes light and dark versions with outlined lett
 - Use semantic headings, a skip link, explicit labels, native controls, visible focus, pressed states and polite status notices. Respect reduced motion. Check that linked sections and keyboard focus clear the header.
 - Separate chart segments visually. Pair colors with text. Target 4.5:1 contrast for ordinary text and 3:1 for large text, focus indicators and control boundaries.
 - Test Tab, Enter, arrow keys, navigation, shortcuts, return, both views, invalid input, reminder, checklist, copy fallback, print and correction sharing. Check the two [reference receipts](README.md#verify-the-receipt), both category totals and the hosted page. Record physical-device, assistive technology and homeowner testing separately from simulations.
+
+## Package comparison
+
+The comparison build adds **Packages** to navigation, **Compare packages** next to the appeal link and a link from the free appeal guide. Show the three prices in parallel on larger screens. Provide a compact list of jump links above the stacked phone cards. Each card explains what the service includes and what evidence to gather. Keep these links local. No booking, outcome claim, data collection or submission. Keep commercial components outside the free release.

@@ -4,6 +4,12 @@ Use GitHub for version history and Vercel Hobby for the non-commercial concept. 
 
 Publish the free release only. Keep local valuation exports, private previews and customer data out of the repository. Check the [Release 1.5 requirements](PRD.md) and the active hosting agreement before any commercial launch. Keep the original export private. The committed page opens on the West Hartford property finder with the town selector under **Change town**. Use this version for previews. Do not upload a whole downloads folder or any credentials.
 
+## Package comparison
+
+The [Hobby terms](https://vercel.com/legal/terms) limit the current site to noncommercial use. Leave `/tools/` in `.vercelignore`. Run `node tools/check.cjs` and `node tools/packages/build.cjs` locally. The generated page at `tools/packages/Packages-Preview.html` uses the same free parcel directory and has no reservation, contact or checkout features. Keep the generated file out of Git.
+
+When the owner decides to pay for commercial hosting, use the [team dashboard](https://vercel.com/dennis-lis-projects), then **Settings → Billing → Plan → Upgrade**. Only the owner reviews the price, seats, usage controls and payment method and confirms the upgrade. Check [current Pro pricing](https://vercel.com/docs/plans/pro-plan) first. Once the hosting and service scope checks in the PRD are complete, use the generated comparison as the new static entry point in a reviewed release and revise the free-only checks. Recheck the project, SHA, HTTPS, mobile links and price cards. Leave payment and booking off.
+
 ## Reusable ChatGPT deployment prompt
 
 The original December 17 handoff follows. Its Porkbun instructions are historical. The domain is already registered and managed through Vercel. Use section C for the current setup. For future edits, follow the current [HTML instructions](HTML-INSTRUCTIONS.md) and committed `index.html` wherever the original prompt differs. Keep the root files, the `brand/` folder and the Vercel link. Follow INSTRUCTIONS.md and PRD.md first. Only West Hartford has a receipt in the current preview. Keep the other four towns marked “Coming soon” and withhold unverified dates.

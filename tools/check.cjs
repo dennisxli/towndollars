@@ -37,3 +37,23 @@ for(let market=200000;market<=1200000;market+=10000) {
 assert(!/localStorage|sessionStorage|navigator.sendBeacon|fetch\(|XMLHttpRequest|<script[^>]+src=|<form\b/.test(html));
 assert(html.includes('not a financial audit')&&html.includes('Illustrative figures only.'));
 console.log('PASS · directory coverage, full slider, allocation, disclosure and privacy checks');
+
+// Keep the noncommercial deployment and the standalone price comparison distinct.
+const withPackages = require('./packages/build.cjs');
+const preview = withPackages(html);
+assert(!html.includes('id="services"') && !html.includes('$49.99'));
+for (const page of [html,preview]) {
+  assert(page.includes('id="understand">Understand my tax bill'));
+  assert(page.includes('href="#deadlines" id="appealStart"'));
+  assert(!/planDraft|<form\b|type="submit"|<iframe|<script[^>]+src=/.test(page));
+  assert(page.includes("form-action 'none'") && page.includes("connect-src 'none'"));
+}
+for (const price of ['$49.99','$99.99','$299']) {
+  assert(preview.includes('class="plan-price">'+price+'</strong>'));
+  assert(preview.includes('<b>'+price+'</b>'));
+}
+assert(preview.includes('30-minute consultation'));
+assert(preview.includes('id="packageLink" href="#services"'));
+assert.equal(preview.match(/<a [^>]*href="#services"/g).length,3);
+assert.equal(preview.match(/<script[^>]*>[\s\S]*?<\/script>/g).join(''), html.match(/<script[^>]*>[\s\S]*?<\/script>/g).join(''));
+console.log('PASS · free site, three package links, matching prices and unchanged scripts');
