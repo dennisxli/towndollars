@@ -73,6 +73,10 @@ This limited change replaces the sample breakdown, informational-only package co
 - Show the limits of the selected service next to an optional unchecked acknowledgment. Offer an exact dated copy to the visitor. With owner approval only, permit one same-origin function and private storage for anonymous records of affirmative acknowledgment. Include receipt ID, server time, version, wording, selected package and price, action and a verification digest. Disclose retention before the click. Reject unrecognized data. Exclude names, addresses, device identifiers, searches, values, supporting evidence and questionnaire answers. No public record lookup. A local copy alone is not a business record. An anonymous record cannot authenticate a person, promise admissibility or serve as booking or payment consent.
 - Recheck desktop, narrow screens, keyboard, large text, correction and print flows, both calculations, toggle behavior, all subtotals, disclosure failure and closed booking state. Gate public changes on owner scope. A technical test is never a resident acknowledgment.
 
+## Release 1.9 · Opening form quality
+
+Owner approved December 18. Supersedes optional phone in 1.8. Require a plausible full name, email and US phone. Allow Test Johnson only as a labeled test excluded from outreach. Phone is for matching requests only. Record the exact one-email permission, version, time and expiry. Mirror consent and case ID in the dedicated CRM. Never infer call, text or marketing permission. No profiles.
+
 ## Release 1.8 · Free opening notifications
 
 Owner approved December 18, 2026. Supersedes the deposit and contact restrictions in 1.7 for this purpose only. Keep all three prices. After reviewing the disclosure, residents may request one email about the next opening for their selected package. Saving the anonymous disclosure remains optional. Require full name, email and separate affirmative email consent. Phone is optional and grants no calling or SMS permission. No marketing, checkout, automatic booking or appeal filing.
