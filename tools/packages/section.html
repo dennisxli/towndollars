@@ -104,9 +104,9 @@
         <form id="openingForm" method="post">
           <label>Full name<input id="leadName" required autocomplete="name" maxlength="100" pattern=".*\S.*"></label>
           <label>Email address<input id="leadEmail" required type="email" autocomplete="email" maxlength="254" pattern=".+@.+[.].+"></label>
-          <label>Phone number (optional)<input id="leadPhone" type="tel" autocomplete="tel" maxlength="30" aria-describedby="phoneHint"></label>
-          <p class="small" id="phoneHint">We won’t call or text you without separate permission.</p>
-          <label class="opt"><input type="checkbox" required id="leadConsent" autocomplete="off"><span>Email me once when an appointment opens for this package.</span></label>
+          <label>US phone number<input id="leadPhone" required placeholder="(860) 555-0123" type="tel" autocomplete="tel" maxlength="30" aria-describedby="phoneHint"></label>
+          <p class="small" id="phoneHint">Used to match your request only. We won’t call or text you.</p>
+          <label class="opt"><input type="checkbox" required id="leadConsent" autocomplete="off"><span>Email me once if an appointment opens for this package within 90 days. I’m not agreeing to calls, texts or other marketing. No purchase is required.</span></label>
           <p class="small">We keep this request privately for 90 days. No marketing. Your property search and disclosure receipt stay separate.</p>
           <button id="notify" type="submit" class="primary">Notify me when available</button>
         </form>

@@ -1,15 +1,16 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {handler,valid} from '../lib/openings.mjs';
-const lead={name:'Example',email:'test@example.invalid',phone:'',plan:'proposal',consent:true,version:'opening-1'};
+const lead={name:'Test Johnson',email:'test@example.invalid',phone:'8605550100',plan:'proposal',consent:true,version:'opening-2'};
 test('opt-in, minimal payload, private writes and accurate failures',async()=>{
   for(const plan of ['consult','evaluation','proposal'])assert(valid({...lead,plan}));
   assert(valid({...lead,phone:'(860) 555-0100'}));
-  for(const change of [{name:' '},{email:'no'},{phone:'abc'},{consent:false},{consent:'true'},{plan:'other'},{version:'old'},{address:'test'},{reference:'test'}])assert(!valid({...lead,...change}));
+  for(const change of [{name:' '},{name:'Test Test'},{name:'asdf qwerty'},{name:'123 Smith'},{phone:''},{phone:'1234567890'},{email:'a..b@x.com'},{email:'a@a-.com'},{email:'no'},{phone:'abc'},{consent:false},{consent:'true'},{plan:'other'},{version:'old'},{address:'test'},{reference:'test'}])assert(!valid({...lead,...change}));
   process.env.VERCEL_ENV='production';
   const headers={host:'towndollars.com',origin:'https://towndollars.com','content-type':'application/json'};
   const req={method:'POST',url:'/api/openings',headers,body:lead};
   const res={setHeader(){},status(x){this.code=x;return this},end(){return this.code},json(data){assert.deepEqual(data,{accepted:true});return this.code}};
+  assert(valid({...lead,name:'María O’Neil',phone:'+1 (860) 555-0110'}));
   let calls=0;
   const run=handler(async body=>{assert.deepEqual(body,lead);calls++});
   assert.equal(await run({...req,method:'GET'},res),405);

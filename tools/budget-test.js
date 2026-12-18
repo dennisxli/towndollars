@@ -78,11 +78,11 @@
       test(!$("availabilityStep").hidden&&$("termsStep").hidden&&document.activeElement===$("availabilityTitle"),"availability without saving");
       test($("savedCopy").hidden&&$("saveConfirmation").hidden&&!acknowledgmentCopies.has(btn.dataset.plan),"no passive consent");
       test($("openingPackage").textContent===$("scopePlan").textContent,"package");
-      test(!$("leadConsent").checked&&$("leadConsent").required&&$("leadEmail").required&&$("leadName").required&&!$("leadPhone").required,"consent");
+      test(!$("leadConsent").checked&&$("leadConsent").required&&$("leadEmail").required&&$("leadName").required&&$("leadPhone").required,"consent");
       test($("freeNext").hash==="#deadlines"&&!$("openingForm").checkValidity(),"free path and required fields");
-      $("leadName").value="Example";$("leadEmail").value="qa@example.invalid";
+      $("leadName").value="Test Johnson";$("leadPhone").value="8605550123";$("leadEmail").value="qa@example.invalid";
       test(!$("openingForm").checkValidity(),"permission required");
-      $("leadConsent").checked=true;test($("openingForm").checkValidity(),"valid without phone");
+      $("leadConsent").checked=true;test($("openingForm").checkValidity(),"valid with phone");
       $("openingForm").reset();
       layout("availability");
       $("reviewAgain").click();

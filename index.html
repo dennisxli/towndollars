@@ -800,12 +800,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   }
   #openingForm label{display:block;padding:0;background:none;font-weight:600;cursor:auto}
   #openingForm input:not([type=checkbox]){display:block;width:100%;min-width:0;margin-top:.3rem;padding:.65rem;background:var(--panel);color:var(--ink);border:1px solid var(--track);border-radius:.4rem;font:inherit;font-weight:400}
-  #openingForm label.opt{display:flex;cursor:pointer;font-weight:500}
-  #leadConsent{flex:0 0 1.4rem;width:1.4rem;height:1.4rem;margin:.15rem .6rem 0 0;accent-color:var(--green)}
+  #openingForm label.opt{display:grid;grid-template-columns:1.35rem minmax(0,1fr);gap:.65rem;align-items:start;line-height:1.45;cursor:pointer;font-weight:500}
+  #leadConsent{min-height:1.35rem;min-width:1.35rem;align-self:start;flex:0 0 1.4rem;width:1.4rem;height:1.4rem;margin:.06rem 0 0;accent-color:var(--green)}
   #openingPackage,#leadResult{font-weight:600;color:var(--green)}
   #leadResult:empty{display:none}
   #openingForm button:disabled{opacity:.65}
-  @media(max-width:22rem){#openingForm label.opt{display:block}}
+  #openingForm label.opt span{overflow-wrap:anywhere}
 /* packages:end */
 </style>
 </head>
@@ -1132,9 +1132,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <form id="openingForm" method="post">
           <label>Full name<input id="leadName" required autocomplete="name" maxlength="100" pattern=".*\S.*"></label>
           <label>Email address<input id="leadEmail" required type="email" autocomplete="email" maxlength="254" pattern=".+@.+[.].+"></label>
-          <label>Phone number (optional)<input id="leadPhone" type="tel" autocomplete="tel" maxlength="30" aria-describedby="phoneHint"></label>
-          <p class="small" id="phoneHint">We won’t call or text you without separate permission.</p>
-          <label class="opt"><input type="checkbox" required id="leadConsent" autocomplete="off"><span>Email me once when an appointment opens for this package.</span></label>
+          <label>US phone number<input id="leadPhone" required placeholder="(860) 555-0123" type="tel" autocomplete="tel" maxlength="30" aria-describedby="phoneHint"></label>
+          <p class="small" id="phoneHint">Used to match your request only. We won’t call or text you.</p>
+          <label class="opt"><input type="checkbox" required id="leadConsent" autocomplete="off"><span>Email me once if an appointment opens for this package within 90 days. I’m not agreeing to calls, texts or other marketing. No purchase is required.</span></label>
           <p class="small">We keep this request privately for 90 days. No marketing. Your property search and disclosure receipt stay separate.</p>
           <button id="notify" type="submit" class="primary">Notify me when available</button>
         </form>
@@ -1255,7 +1255,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <div class="baseline"><strong>© 2026 TownDollars</strong><a href="#about">About</a><a href="#corrections">Suggest a correction</a><a href="#privacy">Privacy</a></div>
   <p>Independent of the Town of West Hartford. This is not a financial audit, appraisal or legal advice.</p>
   <details id="privacy"><summary>How your information is handled</summary><p>Searches, calculations and changes to values run in this tab. TownDollars does not save your search, send your address to a server or sell your information. Links to official sites open their own services. Anyone you share a tax receipt with can see the values it contains.</p>
-  <p>Opening notifications are optional. We store your name, email, optional phone, package, consent and time privately for 90 days. We use the list only for appointment availability. We don’t sell it. The appeal questionnaire stays in this tab. If you check the separate disclosure box on TownDollars.com, we store an anonymous acknowledgment in private Vercel storage for 730 days, with deletion at the next UTC midnight. The receipt holds only the package and price, disclosure and version, checkbox action, time, random reference and checksum. It does not identify who checked the box. Our hosting provider processes ordinary network information to serve the site. Keep your downloaded copy if you need the reference later.</p></details>
+  <p>Opening notifications are optional. We store your name, email, phone number, package, consent and time privately for 90 days. We use the list only for appointment availability. We don’t sell it. The appeal questionnaire stays in this tab. If you check the separate disclosure box on TownDollars.com, we store an anonymous acknowledgment in private Vercel storage for 730 days, with deletion at the next UTC midnight. The receipt holds only the package and price, disclosure and version, checkbox action, time, random reference and checksum. It does not identify who checked the box. Our hosting provider processes ordinary network information to serve the site. Keep your downloaded copy if you need the reference later.</p></details>
 </div></footer>
 <div id="printReceipt"></div>
 <div id="printCorrection"><h1><span class="sr-only">TownDollars </span><svg class="td-logo" width="340" height="64" viewBox="0 0 340 64" aria-hidden="true"><use href="#td-logo"/></svg>Correction note</h1><p id="printedNote"></p><p>This is a local draft. No report has been submitted.</p></div>
@@ -1963,19 +1963,33 @@ function renderOpening(message=""){
     !keepReceipt?"Preview only. Join on TownDollars.com.":message);
   byId("leadResult").classList.toggle("save-failed",!!message);
 }
-byId("leadPhone").oninput=()=>byId("leadPhone").setCustomValidity("");
+function contactError(name,email,phone){
+  const parts=name.trim().split(/\s+/);
+  if(name.toLowerCase()!=="test johnson"&&(name.length>100||parts.length<2||
+    parts.some(p=>!/^\p{L}[\p{L}\p{M}.'’‐-]*$/u.test(p)||/^(test|fake|asdf|qwerty|unknown|null|testing|sample|placeholder|xxx+)$/i.test(p)||/^(.)\1{2,}$/i.test(p))||
+    /^(first name|full name|first last|john doe doe)$/i.test(name)))
+    return ["leadName","Enter your first and last name, without placeholder text."];
+  if(email.includes(".@")||email.length>254||email.split("@")[0].length>64||!/^(?!\.)(?!.*\.\.)[a-z0-9.!#$%&'*+\/=?^_{}|~-]+@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$/i.test(email))
+    return ["leadEmail","Enter a complete email address, such as name@example.com."];
+  if(!/^(?:\+?1[ .-]?)?(?:\([2-9]\d{2}\)|[2-9]\d{2})[ .-]?[2-9]\d{2}[ .-]?\d{4}$/.test(phone)||/^(\d)\1{9}$/.test(phone.replace(/\D/g,"").slice(-10)))
+    return ["leadPhone","Enter a 10-digit US phone number, such as (860) 555-0123."];
+  return null;
+}
+const contacts=["leadName","leadEmail","leadPhone"].map(byId);
+for(const field of contacts)field.oninput=()=>field.setCustomValidity("");
+openingForm.onreset=()=>contacts.forEach(field=>field.setCustomValidity(""));
 openingForm.onsubmit=async event=>{
   event.preventDefault();
   if(!selectedPlan||!keepReceipt||byId("availabilityStep").hidden)return;
   const plan=selectedPlan.dataset.plan;
   if(joining.has(plan)||joined.has(plan)||!openingForm.reportValidity())return;
-  const phone=byId("leadPhone").value.trim();
-  if(phone&&(!/^[+0-9 ().-]{7,30}$/.test(phone)||!/^\d{7,15}$/.test(phone.replace(/\D/g,"")))){
-    byId("leadPhone").setCustomValidity("Enter a phone number with 7 to 15 digits or leave it blank.");
-    openingForm.reportValidity();return;
+  const [name,email,phone]=contacts.map(field=>field.value.trim());
+  const invalid=contactError(name,email,phone);
+  if(invalid){
+    byId(invalid[0]).setCustomValidity(invalid[1]);openingForm.reportValidity();return;
   }
-  const body=JSON.stringify({name:byId("leadName").value.trim(),email:byId("leadEmail").value.trim(),phone,plan,
-    consent:byId("leadConsent").checked,version:"opening-1"});
+  const body=JSON.stringify({name:name.replace(/\s+/g," "),email,phone,plan,
+    consent:byId("leadConsent").checked,version:"opening-2"});
   joining.add(plan);renderOpening();
   const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
   try{

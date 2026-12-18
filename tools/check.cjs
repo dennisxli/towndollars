@@ -110,3 +110,8 @@ for(const [key,name] of Object.entries(contract.packages)){
   assert.equal(name,title+" · "+price);
 }
 console.log("PASS · exact terms, checkbox, plan and scope match server version",contract.version);
+
+const validator=fs.readFileSync(require('node:path').join(__dirname,'../lib/openings.mjs'),'utf8').split('export function valid')[0];
+assert(html.includes(validator));
+assert(html.includes('id="leadPhone" required'));
+assert(html.includes("Email me once if an appointment opens for this package within 90 days. I’m not agreeing to calls, texts or other marketing. No purchase is required."));

@@ -29,7 +29,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 1. Select **Check availability** on a package to read its scope and limits.
 2. Choose **View availability without saving** or check the optional acknowledgment. A confirmed save opens availability and provides a downloadable receipt. If confirmation fails, **Retry and continue** reuses the reference. Residents can also continue without retrying.
-3. Choose **Notify me when available** after entering a full name, email, optional phone and separate consent to one appointment email. Saving a disclosure is independent. Joining costs nothing and does not reserve a spot. No checkout, phone outreach or automatic emails.
+3. Choose **Notify me when available** after entering a full name, email, required US phone and separate consent to one appointment email. Saving a disclosure is independent. Joining costs nothing and does not reserve a spot. No checkout, phone outreach or automatic emails.
 
 The evaluation is $49.99, the simple appeal proposal is $99.99 and the in-depth review is $299. Appointments are unavailable through December 31, 2026. Later dates are unconfirmed.
 
@@ -39,7 +39,7 @@ On the production domain the optional checkbox creates a private receipt with th
 
 `POST /api/acknowledgment` uses separate private storage. There is no public read endpoint. The service uses a 730-day retention setting with expiry at the following UTC midnight. Review retention with counsel before taking orders. A checksum helps detect changes. Identity remains unverified. Download the copy before leaving the tab.
 
-The production endpoint in `api/openings.mjs` accepts only the contact fields, package, permission and version. The private Supabase table assigns a case ID and time. Repeated email and package pairs retain the first request and expiration. The hourly job in `api/expire-openings.mjs` purges expired rows. Use only unexpired cases for manual notification. Reconcile the CRM using case IDs only. Keep names, emails, phone numbers, searches and anonymous receipts out of the sync.
+The production endpoint in `api/openings.mjs` accepts only the contact fields, package, permission and version. The private Supabase table assigns a case ID and time. Repeated email and package pairs retain the first request and expiration. The hourly job in `api/expire-openings.mjs` purges expired rows. Exclude tests. Use only unexpired cases for manual notification. Reconcile the CRM using case IDs only. Keep names, emails, phone numbers, searches and anonymous receipts out of the sync.
 
 Authorized operators can locate the JSON file by receipt reference in **Vercel → Storage → private Blob store → Browser → acknowledgments**. Compare the stored JSON against a visitor copy locally with `node tools/verify-acknowledgment.mjs private.json visitor.txt`. The second argument is optional. The comparator checks the embedded JSON. Keep both files out of Git. Reserve `checks/` for synthetic tests.
 
