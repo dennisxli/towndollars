@@ -73,6 +73,12 @@ This limited change replaces the sample breakdown, informational-only package co
 - Show the limits of the selected service next to an optional unchecked acknowledgment. Offer an exact dated copy to the visitor. With owner approval only, permit one same-origin function and private storage for anonymous records of affirmative acknowledgment. Include receipt ID, server time, version, wording, selected package and price, action and a verification digest. Disclose retention before the click. Reject unrecognized data. Exclude names, addresses, device identifiers, searches, values, supporting evidence and questionnaire answers. No public record lookup. A local copy alone is not a business record. An anonymous record cannot authenticate a person, promise admissibility or serve as booking or payment consent.
 - Recheck desktop, narrow screens, keyboard, large text, correction and print flows, both calculations, toggle behavior, all subtotals, disclosure failure and closed booking state. Gate public changes on owner scope. A technical test is never a resident acknowledgment.
 
+## Release 1.10 · Assessment-first landing page
+
+Owner approved the December 18 mockup for production. Use “My assessment went up. Will my taxes?” and one primary address action. Route to free guidance before optional packages. Distinguish proposed assessments from current estimated taxes. Mark the receipt example illustrative. Use the selected receipt for My share. Keep the general spending entry and official filing links.
+
+Compare two user-entered annual bills locally in cents. Show annual difference, percentage against the earlier bill and monthly equivalent. Never save, send or infer causes from those amounts. Clear comparison inputs when changing properties or towns. Preserve the existing lead form, separate optional acknowledgment, consent, retention, private connections and free resources. Verify mobile, desktop, keyboard, print, both tax examples, changes in both directions and existing integrations before release.
+
 ## Release 1.9 · Opening form quality
 
 Owner approved December 18. Supersedes optional phone in 1.8. Require a plausible full name, email and US phone. Allow Test Johnson only as a labeled test excluded from outreach. Phone is for matching requests only. Record the exact one-email permission, version, time and expiry. Mirror consent and case ID in the dedicated CRM. Never infer call, text or marketing permission. No profiles.
