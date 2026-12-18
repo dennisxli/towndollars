@@ -863,6 +863,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 .yearStrip .increase,#budget .trend-up{color:#a2222b}
 @media(prefers-color-scheme:dark){.yearStrip .increase,#budget .trend-up{color:#ffaba9}}
 @media(max-width:38rem){.withYears .yearStrip{grid-template-columns:1fr}.yearStrip>div{display:flex;align-items:baseline;justify-content:space-between;gap:.2rem .6rem;flex-wrap:wrap}.yearStrip i{flex-shrink:0;display:none}}
+</style><style>
+#services .freeRoute{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem 1.25rem;margin-bottom:1.2rem}
+#services .freeRoute a{min-height:44px;display:inline-flex;align-items:center;font-weight:700}
+#municipalities{margin:2rem 0;padding:clamp(1rem,3vw,1.6rem);background:var(--soft);border-radius:.9rem;scroll-margin-top:calc(var(--header-height,6rem) + 1rem)}
+#municipalities h2{margin-top:0}
+#municipalities a{font-weight:700}
+#servicesTitle,#deadlineTitle{overflow-wrap:anywhere;text-wrap:balance}
 </style></head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -1077,13 +1084,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <section id="deadlines" class="section two" tabindex="-1" aria-labelledby="deadlineTitle">
       <div class="appeals">
         <p class="eyebrow">Free appeal guide</p>
-        <h2 id="deadlineTitle">Check your next step</h2>
+        <h2 id="deadlineTitle">Understand your assessment and your options</h2>
         <p id="appealSummary">If your assessment seems off, start with the facts. We’ll help you check the town’s records and put your evidence in order.</p>
         <p><strong>Now</strong> · Compare your notice with your property card. Ask the assessor about errors and informal review availability.</p>
 <p id="boardDate" hidden><strong>File by February 22, 2027</strong><br>West Hartford’s Board of Assessment Appeals expects applications in February for the October 2026 Grand List. Verify the form and delivery instructions below before filing.</p>
 <p><strong>After filing</strong> · Save proof of submission and watch for hearing instructions. You can file yourself for free. Only the Board decides your appeal.</p>
 <p class="small">Source · West Hartford Board of Assessment Appeals, checked December 18, 2026.</p>
-        <a class="primary" href="https://www.westhartfordct.gov/government-services/boards-commisions/board-of-assessment-appeals">Check filing dates and forms <svg aria-hidden="true"><use href="#out"/></svg></a>
+        <a class="primary" href="https://www.westhartfordct.gov/government-services/boards-commisions/board-of-assessment-appeals">Town filing dates and forms <svg aria-hidden="true"><use href="#out"/></svg></a>
         <a href="#services" class="help">Compare packages from $49.99 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
       <div>
@@ -1137,8 +1144,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <!-- packages:start -->
 <section id="services" class="section" tabindex="-1" aria-labelledby="servicesTitle">
   <div class="eyebrow">West Hartford · Appeal support</div>
-  <h2 id="servicesTitle">Compare appeal packages</h2>
-  <p class="lede">Use the <a href="#deadlines">free appeal guide</a> to file on your own, or compare the help we plan to offer.</p>
+  <h2 id="servicesTitle">Optional professional assistance</h2>
+  <p class="lede">You can file directly with West Hartford for free. The packages below are for homeowners who want help reviewing evidence or preparing a draft.</p>
+  <div class="freeRoute"><a class="primary" id="officialRoute" href="https://www.westhartfordct.gov/government-services/boards-commisions/board-of-assessment-appeals">Town filing dates and forms <svg aria-hidden="true"><use href="#out"/></svg></a><a href="#deadlines">Free appeal guide</a></div>
+  <p class="sr-only">Package availability</p>
   <p class="plan-availability"><strong id="availabilitySummary">Reservations are closed.</strong> <span id="availabilityIntro">Choose a package to get an email when a spot opens. Joining is free.</span></p>
   <div class="package-jumps" role="group" aria-label="Jump to a package"><a href="#evaluationPackage"><span>Evaluation</span><b>$49.99</b></a><a href="#proposalPackage"><span>Simple appeal proposal</span><b>$99.99</b></a><a href="#consultPackage"><span>In-depth review</span><b>$299</b></a></div>
   <div class="plan-options">
@@ -1355,6 +1364,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <p>We show how a home’s market value becomes an assessment, how the mill rate turns that assessment into a bill, and how town budgets fund schools, public services and long-term projects. A town pools its revenue, so a breakdown can explain priorities without tracing individual payments.</p>
     <h2>A clearer way to question a value</h2>
     <p>We help residents compare notices, spot details worth checking, find comparable sales and organize evidence. You choose whether to appeal. The town sets the rules and decides the outcome.</p>
+    <section id="municipalities" tabindex="-1" aria-labelledby="municipalTitle">
+      <h2 id="municipalTitle">For municipalities</h2>
+      <p>Why did my assessment rise? What does that mean for my bill? Where does the money go?</p>
+      <p>We’re interested in working with municipal staff to identify questions residents ask most often, check our explanations against public records and make official forms easier to find.</p>
+      <p>TownDollars is independent. Residents can explore the budget and reach the town’s filing instructions without signing up or buying anything.</p>
+      <a href="#budget">Explore West Hartford’s budget</a>
+    </section>
     <h2>Our commitments</h2>
     <p>Basic tax explanations and the appeal checklist are free. Searches stay in your browser. We don’t sell resident data, and the site does not submit an appeal for you.</p>
     <p>TownDollars is independent of the town. We provide educational tools. This is not a financial audit, appraisal or legal advice.</p>
@@ -1363,7 +1379,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </main>
 <footer><div class="wrap">
   <a href="#main" class="footer-brand" aria-label="TownDollars home"><svg class="td-logo" width="340" height="64" viewBox="0 0 340 64" aria-hidden="true"><use href="#td-logo"/></svg></a>
-  <div class="baseline"><strong>© 2026 TownDollars</strong><a href="#about">About</a><a href="#corrections">Suggest a correction</a><a href="#privacy">Privacy</a></div>
+  <div class="baseline"><strong>© 2026 TownDollars</strong><a href="#about">About</a><a href="#municipalities">Partner with TownDollars</a><a href="#corrections">Suggest a correction</a><a href="#privacy">Privacy</a></div>
   <p>TownDollars is software and an expert network. It is not a law firm or an appraiser and does not give legal or appraisal advice.</p><p>TownDollars is not affiliated with any town or the State of Connecticut. This is not a financial audit.</p>
   <details id="privacy"><summary>How your information is handled</summary><p>Searches, calculations and changes to values run in this tab. TownDollars does not save your search, send your address to a server or sell your information. Links to official sites open their own services. Anyone you share a tax receipt with can see the values it contains.</p>
   <p>A separate Board reminder request stores only your email, consent, request ID and dates until cancellation, 90 days or the end of filing day, whichever comes first. We use it for one deadline email only. <a href="#boardSignup">Manage a reminder</a>.</p><p>Opening notifications are optional. We store your name, email, phone number, package, consent and time privately for 90 days. We use the list only for appointment availability. We don’t sell it. The appeal questionnaire stays in this tab. If you check the separate disclosure box on TownDollars.com, we store an anonymous acknowledgment in private Vercel storage for 730 days, with deletion at the next UTC midnight. The receipt holds only the package and price, disclosure and version, checkbox action, time, random reference and checksum. It does not identify who checked the box. Our hosting provider processes ordinary network information to serve the site. Keep your downloaded copy if you need the reference later.</p></details>
@@ -2161,7 +2177,7 @@ range.oninput=()=>{amount.value=val(range.valueAsNumber);clearDraft();render()};
 byId("printBtn").onclick=()=>{if(receiptText){document.body.classList.remove("print-note");window.print()}};
 byId("copyBtn").onclick=()=>{if(receiptText)copyText(receiptText,byId("actionToast"),"Summary copied without your address or parcel ID.")};
 function showPage(){
-  const about=location.hash==="#about", west=activeTown==="west-hartford";
+  const about=["#about","#municipalities"].includes(location.hash), west=activeTown==="west-hartford";
   show("about",about);show("townContent",!about&&west);show("unavailable",!about&&!west);
   byId("sectionLinks").classList.toggle("switch-only",!about&&!west);
   show("topAppeal",about||west);
@@ -2169,7 +2185,7 @@ function showPage(){
   expand(picker,false);search.close();
   if(about){
     if(!west){activeTown="west-hartford";byId("townSelect").value=activeTown;document.querySelectorAll("[data-town]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.town===activeTown)))}
-    jumpTo(byId("about"));return
+    jumpTo(byId(location.hash.slice(1)));return
   }
   if(!west && !["#privacy","#corrections"].includes(location.hash)){jumpTo(byId("unavailable"));return}
   if(!west && location.hash==="#corrections"){chooseTown("west-hartford");byId("corrections").open=true;byId("corrections").scrollIntoView();return}

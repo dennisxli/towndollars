@@ -133,3 +133,7 @@ function checkSeries(row,source=0){
 checkSeries(root);
 assert(!recorded.size);
 console.log('PASS · historical schedules, no duplicate town keys or implicit zeros');
+
+assert(html.includes('id="servicesTitle">Optional professional assistance</h2>'));
+assert(html.includes('id="officialRoute" href="https://www.westhartfordct.gov/government-services/boards-commisions/board-of-assessment-appeals"'));
+assert(html.includes('href="#municipalities">Partner with TownDollars') && html.includes('id="municipalities"'));
