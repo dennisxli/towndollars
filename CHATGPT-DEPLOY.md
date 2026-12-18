@@ -6,7 +6,7 @@ Keep the original export private. The committed page opens on the West Hartford 
 
 ## Reusable ChatGPT deployment prompt
 
-The original December 17 handoff follows. Its Porkbun instructions are historical. The domain is already registered and managed through Vercel. Use section C for the current setup. For future edits, follow the current [HTML instructions](HTML-INSTRUCTIONS.md) and committed `index.html` wherever the original prompt differs. Keep the eight root files and the Vercel link. Follow INSTRUCTIONS.md and PRD.md first. Only West Hartford has a receipt in the current preview. Keep the other four towns marked “Coming soon” and withhold unverified dates.
+The original December 17 handoff follows. Its Porkbun instructions are historical. The domain is already registered and managed through Vercel. Use section C for the current setup. For future edits, follow the current [HTML instructions](HTML-INSTRUCTIONS.md) and committed `index.html` wherever the original prompt differs. Keep the root files, the `brand/` folder and the Vercel link. Follow INSTRUCTIONS.md and PRD.md first. Only West Hartford has a receipt in the current preview. Keep the other four towns marked “Coming soon” and withhold unverified dates.
 
 ```text
 You are my deployment engineer for a hobby static website called TownDollars.
@@ -34,7 +34,7 @@ The owner handles sign-in, account permissions, purchases and DNS edits directly
 
 ### A. One-off Netlify Drop preview
 
-1. Download the committed `index.html` into an otherwise empty folder. It must be at the folder root. Unzip a GitHub download before selecting the file.
+1. Unzip the GitHub download. Put `index.html`, `favicon.svg`, `favicon.ico`, `apple-touch-icon.png` and the `brand/` folder together in an otherwise empty folder. Keep the artwork inside `brand/`.
 2. Open [Netlify Drop](https://app.netlify.com/drop). If asked, sign in on Netlify. Drag the folder into the drop area. This can publish a public URL immediately.
 3. Open the generated preview URL. Recheck the notices and controls. Future GitHub pushes do not update a manual upload.
 

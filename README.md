@@ -1,6 +1,9 @@
-# TownDollars
+<h1><picture>
+  <source media="(prefers-color-scheme: dark)" srcset="brand/TownDollars-Logo-Reverse.svg">
+  <img src="brand/TownDollars-Logo.svg" alt="TownDollars" width="265">
+</picture></h1>
 
-**Every town budget. Your dollars, explained.**
+**Your tax dollars, explained.**
 
 TownDollars turns a home value and a sample town budget into a personal receipt. [Try West Hartford](https://towndollars.com/). Enter the **market value** from a property notice. The calculator applies the 70% assessment factor for you. Explore the spending breakdown, print or copy the receipt, and follow town links to check a bill, property record or filing requirement.
 
@@ -24,6 +27,8 @@ python3 -m http.server 8000 --bind 127.0.0.1
 | --- | --- |
 | [INSTRUCTIONS.md](INSTRUCTIONS.md) | Working rules and reading order |
 | [index.html](index.html) | Complete static site, including both color schemes and the illustrative town records |
+| [brand/](brand/) | Scalable logos, town hall and receipt mark, profile image and link preview |
+| [favicon.svg](favicon.svg), [favicon.ico](favicon.ico), [apple-touch-icon.png](apple-touch-icon.png) | Browser and home screen icons |
 | [README.md](README.md) | Local preview, checks and hosting |
 | [PRD.md](PRD.md) | Three releases, users, evidence and acceptance tests |
 | [HTML-INSTRUCTIONS.md](HTML-INSTRUCTIONS.md) | Reference order, controls, math and accessibility |

@@ -2,6 +2,12 @@
 
 Follow [the current PRD](PRD.md) for the West Hartford preview. The December 17, 2026 export `towndollars-mockup.html` remains the original visual reference. Keep a single build-free `index.html` with embedded fonts, HTML, CSS and JavaScript. Preserve the warm paper receipt, green accent, clear numerals and light and dark themes. Avoid municipal seals, partisan framing and labels alleging waste or fraud.
 
+## Identity
+
+Use the TownDollars logo on every town view. The roof, receipt lines and torn edge are one mark. Keep the full name in the header and footer, the mark on the receipt and the single-color logo on both printouts. Give each home link an accessible name and hide decorative copies from screen readers.
+
+The [source artwork](brand/) includes light and dark versions with outlined lettering. Keep the embedded vectors in sync so the logo works offline. Leave a quarter of the mark’s height clear around it. Use the standalone mark for small spaces and the dedicated 16-pixel artwork for the browser tab. Test both themes, print and shared-link previews after changes.
+
 ## Page order
 
 1. **Header and navigation.** Open on West Hartford, CT. Keep the brand, section navigation on phone and desktop, and a “Change town” disclosure containing the native selector and town shortcuts. Omit address entry and lookup.

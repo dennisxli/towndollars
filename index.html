@@ -4,7 +4,21 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<link rel="icon" href="data:," />
+<link rel="icon" href="favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64">
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlRvd25Eb2xsYXJzIiA+PHRpdGxlPlRvd25Eb2xsYXJzPC90aXRsZT48c3R5bGU+QG1lZGlhKHByZWZlcnMtY29sb3Itc2NoZW1lOmRhcmspey5he2ZpbGw6IzhCRTVCMX0uYntmaWxsOiMxMDJCMjB9fTwvc3R5bGU+PHBhdGggY2xhc3M9ImEiIGZpbGw9IiMwRDVBM0YiIGQ9Ik04IDAgMTYgNVY2SDBWNVpNMiA3SDE0VjE2TDEyIDE0LjUgMTAgMTYgOCAxNC41IDYgMTYgNCAxNC41IDIgMTZaIi8+PHBhdGggY2xhc3M9ImIiIGZpbGw9IiNGRkZERjUiIGQ9Ik00IDlIOVYxMEg0Wk00IDEySDhWMTNINFoiLz48Y2lyY2xlIGN4PSI4IiBjeT0iMy43IiByPSIxLjM1IiBjbGFzcz0iYiIgZmlsbD0iI0Y0Qjg0NiIvPjxwYXRoIGNsYXNzPSJiIiBmaWxsPSIjRjRCODQ2IiBkPSJNMTAgOUgxMlYxMEgxMFpNMTAgMTJIMTJWMTNIMTBaIi8+PC9zdmc+">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<meta name="theme-color" content="#FFFDF5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101C17" media="(prefers-color-scheme: dark)">
+<meta property="og:site_name" content="TownDollars">
+<meta property="og:type" content="website">
+<meta property="og:title" content="TownDollars | Your tax dollars, explained.">
+<meta property="og:description" content="Explore an illustrative West Hartford tax receipt and see how a sample town budget breaks down.">
+<meta property="og:url" content="https://towndollars.com/">
+<meta property="og:image" content="https://towndollars.com/brand/TownDollars-Social.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="TownDollars. Your tax dollars, explained.">
+<meta name="twitter:card" content="summary_large_image">
 <title>TownDollars | West Hartford sample tax receipt</title>
 <meta name="description" content="Try an illustrative West Hartford property tax receipt. See how a sample town budget splits across services and find official tax and assessment records.">
 <style>
@@ -164,8 +178,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   /* The small-screen links stay visible without a menu. */
   header{background:var(--panel);border-bottom:1px solid var(--line);position:relative;z-index:5}
   .nav{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;padding-top:.85rem;padding-bottom:.85rem}
-  .brand{display:inline-flex;align-items:center;gap:.6rem;color:var(--ink);text-decoration:none;font-size:1.33rem;font-weight:800;letter-spacing:-.04em;min-height:2.75rem}
-  .brand span{display:grid;place-items:center;width:2.14rem;height:2.14rem;border-radius:.6rem;background:var(--green);color:var(--on-green);font:700 1.34rem var(--digits)}
+  .brand,.footer-brand{display:flex;align-items:center;width:12rem;max-width:100%;min-height:2.75rem}
+  .footer-brand{width:11rem;margin-bottom:.7rem}
+  .td-logo,.receipt-mark{display:block;width:100%;height:auto;stroke:none}
+  @media (prefers-color-scheme:dark){
+    .td-logo{--td-pine:#8BE5B1;--td-ink:#FFFDF5;--td-line:#102B20;--td-dot:#102B20}
+  }
   nav{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.2rem clamp(.8rem,3vw,2rem)}
   nav a{display:inline-flex;align-items:center;color:var(--ink);min-height:2.75rem;font-size:1rem;text-decoration:none;font-weight:600}
   nav a:hover,.text-btn:hover{color:var(--green);text-decoration:underline}
@@ -224,7 +242,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .paper-head h2{font-size:clamp(1.6rem,2.8vw,2.1rem);margin:.42rem 0 .15rem;letter-spacing:-.035em}
   .paper-head p{font-size:.93rem;color:var(--muted)}
   #rTown{font:700 .875rem var(--digits);letter-spacing:.065em}
-  .hall{width:19%;height:auto;max-height:4.6rem;aspect-ratio:88/64;stroke-width:1.55;color:var(--green)}
+  .receipt-mark{width:15%;max-width:3.5rem}
   .total{margin:1.1rem 0 .3rem;font-weight:700;font-size:1.125rem}
   #rAnnual{font:700 clamp(1.875rem,3.2vw,2.55rem)/1.15 var(--digits);letter-spacing:-.045em;color:var(--green)}
   .averages{font-size:.9375rem;color:var(--muted);gap:.2rem .5rem;padding-bottom:1.15rem;border-bottom:1px solid var(--line)}
@@ -281,17 +299,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     .averages span{width:100%}
     .paper-actions button{flex:1 1 8.5rem;font-size:.925rem}
     .paper-actions{gap:.5rem}
-    .hall{width:17%}
-    .brand{font-size:1.14rem;gap:.45rem}
-    .brand span{font-size:1.1rem;width:1.85rem;height:1.85rem}
+    .brand{width:min(10.5rem,48vw)}
     #changeTown{font-size:.9rem;padding:.6rem;gap:.25rem}
   }
   @media(max-width:22rem){
     .nav{column-gap:.2rem}
-    .brand{font-size:1.02rem}
+    .brand{width:min(8.75rem,44vw)}
     #changeTown{padding:.45rem}
     nav a{font-size:.875rem}
-    .hall{display:none}
+    .receipt-mark{display:none}
     .paper-head h2{font-size:1.45rem}
     #rAnnual{font-size:1.75rem}
     .averages{font-size:.875rem}
@@ -371,7 +387,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   @supports not (aspect-ratio:1/1){
     nav{flex:1;justify-content:space-evenly}
     @media(max-width:53rem){#sectionLinks{flex:1 0 100%}}
-    .brand span,.eyebrow svg,.concept-note svg,.paper-actions svg{margin-right:.45rem}
+    .eyebrow svg,.concept-note svg,.paper-actions svg{margin-right:.45rem}
     .range-row input{margin:0 .6rem!important}
     .paper-actions button,.actions button,#townChips button{margin:.25rem}
     .primary svg,#changeTown svg{margin-left:.35rem}
@@ -382,13 +398,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     #stackBar{display:none}
     :focus{outline:3px solid Highlight}
     .preview,.seg button{border:1px solid ButtonText}
+    .td-logo,.receipt-mark{forced-color-adjust:none;--td-pine:CanvasText;--td-ink:CanvasText;--td-line:Canvas;--td-dot:Canvas}
   }
   @page{size:auto;margin:16mm}
   @media print{
     body{margin:0;background:white;color:black;font:11pt/1.4 Arial,sans-serif}
     body>header,body>footer,body>main,.skip{display:none!important}
     body:not(.print-note) #printReceipt,body.print-note #printCorrection{display:block!important}
-    #printReceipt h1,#printCorrection h1{font:bold 23pt/1.2 Georgia,serif;margin:0 0 9pt}
+    #printReceipt h1,#printCorrection h1{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;font:bold 17pt/1.2 Georgia,serif;margin:0 0 9pt}
+    .td-logo{width:144pt;--td-ink:black;--td-pine:black;--td-line:white;--td-dot:white}
     #printReceipt h2{font:bold 16pt/1.25 Georgia,serif;margin:16pt 0 8pt}
     #printReceipt div{display:flex;justify-content:space-between;gap:5pt;border-bottom:1px solid #999;padding:5pt 0}
     #printReceipt span{font-family:monospace}
@@ -407,16 +425,16 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="M12 11v5m0-9v.3"/></symbol>
   <symbol id="print" viewBox="0 0 24 24"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 14h12v7H6zM17 11h1"/></symbol>
   <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V3H4v13h1"/></symbol>
-  <symbol id="townhall" viewBox="0 0 88 64">
-    <path d="M2 61h84M8 57h72M13 53h62M16 33h56M11 30l33-15 33 15ZM25 27l19-8 19 8M39 17v-6h10v6M37 11l7-6 7 6ZM44 5V1h7v3h-7"/>
-    <path d="M16 36h7m-6 1v13m5-13v13m-6 1h7m6-15h7m-6 1v13m5-13v13m-6 1h7m16-15h7m-6 1v13m5-13v13m-6 1h7m6-15h7m-6 1v13m5-13v13m-6 1h7M40 52V41a4 4 0 0 1 8 0v11M40 42h8m-4 0v10"/>
-    <circle cx="44" cy="25" r="2"/>
+  <g id="td-mark"><path style="fill:var(--td-pine,#0D5A3F)" d="M29.5 2.7Q32 1.3 34.5 2.7L62 18.7Q64 19.9 63.25 22.05Q62.65 24 60.25 24H3.75Q1.35 24 .75 22.05Q0 19.9 2 18.7ZM8 28H56V61.5L48 56.5 40 61.5 32 56.5 24 61.5 16 56.5 8 61.5Z"/><path style="fill:var(--td-line,#FFFDF5)" d="M16 34H35V39H16ZM16 45H31V50H16Z"/><path style="fill:var(--td-dot,#F4B846)" d="M37.2 15.25a5.2 5.2 0 1 1-10.4 0 5.2 5.2 0 1 1 10.4 0ZM41 34H48V39H41ZM41 45H48V50H41Z"/></g>
+  <symbol id="td-logo" viewBox="0 0 340 64">
+    <use href="#td-mark"/>
+    <g transform="translate(77 0)"><path style="fill:var(--td-ink,#152D23)" d="M11.85 17.54H20.01V45.6L23.43 47.03V48.1H8.44V47.03L11.85 45.6ZM28.34 19.02H2.77L5.98 18.13L1.59 25.82L0 25.49L1.04 14.18H1.99L6.24 16.55L3.33 15.94H27.79L25.93 16.55L30.17 14.18H31.13L32.16 25.49L30.57 25.82L26.19 18.13ZM40.58 46.23Q41.67 46.23 42.48 45.54Q43.3 44.85 43.76 43.24Q44.22 41.63 44.22 38.85Q44.22 35.66 43.77 33.51Q43.32 31.35 42.45 30.25Q41.57 29.15 40.25 29.15Q39.18 29.15 38.35 29.84Q37.53 30.53 37.07 32.14Q36.61 33.75 36.61 36.53Q36.61 39.71 37.05 41.87Q37.48 44.03 38.37 45.13Q39.26 46.23 40.58 46.23ZM40.21 48.77Q36.7 48.77 34.18 47.42Q31.66 46.07 30.31 43.64Q28.97 41.21 28.97 38.02Q28.97 34.69 30.45 32.11Q31.93 29.53 34.55 28.07Q37.17 26.61 40.61 26.61Q44.15 26.61 46.66 27.96Q49.17 29.31 50.51 31.73Q51.86 34.15 51.86 37.35Q51.86 40.67 50.38 43.26Q48.9 45.84 46.28 47.3Q43.66 48.77 40.21 48.77ZM83.98 29.22 81.5 28.38V27.28H89.21V28.38L86.9 29.27L81.1 48.2H76.44L69.87 32.67L71.62 31.7L65.2 48.2H60.54L54.46 29.57L51.63 28.35V27.28H64.58V28.38L61.99 29.3L66.1 43.14H64.72L70.7 27.17H75.45L81.73 43.18H80.32ZM98.82 31.56V46.02L101.15 47.12V48.1H88.74V47.12L91.53 45.83V32.69Q90.94 31.85 90.22 31.34Q89.5 30.82 88.46 30.41V29.47L96.62 26.61H97.46ZM103.21 47.12 105.54 46.02V34.69Q105.54 33.66 105.2 33.01Q104.85 32.36 104.14 32.06Q103.43 31.76 102.32 31.76Q100.96 31.76 99.86 32.12Q98.76 32.48 98.04 33.07L97.05 32.02Q98.62 30.3 99.88 29.23Q101.14 28.16 102.22 27.59Q103.31 27.02 104.35 26.82Q105.39 26.61 106.51 26.61Q109.73 26.61 111.28 28.56Q112.84 30.52 112.84 34.55V45.83L115.67 47.12V48.1H103.21Z"/><path style="fill:var(--td-pine,#0D5A3F)" d="M143.32 31.61Q143.32 25.07 140.28 22.05Q137.24 19.02 131.95 19.02H125.3L124.57 15.94H133.08Q139.38 15.94 143.54 17.6Q147.7 19.25 149.77 22.61Q151.83 25.97 151.83 31.06Q151.83 36.46 149.38 40.26Q146.94 44.07 142.7 46.08Q138.46 48.1 133.14 48.1H124.57L125.3 45.02H132.35Q135.64 45.02 138.11 43.65Q140.58 42.28 141.95 39.32Q143.32 36.35 143.32 31.61ZM117.5 48.1V47.03L120.91 45.6V18.44L117.5 17.01V15.94H129.07V48.1ZM164.8 46.23Q165.88 46.23 166.7 45.54Q167.51 44.85 167.97 43.24Q168.43 41.63 168.43 38.85Q168.43 35.66 167.99 33.51Q167.54 31.35 166.66 30.25Q165.78 29.15 164.46 29.15Q163.39 29.15 162.57 29.84Q161.74 30.53 161.28 32.14Q160.82 33.75 160.82 36.53Q160.82 39.71 161.26 41.87Q161.7 44.03 162.59 45.13Q163.48 46.23 164.8 46.23ZM164.43 48.77Q160.91 48.77 158.39 47.42Q155.87 46.07 154.53 43.64Q153.18 41.21 153.18 38.02Q153.18 34.69 154.66 32.11Q156.14 29.53 158.76 28.07Q161.38 26.61 164.83 26.61Q168.36 26.61 170.87 27.96Q173.38 29.31 174.73 31.73Q176.07 34.15 176.07 37.35Q176.07 40.67 174.59 43.26Q173.11 45.84 170.49 47.3Q167.87 48.77 164.43 48.77ZM186.81 45.83 189.61 47.12V48.1H176.73V47.12L179.51 45.83V20.46Q179.12 19.95 178.64 19.53Q178.15 19.1 177.49 18.71Q176.83 18.31 175.89 17.89V16.72L186.43 13.86H187.27L186.81 19.25ZM200.03 45.83 202.83 47.12V48.1H189.95V47.12L192.74 45.83V20.46Q192.35 19.95 191.87 19.53Q191.38 19.1 190.72 18.71Q190.05 18.31 189.12 17.89V16.72L199.66 13.86H200.5L200.03 19.25ZM216.29 35.09 216.37 37.29Q214.57 37.71 213.45 38.2Q212.32 38.68 211.72 39.21Q211.11 39.73 210.9 40.33Q210.68 40.94 210.68 41.63Q210.68 43.13 211.28 43.8Q211.89 44.46 212.89 44.46Q213.57 44.46 214.12 44.08Q214.67 43.71 214.99 43.07Q215.31 42.43 215.31 41.67V32.45Q215.31 31.14 214.56 30.36Q213.81 29.58 212.21 29.58Q211.52 29.58 210.81 29.7Q210.1 29.83 209.53 30.06L210.27 28.32Q210.08 29.83 209.9 30.75Q209.71 31.66 209.51 32.16Q209.31 32.66 209.03 32.95Q208.64 33.4 207.93 33.69Q207.21 33.99 206.39 33.99Q205.29 33.99 204.69 33.58Q204.09 33.18 204.09 32.43Q204.09 31.36 205.04 30.33Q205.98 29.29 207.59 28.47Q209.2 27.64 211.19 27.15Q213.18 26.66 215.28 26.66Q218.16 26.66 219.76 27.54Q221.35 28.42 221.98 29.95Q222.6 31.49 222.6 33.48V43.67Q222.6 44.25 222.76 44.63Q222.92 45.01 223.23 45.2Q223.54 45.38 224.01 45.38Q224.45 45.38 224.97 45.23Q225.5 45.08 226.06 44.72V46.33Q224.76 47.39 223.25 48.07Q221.75 48.76 220.44 48.76Q218.7 48.76 217.65 48.11Q216.6 47.46 216.12 46.31Q215.64 45.16 215.58 43.67L215.84 43.62Q215.36 45.36 214.45 46.5Q213.54 47.65 212.32 48.21Q211.09 48.77 209.6 48.77Q207.01 48.77 205.37 47.4Q203.74 46.02 203.74 43.2Q203.74 41.9 204.28 40.81Q204.82 39.73 206.19 38.75Q207.55 37.78 210.01 36.89Q212.46 35.99 216.29 35.09ZM241.95 26.87Q243.55 26.87 244.22 27.78Q244.88 28.68 244.88 29.9Q244.88 31.71 243.76 32.57Q242.63 33.42 241.35 33.42Q240.28 33.42 239.63 33.21Q238.99 33 238.45 32.79Q237.91 32.57 237.12 32.57Q236.59 32.57 236.08 32.7Q235.56 32.83 235.08 33.09Q234.61 33.35 234.13 33.77L233.56 32.44Q234.79 31.01 235.9 29.96Q237.01 28.91 238.05 28.23Q239.1 27.54 240.07 27.21Q241.04 26.87 241.95 26.87ZM235.43 31.56V45.68L238.66 47.12V48.1H225.35V47.12L228.13 45.83V32.69Q227.73 32.11 227.26 31.71Q226.8 31.3 226.26 30.98Q225.73 30.66 225.09 30.41V29.47L233.88 26.61H234.72ZM254.67 26.61Q256.67 26.61 258.07 26.91Q259.46 27.21 261.02 27.85L261.23 33.59H259.55L256.54 27.85L258.53 29.83Q257.64 29.29 256.74 29.01Q255.84 28.74 254.99 28.74Q253.25 28.74 252.33 29.33Q251.42 29.93 251.42 31.03Q251.42 31.79 251.81 32.36Q252.21 32.92 253.28 33.45Q254.36 33.98 256.38 34.61Q257.92 35.07 259.04 35.72Q260.16 36.37 260.9 37.21Q261.64 38.05 262.01 39.12Q262.38 40.18 262.38 41.48Q262.38 43.94 261.13 45.55Q259.89 47.16 257.77 47.97Q255.65 48.77 252.99 48.77Q251.2 48.77 249.57 48.47Q247.93 48.17 246.57 47.58L245.96 41.5H247.5L251.07 47.74L247.66 45.75Q248.51 46.07 249.28 46.25Q250.04 46.43 250.77 46.51Q251.5 46.59 252.17 46.59Q254.19 46.59 255.41 45.88Q256.63 45.18 256.63 43.7Q256.63 43.06 256.36 42.58Q256.09 42.09 255.48 41.7Q254.87 41.3 253.87 40.9Q252.87 40.5 251.41 40.05Q249.47 39.45 248.3 38.5Q247.14 37.55 246.62 36.27Q246.1 34.99 246.1 33.44Q246.1 31.22 247.3 29.7Q248.5 28.18 250.47 27.39Q252.43 26.61 254.67 26.61Z"/></g>
   </symbol>
 </svg>
 <a class="skip" href="#main">Skip to main content</a>
 <header>
   <div class="wrap nav">
-    <a href="#main" class="brand"><span aria-hidden="true">$</span>TownDollars</a>
+    <a href="#main" class="brand" aria-label="TownDollars home"><svg class="td-logo" width="340" height="64" viewBox="0 0 340 64" aria-hidden="true"><use href="#td-logo"/></svg></a>
     <nav id="sectionLinks" aria-label="Page sections">
       <a href="#receipt">Receipt</a><a href="#budget">Spending</a><a href="#changed">Changes</a><a href="#deadlines">Appeals</a>
     </nav>
@@ -474,7 +492,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <h2 id="receiptTitle">Sample tax receipt</h2>
             <p>Illustrative · Fiscal year 2026–27</p>
           </div>
-          <svg class="hall" viewBox="0 0 88 64" aria-hidden="true"><use href="#townhall"/></svg>
+          <svg class="receipt-mark" viewBox="0 0 64 64" aria-hidden="true"><use href="#td-mark"/></svg>
         </div>
         <div id="stale" hidden>Receipt out of date. <a href="#valueInput">Fix the home value</a> to update these figures.</div>
         <div class="total"><span>Estimated annual tax</span><strong id="rAnnual">$19,278</strong></div>
@@ -588,11 +606,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   </div>
 </main>
 <footer><div class="wrap">
+  <a href="#main" class="footer-brand" aria-label="TownDollars home"><svg class="td-logo" width="340" height="64" viewBox="0 0 340 64" aria-hidden="true"><use href="#td-logo"/></svg></a>
   <strong>TownDollars is an independent hobby project.</strong> We have no affiliation with any municipality. All figures are illustrative. Confirm bills and deadlines with your town.
   <p><strong>This is not a financial audit.</strong> The receipt uses percentages of pooled spending. It cannot trace individual tax payments.</p>
 </div></footer>
 <div id="printReceipt"></div>
-<div id="printCorrection"><h1>TownDollars</h1><p id="printedNote"></p><p>This is a local draft. No report has been submitted.</p></div>
+<div id="printCorrection"><h1><span class="sr-only">TownDollars </span><svg class="td-logo" width="340" height="64" viewBox="0 0 340 64" aria-hidden="true"><use href="#td-logo"/></svg>Correction note</h1><p id="printedNote"></p><p>This is a local draft. No report has been submitted.</p></div>
 <script>
 "use strict";
 const COLORS = ["#125f43","#336583","#ae7010","#78549a","#267876"];
@@ -683,7 +702,7 @@ function renderPrint(assessed, annual) {
   }
   const dollars = allocate(annual, town.cats);
   const row = (name,value) => `<div>${name}<span>${value}</span></div>`;
-  paper.innerHTML = `<h1>TownDollars · West Hartford, CT</h1>
+  paper.innerHTML = `<h1><span class="sr-only">TownDollars </span><svg class="td-logo" width="340" height="64" viewBox="0 0 340 64" aria-hidden="true"><use href="#td-logo"/></svg>West Hartford, CT</h1>
     <p><b>Illustrative sample receipt · Fiscal year 2026–27</b><br>All figures are examples. Check your bill with the West Hartford Tax Office.</p>
     ${row("Home market value",fmt(market))}
     ${row("Assessed value (70%)",fmt(assessed))}
