@@ -14,11 +14,20 @@
     for(const n of document.querySelectorAll('[aria-controls],[aria-describedby],[aria-labelledby]'))
       for(const key of ["aria-controls","aria-describedby","aria-labelledby"])
         for(const id of (n.getAttribute(key)||"").split(/\s+/).filter(Boolean))test(!!$(id),'IDREF '+id);
-    test($("receiptAppeal").hash==="#services"&&$("topAppeal").hash==="#deadlines","help paths");
+    test($("receiptAppeal").hash==="#deadlines"&&$("topAppeal").hash==="#deadlines","help paths");
     test(document.body.innerText.includes("not a financial audit")&&document.body.innerText.includes("My share is illustrative"),"disclosures");
     test(document.querySelectorAll(".expense").length===598,"line count");
     test(document.querySelectorAll(".expense a[href*='#page=']").length===598,"direct links");
     test(cents($("stackTotal"))===387312715,"fund");
+    test($("egChange").textContent.includes("25%"),"example");
+    $("billCompare").open=true;
+    input("pastBill","$12,000");
+    for(const [bill,expected] of [["13800","$150.00 more per month"],["10800","$100.00 less per month"],["12000","stayed the same"],["-100","positive"],["10,0","positive"]]){
+      input("nowBill",bill);
+      test($("billDiff").textContent.includes(expected),"compare "+bill);
+    }
+    layout("annual bill comparison");
+    $("billCompare").open=false;
     $("segMine").click();
     test($("basisNote").textContent.includes("Example only")&&cents($("stackTotal"))===1636950,"example");
     $("segTown").click();
@@ -44,6 +53,10 @@
     }
     test(!!document.querySelector("#budget .trend-up"),"budget change cue");
     input("address","PID 2");$("addressList").firstElementChild.click();
+    test(!$("nowBill").value&&!$("pastBill").value&&!$("billDiff").textContent,"clear bill inputs");
+    $("budgetJump").onclick();
+    test($("segMine").getAttribute("aria-pressed")==="true"&&!$("basisNote").textContent.includes("Example only"),"personalized spending");
+    $("segTown").click();
     $("editReceipt").click();input("valueInput","500000");
     test($("rAnnual").dataset.trend==="higher"&&!$("estimateChange").hidden,"higher estimate");
     input("valueInput","100000");test($("rAnnual").dataset.trend==="lower","lower estimate");

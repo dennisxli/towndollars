@@ -10,8 +10,8 @@ The [source artwork](brand/) includes light and dark versions with outlined lett
 
 ## Path through the site
 
-1. Keep the town selector, My bill, Packages, Spending and About visible at phone and desktop widths. Put **Get appeal help** at the upper right and link to the free appeal guide. Keep unavailable towns separate from West Hartford results.
-2. Place manual entry beside the address label. Follow the search field with one full-width **Understand my tax bill** button and an outlined **Appeal my assessment** link. The receipt’s **See appeal options** action opens the package comparison. Keep a direct link back to the free guide there. Show the paper receipt alongside on desktop and below on phones.
+1. Keep the town selector, My bill, Spending and About visible at phone and desktop widths. Put **Free appeal guide** at the upper right and link to the free appeal guide. Keep unavailable towns separate from West Hartford results.
+2. Place manual entry beside the address label. Use **Check my assessment** for address lookup and **Compare bills** for local annual totals. Use the illustrative assessment example until a home is chosen. Keep the personalized receipt on the right at desktop widths and below on phones. **Check my next steps** leads to the free guide. The receipt spending link selects My share when an estimate exists.
 3. Keep the Tax Office, Assessor and Board links together. The no-cost checklist covers the property card, comparable sales and requested corrections. The Board handles dates, forms and filing.
 4. Start with the adopted General Fund and a Whole town / My share toggle. Provide direct links to town and school pages and a CSV with amounts, parent paths, stages and source editions. Keep the reminder preview and local correction note in the resources section.
 5. Route `#about` to the mission, origins, independence and privacy commitments. Keep the copyright and “not a financial audit” visible in the shared footer.
@@ -35,7 +35,7 @@ The [source artwork](brand/) includes light and dark versions with outlined lett
 
 ## Package comparison and availability
 
-Keep **Packages** in navigation and **See appeal options** beside the free path and in the receipt. Align prices on desktop. Provide quick jumps above the phone cards. Explain the questionnaire and human evidence review, the draft and exhibits, and the 30-minute discussion. Keep practice answers in memory only and clear them on a property change.
+Keep the package link in the free guide. Align prices on desktop. Provide quick jumps above the phone cards. Explain the questionnaire and human evidence review, the draft and exhibits, and the 30-minute discussion. Keep practice answers in memory only and clear them on a property change.
 
 1. **Check availability** opens the selected package’s scope and price. Focus the disclosure heading. Show filing responsibilities, exclusions, absence of guarantees, private receipt details and 730-day retention before the optional unchecked box. Keep **View availability without saving** accessible. Choosing it sends nothing.
 2. On production, a deliberate check sends only the package key, disclosure version, random reference and affirmative action. Announce progress and prevent duplicate submissions. Confirm the server response against the selected terms before showing success. Offline and preview hosts make personal copies only.

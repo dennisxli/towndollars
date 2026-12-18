@@ -25,7 +25,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 ## Appeal support and availability
 
-**Get appeal help** opens the free guide. **See appeal options** compares three proposed services. The practice questionnaire stays in the current tab. Residents should check filing dates and forms with the Board even when appointments are unavailable.
+**Check my assessment** starts the lookup. **Compare bills** compares two annual totals locally, including the monthly difference. **Free appeal guide** and **Check my next steps** lead to the filing resources and package comparison. The practice questionnaire stays in the current tab. Residents should check filing dates and forms with the Board even when appointments are unavailable.
 
 1. Select **Check availability** on a package to read its scope and limits.
 2. Choose **View availability without saving** or check the optional acknowledgment. A confirmed save opens availability and provides a downloadable receipt. If confirmation fails, **Retry and continue** reuses the reference. Residents can also continue without retrying.

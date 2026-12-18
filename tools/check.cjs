@@ -67,10 +67,10 @@ console.log('PASS · directory coverage, full slider, allocation, disclosure and
 // Exercise the reviewed data and verify the deployed comparison matches the source files.
 assert(html.includes('const CURRENT_RATE = 46.77;'));
 assert.equal(require('./packages/build.cjs')(html), html, 'Run node tools/packages/build.cjs');
-assert(html.includes('id="understand">Understand my tax bill'));
-for(const id of ['topAppeal','receiptAppeal','appealStart']) {
+assert(html.includes('id="understand">Check my assessment'));
+for(const id of ['topAppeal','receiptAppeal']) {
   const tag=html.match(new RegExp('<a [^>]*id="'+id+'"[^>]*>'))[0];
-  assert(tag.includes(id==='receiptAppeal'?'href="#services"':'href="#deadlines"'));
+  assert(tag.includes('href="#deadlines"'));
 }
 assert(!/planDraft|<iframe|<script[^>]+src=/.test(html));
 assert(html.includes("form-action 'none'") && html.includes("connect-src https://towndollars.com/api/acknowledgment https://towndollars.com/api/openings;"));
@@ -79,8 +79,8 @@ for (const price of ['$49.99','$99.99','$299']) {
   assert(html.includes('<b>'+price+'</b>'));
 }
 assert(html.includes('30-minute consultation'));
-assert(html.includes('id="packageLink" href="#services"'));
-assert.equal(html.match(/<a [^>]*href="#services"/g).length,4);
+assert(html.includes('href="#services" class="help"'));
+assert.equal(html.match(/<a [^>]*href="#services"/g).length,1);
 assert(html.includes('id="restore"') && html.includes('id="editReceipt"'));
 console.log('PASS · report digest, full coverage, editable receipt, appeal links and price cards');
 

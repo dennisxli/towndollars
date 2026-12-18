@@ -807,6 +807,30 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   #openingForm button:disabled{opacity:.65}
   #openingForm label.opt span{overflow-wrap:anywhere}
 /* packages:end */
+#billCompare{margin:1.15rem 0 0;border-top:1px solid var(--line);padding-top:.35rem}
+#billCompare summary{font-weight:400;font-size:1rem}#billCompare b{color:var(--green)}
+#billCompare p,.routes p{margin:.6rem 0}
+.pair,.routes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem}
+.pair input{width:100%;padding:.65rem;border:1px solid var(--track);border-radius:.4rem;color:var(--ink);background:var(--panel)}
+@media(max-width:23rem){.pair{grid-template-columns:1fr}}
+#billDiff,.sample b{font-weight:700}
+.sample{border-top:1px dashed var(--track);padding-top:1.1rem}
+.sample .eyebrow{font-size:.8rem}
+.bars div,.change{display:flex;justify-content:space-between;gap:.3rem;flex-wrap:wrap;margin-top:.8rem}
+.bars b,.change strong{font-family:var(--digits)}
+.bars i{display:block;height:.55rem;background:var(--green);border-radius:.14rem;margin-top:.35rem}
+.bars i:first-of-type{background:#87ab98}
+.change{padding:.75rem 0;border-top:1px dashed var(--track);margin-top:1.15rem}
+.change strong{color:var(--error)}
+.sample p{background:var(--soft);padding:.85rem 1rem;border-radius:.55rem;line-height:1.45}
+#billHelp{padding:2rem 0;border-top:1px solid var(--line)}
+#billHelp h2{font-size:2rem;margin-bottom:1rem}
+.routes{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}
+.routes details{background:var(--panel);padding:.5rem 1rem;border-radius:.6rem;border:1px solid var(--line)}
+.note{margin:1.4rem 0 0;font-size:.93rem;color:var(--muted)}
+.entry .intro{max-width:31rem}.intro strong{color:var(--ink)}
+#receipt.editing #billCompare:not([open]){display:none}
+@media(max-width:53rem){.routes{grid-template-columns:1fr} .homeTitle br:first-child{display:none}.homeTitle{font-size:clamp(2.1rem,9vw,3.25rem)}}
 </style>
 </head>
 <body>
@@ -829,10 +853,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <div class="wrap nav">
     <a href="#main" class="brand" aria-label="TownDollars home"><svg class="td-logo" width="340" height="64" viewBox="0 0 340 64" aria-hidden="true"><use href="#td-logo"/></svg></a>
     <nav id="sectionLinks" aria-label="Page sections">
-      <a href="#receipt">My bill</a><a href="#services">Packages</a><a href="#budget">Spending</a><a href="#about">About</a>
+      <a href="#receipt">My bill</a><a href="#budget">Spending</a><a href="#about">About</a>
     <button id="changeTown" aria-expanded="false" aria-controls="townPicker" aria-label="Change town"><span class="townLabel">Change town</span><span class="compactTown" aria-hidden="true">Town</span> <svg aria-hidden="true"><use href="#down"/></svg></button>
     </nav>
-    <a class="primary" id="topAppeal" href="#deadlines">Get appeal help <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a class="primary" id="topAppeal" href="#deadlines">Free appeal guide <svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </div>
   <div id="townPicker" class="wrap" hidden>
     <label for="townSelect">Choose a Connecticut town</label>
@@ -862,31 +886,31 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <section id="receipt" aria-labelledby="headline" tabindex="-1">
       <div class="entry">
         <div class="eyebrow"><svg aria-hidden="true"><use href="#pin"/></svg>West Hartford, CT</div>
-        <h1 id="headline"><span class="homeTitle">Your property tax,<br><em>explained.</em></span><span id="editTitle">Edit your values</span></h1>
-        <p class="intro">Compare your home’s old and new values, see your estimated bill and learn how to appeal.</p>
+        <h1 id="headline"><span class="homeTitle">My assessment <br>went up.<br><em>Will my taxes?</em></span><span id="editTitle">Edit your values</span></h1>
+        <p class="intro"><strong>Not necessarily.</strong> A higher assessment alone can’t tell you how much you’ll owe. Check what changed for your home and what you can do if it looks wrong.</p>
         <div id="searchWrap">
           <div class="searchHeading"><label for="address">Find your home</label>
             <button class="text-btn" id="manual" aria-controls="inputs" aria-expanded="false">Enter values manually</button>
           </div>
           <div class="searchbox">
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
-            <input id="address" type="text" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" maxlength="100" placeholder="Street address or PID 12345" aria-describedby="addressStatus">
+            <input id="address" type="text" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search" maxlength="100" placeholder="Start typing your street address" aria-describedby="addressStatus">
             <button id="clearAddress" hidden aria-label="Clear address and values">×</button>
           </div>
           <ul id="addressList" role="listbox" aria-label="West Hartford properties" hidden></ul>
           <p class="small" id="addressStatus" role="status"></p>
         </div>
         <div class="tasks">
-          <button class="primary" id="understand">Understand my tax bill <svg aria-hidden="true"><use href="#arrow"/></svg></button>
-          <div class="appealPaths">
-            <a href="#deadlines" id="appealStart">Appeal my assessment <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-            <a id="packageLink" href="#services">See appeal options <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-          </div>
+          <button class="primary" id="understand">Check my assessment <svg aria-hidden="true"><use href="#arrow"/></svg></button>
         </div>
         <div class="privacy">
-          <span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Your search stays on this device</span>
+          <span><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Free · Your search stays on this device</span>
         </div>
-        <div id="inputs" hidden role="group" aria-label="Edit market values and tax rate">
+        <details id="billCompare"><summary>Already have a higher bill? <b>Compare bills</b></summary>
+<p>Use the full annual property tax on each bill, before payments. Leave out interest and late fees.</p>
+<div class="pair"><label>Last year ($)<input type="text" autocomplete="off" maxlength="20" inputmode="decimal" id="pastBill"></label><label>This year ($)<input type="text" autocomplete="off" maxlength="20" inputmode="decimal" id="nowBill"></label></div>
+<p id="billDiff" role="status"></p><a href="#billHelp">Why did my bill change?</a></details>
+<div id="inputs" hidden role="group" aria-label="Edit market values and tax rate">
           <div class="field-head"><label for="valueInput">Prior market value</label><button class="text-btn" id="resetBtn">Reset</button></div>
           <p id="inputHint" class="small">Use market values from your notice. We calculate the assessment at 70%.</p>
           <div class="value-field"><span aria-hidden="true">$</span><input id="valueInput" type="text" inputmode="numeric" enterkeyhint="done" autocomplete="off" spellcheck="false" placeholder="Prior market value" aria-describedby="inputHint valueError"></div>
@@ -941,8 +965,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <use href="#tree" transform="translate(315 114) scale(.62)"/><use href="#tree" transform="translate(431 111) scale(.74)"/>
 </svg>
 
-          <div class="lines"><div><span>Market value</span><b>Town appraisal</b></div><div><span>Assessed value</span><b>70% of market</b></div><div><span>Mill rate</span><b>Tax per $1,000</b></div></div>
-          <p class="paper-prompt">Choose your address to see your numbers.</p>
+          <div class="sample"><div class="eyebrow">Illustrative example</div>
+<div class="bars"><div>Previous assessment <b id="egOld"></b></div><i style="width:80%"></i>
+<div>Proposed assessment <b id="egNew"></b></div><i></i></div>
+<div class="change">Assessment increase <strong id="egChange"></strong></div>
+<p><b>Does that mean a 25% tax increase?</b><br>You can’t tell yet. The next tax rate matters, too.</p></div>
         </div>
         <div id="property" hidden>
           <div id="sourceLine">
@@ -959,7 +986,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div id="results" hidden>
           <button id="editManual" class="text-btn" hidden aria-controls="inputs">Edit values</button>
           <div id="estimates">
-            <div class="total"><span>Estimated annual tax</span><strong id="rAnnual"></strong></div>
+            <div class="total"><span>Current annual estimate</span><strong id="rAnnual"></strong></div>
             <div id="estimateChange" hidden></div>
             <div class="averages"><span class="averageLabel">On average</span><b id="rMonthly"></b><b id="rDaily"></b></div>
           </div>
@@ -972,12 +999,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             </table>
             <div class="difference"><span>Market change</span><strong id="gap"></strong></div>
             <div class="difference"><span>Assessed change</span><strong id="assessedGap"></strong></div>
-            <p class="small">Assessment = 70% of market value. The proposed value may change and doesn’t predict your next bill.</p>
+            <p class="small"><strong>This is a change in assessed value.</strong> Your next tax bill depends on the new rate, too. The current estimate uses the prior value.</p>
           </div>
           <div class="lines" id="singleValues"><div><span>Market value</span><b id="rMarket"></b></div><div><span>Calculated assessment (70%)</span><b id="rAssessed"></b></div></div>
           <div class="appealPrompt">
             <div><strong>Does the value look off?</strong><span>We’ll help you check the facts.</span></div>
-            <a href="#services" class="primary" id="receiptAppeal">See appeal options <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="#deadlines" class="primary" id="receiptAppeal">Check my next steps <svg aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
           <p id="basis" class="small"></p>
           <a href="#budget" id="budgetJump">See where your tax dollars go</a>
@@ -1000,7 +1027,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <a id="appealBtn" href="https://www.westhartfordct.gov/government-services/boards-commisions/board-of-assessment-appeals">Appeals Board<span>Filing requirements <svg aria-hidden="true"><use href="#out"/></svg></span></a>
     </aside>
 
-    <section id="deadlines" class="section two" tabindex="-1" aria-labelledby="deadlineTitle">
+    <section id="billHelp"><h2>What’s on your mind?</h2>
+<div class="routes">
+<details><summary>Why did my bill change?</summary><p>Compare the assessed value, mill rate and credits on both bills. Check that you’re comparing annual totals, not installments. Your latest assessment notice may cover a different year.</p><a href="#billCompare">Compare annual bills</a></details>
+<details><summary>Is my assessment too high?</summary><p>Start with the town’s record. Check the living area, condition and garage. Then compare sales of similar homes nearby.</p><a href="#deadlines">Use the free appeal guide</a></details>
+<details><summary>Where does my money go?</summary><p>See the adopted town budget or explore an illustrative breakdown of your annual estimate, down to individual school expenses.</p><a href="#budget">Explore spending</a></details></div>
+<p class="note">Independent of the town · Property values from West Hartford’s November 10, 2026 report</p></section>
+<section id="deadlines" class="section two" tabindex="-1" aria-labelledby="deadlineTitle">
       <div class="appeals">
         <p class="eyebrow">Free appeal guide</p>
         <h2 id="deadlineTitle">We’re on your side.</h2>
@@ -1247,7 +1280,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <h2>Our commitments</h2>
     <p>Basic tax explanations and the appeal checklist are free. Searches stay in your browser. We don’t sell resident data, and the site does not submit an appeal for you.</p>
     <p>TownDollars is independent of the town. We provide educational tools. This is not a financial audit, appraisal or legal advice.</p>
-    <a class="primary" href="#receipt">Understand my tax bill <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a class="primary" href="#receipt">Check my assessment <svg aria-hidden="true"><use href="#arrow"/></svg></a>
   </article>
 </main>
 <footer><div class="wrap">
@@ -1731,6 +1764,8 @@ function blank(){
 }
 const defaultHint=byId("inputHint").textContent;
 function resetFields(){
+  byId("pastBill").value=byId("nowBill").value="";
+  put("billDiff","");byId("billCompare").open=false;
   put("inputHint",defaultHint);put("resetBtn","Reset");put("originals","");
   byId("manual").setAttribute("aria-expanded","false");
   byId("receipt").classList.remove("has-parcel","editing");
@@ -1886,7 +1921,7 @@ byId("understand").onclick=()=>{
     if(byId("addressList").hidden)put("addressStatus","Choose a matching address or enter values manually.");
     return;
   }
-  manual();
+  address.focus();put("addressStatus","Start with your house number and street, or choose Enter values manually.");
 };
 byId("seeBill").onclick=seeReceipt;
 byId("restore").onclick=byId("resetBtn").onclick=()=>{
@@ -2139,6 +2174,27 @@ for(const [id,mode] of [["segMine","mine"],["segTown","town"]]){
 byId("ledgerDownload").onclick=()=>downloadText("West-Hartford-General-Fund-FY2026-27.csv","\uFEFF"+budgetCSV(),"text/csv;charset=utf-8");
 renderBudget();
 prepareNote();resetFields();showPage();
+const exampleOld=taxFor(500000,46.77).assessed,exampleNew=taxFor(625000,46.77).assessed;
+put("egOld",money(exampleOld));put("egNew",money(exampleNew));put("egChange","+"+money(exampleNew-exampleOld)+" · "+Math.round(100*(exampleNew/exampleOld-1))+"%");
+document.querySelector('a[href="#billCompare"]').onclick=()=>{byId("billCompare").open=true};
+byId('budgetJump').onclick=()=>{if(billForShare!==null)byId("segMine").click()};
+function billCents(raw){
+  const text=raw.trim().replace(/^\$\s*/,"");
+  if(!/^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{1,2})?$/.test(text))return null;
+  const [dollars,cents=""]=text.replace(/,/g,"").split(".");
+  const amount=Number(dollars)*100+Number(cents.padEnd(2,"0"));
+  return amount>0&&Number.isSafeInteger(amount)?amount:null;
+}
+function compareBills(){
+  const a=byId("pastBill").value,b=byId("nowBill").value;
+  const x=billCents(a),y=billCents(b);
+  if(!a||!b)return put("billDiff","");
+  if(!x||!y)return put("billDiff","Enter a positive amount for "+(!x?"last year":"this year")+" with up to two decimal places.");
+  const d=y-x, direction=d>0?" more":" less";
+  put("billDiff",d===0?"Your annual total stayed the same.":annualFmt(Math.abs(d)/100)+direction+" per year ("+(Math.abs(d)*100/x).toFixed(1)+"%). That averages "+annualFmt(Math.abs(d)/1200)+direction+" per month.");
+}
+for(const id of ["pastBill","nowBill"])byId(id).oninput=compareBills;
+
 
 
 </script>
