@@ -11,11 +11,11 @@ Select a residential address or search with a parcel ID, for example `PID 2`. A 
 
 A later notice may differ. **Edit values** lets you change the market values and rate in this tab. **Restore town values** returns to the November snapshot and adopted rate. A local edit does not correct an official record. No future tax bill, appeal eligibility or outcome is predicted.
 
-The public site contains no owner names, private valuation evidence, payment entry, reservations or accounts. The separate sample spending explanation is **illustrative**. It uses a fictitious budget and an example home independently of the parcel search. Publication of household allocations depends on [review gates](PRD.md#release-2--one-real-west-hartford-budget-cycle). Other towns remain marked **Coming soon**.
+The public site contains no owner names, private valuation evidence, payment entry, reservations or accounts. The [General Fund explorer](https://towndollars.com/#budget) uses the town’s adopted plan. **My share is illustrative** and follows the prior-value estimate or an explicitly labeled sample. Independent finance review of household allocations remains open. Other towns remain marked **Coming soon**.
 
 ## Open it locally
 
-Download the repository from GitHub using **Code → Download ZIP**, unzip it and double-click `index.html`. JavaScript needs to be enabled. The CSS, script, examples and fonts are embedded. No install or build is needed.
+Download the repository from GitHub using **Code → Download ZIP**, unzip it and double-click `index.html`. JavaScript needs to be enabled. The CSS, script, examples and fonts are embedded. No install or build is needed for the calculator or budget. Local previews offer personal copies only.
 
 For a local HTTP preview, run this from the repository root and open [localhost:8000](http://localhost:8000). Press Ctrl+C to stop.
 
@@ -25,7 +25,15 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 ### Appeal support
 
-**Get appeal help** opens the free guide. The three proposed packages are shown for comparison. No service can be booked or purchased. Edit the source components in `tools/packages/` and run `node tools/packages/build.cjs` to refresh their inline copies in `index.html`. No build runs on the host.
+**Get appeal help** opens the free guide. **See appeal options** opens a mobile comparison with a practice questionnaire, a written review, a draft packet and an optional 30-minute discussion. The planned $10 deposit is inactive. No service can be booked or purchased.
+
+**Review disclosure** opens the scope, exclusions and resident’s filing responsibilities. On the production domain an optional, initially unchecked box creates a private receipt with the exact terms, version, package and price, action, random reference, server time and SHA-256 checksum. The browser sends only a package key, terms version, random ID and affirmative action. A failed request offers a retry with the original ID. No name, property, answers or device identifier goes into the record. Normal hosting traffic metadata is separate.
+
+Only `POST /api/acknowledgment` uses private storage. A successful response allows the visitor to download the record. There is no public read endpoint. The service uses a 730-day retention setting expiring at the next UTC midnight. This is an operational default to review with counsel before taking orders. A random ID and checksum do not verify identity or confer evidentiary status. Use a distinct, identifiable agreement with separate commercial terms at booking.
+
+Authorized project operators can open **Vercel → Storage → towndollars-acknowledgments → Browser → acknowledgments**. Locate the JSON file by receipt ID. Verify the original download off-site with `node tools/verify-acknowledgment.mjs private.json visitor.txt`. The second argument is optional. Keep both files out of Git. The comparator checks the embedded JSON, not the introductory text. Never use the separate `checks/` records as acknowledgments.
+
+Edit the source components in `tools/packages/` and run `node tools/packages/build.cjs` to refresh their inline copies in `index.html`. Vercel installs the pinned Blob SDK and bundles the function. Keep the embedded disclosure and server contract synchronized and increment the version whenever the words or price change.
 
 ## Files
 
@@ -36,8 +44,13 @@ python3 -m http.server 8000 --bind 127.0.0.1
 | [brand/](brand/) | Scalable logos, town hall and receipt mark, profile image and link preview |
 | [favicon.svg](favicon.svg), [favicon.ico](favicon.ico), [apple-touch-icon.png](apple-touch-icon.png) | Browser and home screen icons |
 | [tools/parcel_index.py](tools/parcel_index.py) | Build the local search index from the dated town report |
+| [api/acknowledgment.mjs](api/acknowledgment.mjs), [lib/](lib/) | One private receipt function and versioned terms |
+| [tools/acknowledgment.test.mjs](tools/acknowledgment.test.mjs) | Offline tests for validation, private storage and retries |
+| [tools/budget-build.cjs](tools/budget-build.cjs) | Validate and sync the public source ledger |
+| [tools/verify_source.py](tools/verify_source.py) | Compare source documents with the ledger |
+| [tools/budget-test.js](tools/budget-test.js) | Browser checks of budget and disclosures |
 | [tools/receipt-test.js](tools/receipt-test.js) | Browser checks of source pages, edits, resets, ambiguity and privacy |
-| [tools/check.cjs](tools/check.cjs) | Check index integrity, tax arithmetic, sample allocation and package separation |
+| [tools/check.cjs](tools/check.cjs) | Check index integrity, tax arithmetic, household allocation and package separation |
 | [tools/packages/](tools/packages/) | Source for the public package comparison and local sync script |
 | [README.md](README.md) | Local preview, checks and hosting |
 | [PRD.md](PRD.md) | Three releases, users, evidence and acceptance tests |
@@ -48,7 +61,7 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 ## Verify the receipt
 
-Run `node tools/check.cjs`. The additional browser regression scenario is in `tools/receipt-test.js`. Use it only in a disposable local browser tab with the page loaded. Reload the tab afterwards. For manual testing, open **Enter values manually**. Use the [real estate mill rate from the Tax Office](https://www.westhartfordct.gov/town-departments/tax-office/faqs) for the 2025 Grand List. Enter 46.77 in the rate field for these two test cases. Apply only to the prior market value for FY 2026–27. The next valuation is never used to forecast the future bill.
+Run `npm test` with Node 24 or newer. The additional browser regression scenario is in `tools/receipt-test.js`. Use it only in a disposable local browser tab with the page loaded. Reload the tab afterwards. For manual testing, open **Enter values manually**. Use the [real estate mill rate from the Tax Office](https://www.westhartfordct.gov/town-departments/tax-office/faqs) for the 2025 Grand List. Enter 46.77 in the rate field for these two test cases. Apply only to the prior market value for FY 2026–27. The next valuation is never used to forecast the future bill.
 
 | Test market value | Calculated assessment | Expected annual estimate |
 | ---: | ---: | ---: |
@@ -58,7 +71,15 @@ Run `node tools/check.cjs`. The additional browser regression scenario is in `to
 1. Try a partial address, then a full address with an abbreviated street suffix, a condo unit and a parcel ID. Check keyboard selection and confirm an ambiguous street never automatically selects a parcel.
 2. Check the town source page. Switch properties and verify no stale comparisons, print content or selections remain. Verify the resident's address never appears in the URL or copied text.
 3. Try custom values, a malformed number and the slider. Change only the proposed value. The current annual estimate must stay unchanged. Copy and print the calculation, then try each unavailable town and return.
-4. Open the separately labeled spending example and switch between **My share** and **Town budget**. The totals must reconcile. Check the reminder preview, appeal checklist, About and the local correction note.
+4. Open the budget and switch between **My share** and **Whole town**. Search schools for 5112 and check the linked schedule. The totals must reconcile. Check the reminder preview, appeal checklist, About and the local correction note.
+
+## Reproduce the FY 2026–27 budget
+
+The dated [ledger](data/west-hartford-fy27.json) records both source editions, retrieval times, SHA-256 fingerprints and the complete General Fund hierarchy. The [town report](https://resources.finalsite.net/images/v1783610653/westhartfordctgov/lahwkjkujprrnqq3wnf0/AdoptedBudgetFY27.pdf#page=3) provides the adopted summary on PDF page 3 and the 19 department lines and prior-year columns on page 45. [West Hartford Public Schools](https://www.whps.org/boe/budget-information) supplies 68 funded accounts on General Fund pages C-4 through C-6. Exclude combined funds. Source links use one-based viewer page numbers.
+
+Run `python3 tools/verify_source.py town.pdf schools.pdf` with Poppler and those exact PDFs to compare the 598 funded lines, labels, codes, source pages and totals. The $387,312,715 total includes $226,156,566 for schools. The town's original FY 2025–26 education budget is $700,000 below the district comparison base due to carryforward, explained on town p. 33. The FY 2024–25 actual education figures differ by $6,800 on town p. 45 and WHPS C-6. The comparison follows the town throughout. The reason for that historical difference remains unresolved.
+
+Run `node tools/budget-build.cjs` after an approved ledger update, then `node tools/check.cjs` to compare the embedded data with the ledger and verify every allocation. Use `tools/budget-test.js` in a disposable local tab to test navigation, resets, disclosure and export. The CSV has one row per hierarchy entry. Add only Detail rows. No household amounts are exported. Keep the source PDFs outside the repository. When updating, review the source edition, run both checks and document every revision in the public source history.
 
 ## Refresh the parcel directory
 
@@ -68,7 +89,7 @@ Two parsers independently checked all 22,450 source rows. Excluding commercial r
 
 ## Hosting
 
-Use the [GitHub repository](https://github.com/dennisxli/towndollars) with the Vercel project `towndollars` on Vercel Pro. The production branch is `main`. Use the repository root, framework **Other**, no build or install command and no environment variables. Check the deployment's commit before sharing a URL. Treat the Markdown files as public too.
+Use the [GitHub repository](https://github.com/dennisxli/towndollars) with the Vercel project `towndollars` on Vercel Pro. The production branch is `main`. Use the repository root, framework **Other**, automatic dependency installation, default build settings and the connected private Blob store. Never put its credential in the client. Check the deployment's commit before sharing a URL. Treat the Markdown files as public too.
 
 Vercel manages [towndollars.com](https://towndollars.com/) and its DNS. The `www` address redirects to the root. See the [deployment guide](CHATGPT-DEPLOY.md) for release checks and the manual Netlify Drop alternative. Preserve the original export privately.
 

@@ -1,6 +1,6 @@
 # TownDollars HTML implementation
 
-Follow [the current PRD](PRD.md) for the West Hartford preview. The December 17, 2026 export `towndollars-mockup.html` remains the original visual reference. Keep a single build-free `index.html` with embedded fonts, HTML, CSS and JavaScript. Preserve the warm paper receipt, green accent, clear numerals and light and dark themes. Avoid municipal seals, partisan framing and labels alleging waste or fraud.
+Follow [the current PRD](PRD.md) for the West Hartford preview. The December 17, 2026 export `towndollars-mockup.html` remains the original visual reference. Keep the calculator and budget in a single build-free `index.html` with embedded fonts, HTML, CSS and JavaScript. The optional acknowledgment is the only server action. Preserve the warm paper receipt, green accent, clear numerals and light and dark themes. Avoid municipal seals, partisan framing and labels alleging waste or fraud.
 
 ## Identity
 
@@ -11,9 +11,9 @@ The [source artwork](brand/) includes light and dark versions with outlined lett
 ## Path through the site
 
 1. Keep the town selector, My bill, Packages, Spending and About visible at phone and desktop widths. Put **Get appeal help** at the upper right and link to the free appeal guide. Keep unavailable towns separate from West Hartford results.
-2. Place manual entry beside the address label. Follow the search field with one full-width **Understand my tax bill** button and an outlined **Appeal my assessment** link. Link back to the appeal guide from the calculated receipt. Show the paper receipt alongside on desktop and below on phones.
+2. Place manual entry beside the address label. Follow the search field with one full-width **Understand my tax bill** button and an outlined **Appeal my assessment** link. The receipt’s **See appeal options** action opens the package comparison. Keep a direct link back to the free guide there. Show the paper receipt alongside on desktop and below on phones.
 3. Keep the Tax Office, Assessor and Board links together. The no-cost checklist covers the property card, comparable sales and requested corrections. The Board handles dates, forms and filing.
-4. Offer town budget links and a separate, labeled example that never uses a visitor's address or household amount. Show the spending toggle within that example. Keep the reminder preview and local correction note in the resources section.
+4. Start with the adopted General Fund and a Whole town / My share toggle. Provide direct links to town and school pages and a CSV with amounts, parent paths, stages and source editions. Keep the reminder preview and local correction note in the resources section.
 5. Route `#about` to the mission, origins, independence and privacy commitments. Keep the copyright and “not a financial audit” visible in the shared footer.
 
 ## Input and calculation rules
@@ -23,7 +23,7 @@ The [source artwork](brand/) includes light and dark versions with outlined lett
 - Input whole dollars with optional commas or dollar sign. Preserve typed values between or beyond slider stops. Hide stale outputs on missing or invalid numbers. Show a comparison without tax if the rate is absent.
 - Calculate assessments as market value × 70%. Show the changes in market and assessed value. Compute the annual estimate using only the earlier assessment ÷ 1,000 × matching real estate rate. Do not project tax with the October 2026 value. Exclude exemptions and credits and link to the actual bill. Divide the unrounded annual estimate by 12 or 365 for averages.
 - Keep comparisons, calculations and source information in printed and copied summaries. Omit parcel IDs, resident addresses and personal information. Keep correction notes local unless shared deliberately.
-- The sample spending view uses a fictional budget and separate example inputs. Use largest remainders to make rounded categories add up. A real allocation remains gated by the PRD. Never place the commercial reservation draft on the free site.
+- Keep each department in a single branch of the General Fund. Label actuals and adopted budgets by fiscal year. Trace every level to the PDF. Search schools by label or account. Allocate cents from the receipt estimate proportionally by parent, assigning residual cents to the largest fractional remainders. With no valid estimate use the labeled $500,000 example at the current rate. Keep the household view illustrative and explain pooled funds. Never place the commercial reservation draft on the free site.
 
 ## Responsive and accessible acceptance
 
@@ -35,4 +35,10 @@ The [source artwork](brand/) includes light and dark versions with outlined lett
 
 ## Package comparison
 
-The site includes **Packages** to navigation, **Compare packages** next to the appeal link and a link from the free appeal guide. Show the three prices in parallel on larger screens. Provide a compact list of jump links above the stacked phone cards. Each card explains what the service includes and what evidence to gather. Keep these links local. No booking, outcome claim, data collection or submission. The package list is informational. Keep the free guide and official filing links accessible independently.
+Show **Packages** in navigation and **See appeal options** beside the free path and in the receipt. Align prices on desktop. Provide quick jumps above the phone cards. Explain the questionnaire and human evidence review, the draft and exhibits, and a 30-minute discussion. Avoid promises or predictions. The questionnaire runs in memory only. Clear it on a property change. Show that reservations are closed and the planned $10 deposit is inactive.
+
+Use an unchecked, optional acknowledgment for the selected package with the exact scope, exclusions, self-filing responsibilities and absence of guarantees adjacent to the checkbox. Make the storage notice and retention period visible before a click. Save a private receipt only after an explicit action on the production domain. The browser sends a random reference, package key, version and positive acknowledgment. No names, answers, searches or addresses. Acknowledge success only after the server confirms it. A failure allows retry with the same reference. Offer a download. Offline and preview hosts make clearly labeled personal copies only. Never count the practice questionnaire as assent or require acknowledgment to use the free site.
+
+## Color and meaning
+
+Use dark red with a plus sign and a label for an assessed increase. Mark a higher estimate only relative to the original same-year receipt on a selected parcel. Show the comparison and clear it on restore. The adopted rate is never applied to the proposed market value. Use amber for increases in market value or adopted spending. Neither establishes a higher bill by itself. Keep standalone dollar amounts neutral, lower assessments green and prices independent of these signals. Test dark mode, enlarged text and high contrast.

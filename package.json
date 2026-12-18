@@ -1,0 +1,10 @@
+{
+  "name": "towndollars",
+  "private": true,
+  "scripts": {
+    "test": "node tools/check.cjs && node --test tools/acknowledgment.test.mjs"
+  },
+  "dependencies": {
+    "@vercel/blob": "2.9.0"
+  }
+}

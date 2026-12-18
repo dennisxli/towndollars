@@ -1,0 +1,3658 @@
+{
+  "adopted": "2026-04-20",
+  "checked": "2026-12-18",
+  "sources": [
+    {
+      "title": "Town of West Hartford • Adopted Budget 2026–27",
+      "url": "https://resources.finalsite.net/images/v1783610653/westhartfordctgov/lahwkjkujprrnqq3wnf0/AdoptedBudgetFY27.pdf",
+      "sha256": "3426a3006cb02ced33bf006f0194e465f165eebd55c9aaf171c8dbbdd77fac59",
+      "accessed": "2026-12-18T14:04:15Z"
+    },
+    {
+      "title": "West Hartford Public Schools • Program Budget 2026–27",
+      "url": "https://drive.google.com/file/d/1Q4zSm4gCqY_jOVwf7h5r6b1FWYa9z0DP/view?usp=sharing",
+      "sha256": "d62860c1ce56eb0b37ab616615ac94522d9a67fc2647c5374fb5faef3e7318eb",
+      "accessed": "2026-12-18T14:01:31Z"
+    }
+  ],
+  "root": {
+    "label": "General Fund",
+    "original": "Total Expenditures & Other Uses",
+    "amount": 387312715,
+    "prior": 367732066,
+    "actual": 351997871,
+    "page": 45,
+    "children": [
+      {
+        "label": "Public schools",
+        "original": "Education",
+        "amount": 226156566,
+        "prior": 213351800,
+        "actual": 200055972,
+        "page": 45,
+        "children": [
+          {
+            "label": "Salaries",
+            "amount": 142223858,
+            "page": 5,
+            "children": [
+              {
+                "code": "5112",
+                "label": "Teacher Salaries",
+                "amount": 81528591,
+                "page": 5
+              },
+              {
+                "code": "5117",
+                "label": "Paraprofessional Salaries",
+                "amount": 9890547,
+                "page": 5
+              },
+              {
+                "code": "5114",
+                "label": "Pupil Services Salaries",
+                "amount": 8155386,
+                "page": 5
+              },
+              {
+                "code": "5110",
+                "label": "Principals and assistant principals",
+                "amount": 6511420,
+                "page": 5,
+                "original": "Principal & Asst. Salaries"
+              },
+              {
+                "code": "5140",
+                "label": "Custodian - Regular",
+                "amount": 6126222,
+                "page": 5
+              },
+              {
+                "code": "5115",
+                "label": "Secretarial and clerical staff",
+                "amount": 5026896,
+                "page": 5,
+                "original": "Sec/Clerical Salaries"
+              },
+              {
+                "code": "5116",
+                "label": "Technical Support Salaries",
+                "amount": 4247246,
+                "page": 5
+              },
+              {
+                "code": "5185",
+                "label": "Teacher Assistants",
+                "amount": 4203623,
+                "page": 5
+              },
+              {
+                "code": "5111",
+                "label": "Department Supervisors Salaries",
+                "amount": 3470319,
+                "page": 5
+              },
+              {
+                "code": "5101",
+                "label": "Administrative, professional and technical staff",
+                "amount": 1950159,
+                "page": 5,
+                "original": "Adm/Prof/Tech Salaries"
+              },
+              {
+                "code": "5113",
+                "label": "Librarian Salaries",
+                "amount": 1771601,
+                "page": 5
+              },
+              {
+                "code": "5131",
+                "label": "Nurse Salaries",
+                "amount": 1734011,
+                "page": 5
+              },
+              {
+                "code": "5180",
+                "label": "Teacher Substitutes",
+                "amount": 1609491,
+                "page": 5
+              },
+              {
+                "code": "5191",
+                "label": "Unused Sick Leave at Retirement",
+                "amount": 1437134,
+                "page": 5
+              },
+              {
+                "code": "5109",
+                "label": "Director Salaries",
+                "amount": 1371808,
+                "page": 5
+              },
+              {
+                "code": "5150",
+                "label": "Maintenance - Regular",
+                "amount": 1033196,
+                "page": 5
+              },
+              {
+                "code": "5190",
+                "label": "Deferred Compensation",
+                "amount": 1000000,
+                "page": 5
+              },
+              {
+                "code": "5119",
+                "label": "Instructional tutors",
+                "amount": 607208,
+                "page": 5,
+                "original": "Instruction-Tutors"
+              },
+              {
+                "code": "5142",
+                "label": "Custodian - Overtime",
+                "amount": 300000,
+                "page": 5
+              },
+              {
+                "code": "5188",
+                "label": "Summer Curriculum Workshops",
+                "amount": 134000,
+                "page": 5
+              },
+              {
+                "code": "5118",
+                "label": "Temporary secretarial staff",
+                "amount": 50000,
+                "page": 5,
+                "original": "Secretarial-Temporary"
+              },
+              {
+                "code": "5141",
+                "label": "Custodian - Temporary",
+                "amount": 25000,
+                "page": 5
+              },
+              {
+                "code": "5152",
+                "label": "Maintenance - Overtime",
+                "amount": 25000,
+                "page": 5
+              },
+              {
+                "code": "5151",
+                "label": "Maintenance - Temporary",
+                "amount": 15000,
+                "page": 5
+              }
+            ],
+            "source": 1
+          },
+          {
+            "label": "Benefits",
+            "amount": 43164339,
+            "page": 5,
+            "children": [
+              {
+                "code": "5201",
+                "label": "Health/Medical Insurance",
+                "amount": 33337957,
+                "page": 5
+              },
+              {
+                "code": "5211",
+                "label": "Pension/Matching",
+                "amount": 4530809,
+                "page": 5
+              },
+              {
+                "code": "5209",
+                "label": "Social Security",
+                "amount": 4244529,
+                "page": 5
+              },
+              {
+                "code": "5207",
+                "label": "Group Life Insurance",
+                "amount": 543371,
+                "page": 5
+              },
+              {
+                "code": "5205",
+                "label": "Long Term Disability Insurance",
+                "amount": 407673,
+                "page": 5
+              },
+              {
+                "code": "5206",
+                "label": "Unemployment Compensation",
+                "amount": 100000,
+                "page": 5
+              }
+            ],
+            "source": 1
+          },
+          {
+            "label": "Services and supplies",
+            "amount": 40176218,
+            "page": 6,
+            "children": [
+              {
+                "code": "5345",
+                "label": "Pupil Transportation",
+                "amount": 13093125,
+                "page": 6
+              },
+              {
+                "code": "5430",
+                "label": "Tuition",
+                "amount": 12324779,
+                "page": 6
+              },
+              {
+                "code": "5371",
+                "label": "Workers’ compensation, property and liability insurance",
+                "amount": 3357097,
+                "page": 6,
+                "original": "Worker Comp/Prop. & Liab. Ins."
+              },
+              {
+                "code": "5319",
+                "label": "Professional and technical services",
+                "amount": 1938075,
+                "page": 5,
+                "original": "Prof. Technical Services"
+              },
+              {
+                "code": "5382",
+                "label": "Utilities - Electricity",
+                "amount": 1596399,
+                "page": 6
+              },
+              {
+                "code": "5490",
+                "label": "Contracted Services",
+                "amount": 1448194,
+                "page": 6
+              },
+              {
+                "code": "5510",
+                "label": "Instructional Supplies",
+                "amount": 1253891,
+                "page": 6
+              },
+              {
+                "code": "5380",
+                "label": "Utilities - Heating",
+                "amount": 834829,
+                "page": 6
+              },
+              {
+                "code": "5420",
+                "label": "Rentals",
+                "amount": 830085,
+                "page": 6
+              },
+              {
+                "code": "5513",
+                "label": "Computer Software",
+                "amount": 535895,
+                "page": 6
+              },
+              {
+                "code": "5555",
+                "label": "Custodial Supplies",
+                "amount": 325000,
+                "page": 6
+              },
+              {
+                "code": "5556",
+                "label": "Maintenance Supplies",
+                "amount": 304000,
+                "page": 6
+              },
+              {
+                "code": "5515",
+                "label": "Office Supplies",
+                "amount": 278576,
+                "page": 6
+              },
+              {
+                "code": "5311",
+                "label": "Mandated adult education transfer",
+                "amount": 270000,
+                "page": 5,
+                "original": "Mandated Adult Ed.Transfer"
+              },
+              {
+                "code": "5381",
+                "label": "Utilities - Water",
+                "amount": 244750,
+                "page": 6
+              },
+              {
+                "code": "5545",
+                "label": "Test Materials",
+                "amount": 186577,
+                "page": 6
+              },
+              {
+                "code": "5384",
+                "label": "Utilities - Telephone",
+                "amount": 185000,
+                "page": 6
+              },
+              {
+                "code": "5520",
+                "label": "Textbooks",
+                "amount": 165306,
+                "page": 6
+              },
+              {
+                "code": "5410",
+                "label": "Repair/Maintenance of Equipment",
+                "amount": 135000,
+                "page": 6
+              },
+              {
+                "code": "5431",
+                "label": "Tuition Reimbursement",
+                "amount": 130000,
+                "page": 6
+              },
+              {
+                "code": "5530",
+                "label": "Library Books",
+                "amount": 127089,
+                "page": 6
+              },
+              {
+                "code": "5335",
+                "label": "Conferences & Meetings",
+                "amount": 111416,
+                "page": 6
+              },
+              {
+                "code": "5592",
+                "label": "Dues and Fees",
+                "amount": 107397,
+                "page": 6
+              },
+              {
+                "code": "5360",
+                "label": "Printing & Binding",
+                "amount": 80040,
+                "page": 6
+              },
+              {
+                "code": "5312",
+                "label": "Instructional Improvement",
+                "amount": 75424,
+                "page": 5
+              },
+              {
+                "code": "5591",
+                "label": "Supplies and Fees",
+                "amount": 56415,
+                "page": 6
+              },
+              {
+                "code": "5560",
+                "label": "Gasoline, Oil, etc.",
+                "amount": 50000,
+                "page": 6
+              },
+              {
+                "code": "5331",
+                "label": "Mileage Allowance",
+                "amount": 44414,
+                "page": 6
+              },
+              {
+                "code": "5540",
+                "label": "Periodicals",
+                "amount": 32395,
+                "page": 6
+              },
+              {
+                "code": "5332",
+                "label": "Recruitment Activities",
+                "amount": 20000,
+                "page": 6
+              },
+              {
+                "code": "5525",
+                "label": "Workbooks",
+                "amount": 14350,
+                "page": 6
+              },
+              {
+                "code": "5385",
+                "label": "Telecommunications",
+                "amount": 8700,
+                "page": 6
+              },
+              {
+                "code": "5320",
+                "label": "Communications",
+                "amount": 5000,
+                "page": 5
+              },
+              {
+                "code": "5516",
+                "label": "Computer Supplies",
+                "amount": 4500,
+                "page": 6
+              },
+              {
+                "code": "5370",
+                "label": "Self-Insurance",
+                "amount": 2500,
+                "page": 6
+              }
+            ],
+            "source": 1
+          },
+          {
+            "label": "Equipment",
+            "amount": 592151,
+            "page": 7,
+            "children": [
+              {
+                "code": "5642",
+                "label": "Computer Equipment",
+                "amount": 329191,
+                "page": 7
+              },
+              {
+                "code": "5640",
+                "label": "Equipment",
+                "amount": 224760,
+                "page": 6
+              },
+              {
+                "code": "5641",
+                "label": "Audio/Visual Equipment",
+                "amount": 38200,
+                "page": 6
+              }
+            ],
+            "source": 1
+          }
+        ]
+      },
+      {
+        "label": "Town services",
+        "original": "Total Town Services",
+        "amount": 143835219,
+        "prior": 137479951,
+        "actual": 135145309,
+        "page": 3,
+        "children": [
+          {
+            "label": "Non-Departmental",
+            "amount": 66242858,
+            "page": 45,
+            "children": [
+              {
+                "label": "Health/Other Insurance",
+                "amount": 27867910,
+                "page": 334
+              },
+              {
+                "label": "Pension Obligation Debt Serv.",
+                "amount": 13615027,
+                "page": 334
+              },
+              {
+                "label": "Metropolitan District",
+                "amount": 11832829,
+                "page": 334
+              },
+              {
+                "label": "Pension",
+                "amount": 7176948,
+                "page": 334
+              },
+              {
+                "label": "General Fund Contingency",
+                "amount": 1833068,
+                "page": 334
+              },
+              {
+                "label": "Private School Health Services",
+                "amount": 1252113,
+                "page": 334
+              },
+              {
+                "label": "Non-Public School Transportation",
+                "amount": 1157283,
+                "page": 334
+              },
+              {
+                "label": "Health District Payment",
+                "amount": 990445,
+                "page": 334
+              },
+              {
+                "label": "Radio System Maintenance",
+                "amount": 409175,
+                "page": 334
+              },
+              {
+                "label": "Tax Appeals/Legal Services",
+                "amount": 60000,
+                "page": 334
+              },
+              {
+                "label": "Probate Court",
+                "amount": 48060,
+                "page": 334
+              }
+            ],
+            "prior": 63125733,
+            "actual": 60266536
+          },
+          {
+            "label": "Police",
+            "amount": 20872665,
+            "page": 45,
+            "children": [
+              {
+                "label": "Uniformed Patrol Division",
+                "amount": 10274195,
+                "page": 188,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 8398978,
+                    "page": 188
+                  },
+                  {
+                    "label": "Overtime",
+                    "amount": 1073223,
+                    "page": 188
+                  },
+                  {
+                    "label": "Holiday Pay",
+                    "amount": 409070,
+                    "page": 188
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 143079,
+                    "page": 188
+                  },
+                  {
+                    "label": "Uniforms & Laundry",
+                    "amount": 84123,
+                    "page": 188
+                  },
+                  {
+                    "label": "Miscellaneous Supplies",
+                    "amount": 60218,
+                    "page": 188
+                  },
+                  {
+                    "label": "Education Premium Pay",
+                    "amount": 40500,
+                    "page": 188
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 39350,
+                    "page": 188
+                  },
+                  {
+                    "label": "Office Equipment",
+                    "amount": 20154,
+                    "page": 188
+                  },
+                  {
+                    "label": "Maintenance & Repairs",
+                    "amount": 4000,
+                    "page": 188
+                  },
+                  {
+                    "label": "General Contributions",
+                    "amount": 1500,
+                    "page": 188
+                  }
+                ]
+              },
+              {
+                "label": "Detective Bureau",
+                "amount": 3200112,
+                "page": 192,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 2740631,
+                    "page": 192
+                  },
+                  {
+                    "label": "Overtime",
+                    "amount": 175915,
+                    "page": 192
+                  },
+                  {
+                    "label": "Holiday Pay",
+                    "amount": 134121,
+                    "page": 192
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 44434,
+                    "page": 192
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 35736,
+                    "page": 192
+                  },
+                  {
+                    "label": "Education Premium Pay",
+                    "amount": 32000,
+                    "page": 192
+                  },
+                  {
+                    "label": "Uniforms & Laundry",
+                    "amount": 19370,
+                    "page": 192
+                  },
+                  {
+                    "label": "Maintenance & Repairs",
+                    "amount": 12070,
+                    "page": 192
+                  },
+                  {
+                    "label": "Miscellaneous Supplies",
+                    "amount": 5000,
+                    "page": 192
+                  },
+                  {
+                    "label": "Dues & Travel",
+                    "amount": 835,
+                    "page": 192
+                  }
+                ]
+              },
+              {
+                "label": "Police Communications Division",
+                "amount": 1555046,
+                "page": 190,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 1216415,
+                    "page": 190
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 96849,
+                    "page": 190
+                  },
+                  {
+                    "label": "Telecommunications",
+                    "amount": 73540,
+                    "page": 190
+                  },
+                  {
+                    "label": "Professional Services",
+                    "amount": 64184,
+                    "page": 190
+                  },
+                  {
+                    "label": "Holiday Pay",
+                    "amount": 52686,
+                    "page": 190
+                  },
+                  {
+                    "label": "Overtime",
+                    "amount": 38400,
+                    "page": 190
+                  },
+                  {
+                    "label": "Office Equipment",
+                    "amount": 6212,
+                    "page": 190
+                  },
+                  {
+                    "label": "Education Premium Pay",
+                    "amount": 5760,
+                    "page": 190
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 1000,
+                    "page": 190
+                  }
+                ]
+              },
+              {
+                "label": "Police Management Division",
+                "amount": 1218255,
+                "page": 178,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 1000479,
+                    "page": 178
+                  },
+                  {
+                    "label": "Maintenance & Repairs",
+                    "amount": 92990,
+                    "page": 178
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 62488,
+                    "page": 178
+                  },
+                  {
+                    "label": "Dues and Training",
+                    "amount": 24509,
+                    "page": 178
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 11200,
+                    "page": 178
+                  },
+                  {
+                    "label": "Education Tuition Reimbursement",
+                    "amount": 10000,
+                    "page": 178
+                  },
+                  {
+                    "label": "Holiday Pay",
+                    "amount": 7329,
+                    "page": 178
+                  },
+                  {
+                    "label": "Boards & Commissions",
+                    "amount": 6000,
+                    "page": 178
+                  },
+                  {
+                    "label": "Education Premium Pay",
+                    "amount": 3260,
+                    "page": 178
+                  }
+                ]
+              },
+              {
+                "label": "Traffic Control Division",
+                "amount": 1158611,
+                "page": 198,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 965094,
+                    "page": 198
+                  },
+                  {
+                    "label": "Overtime",
+                    "amount": 81604,
+                    "page": 198
+                  },
+                  {
+                    "label": "Holiday Pay",
+                    "amount": 47649,
+                    "page": 198
+                  },
+                  {
+                    "label": "Office Equipment",
+                    "amount": 30500,
+                    "page": 198
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 15864,
+                    "page": 198
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 9200,
+                    "page": 198
+                  },
+                  {
+                    "label": "Education Premium Pay",
+                    "amount": 7000,
+                    "page": 198
+                  },
+                  {
+                    "label": "Contractual Services",
+                    "amount": 1700,
+                    "page": 198
+                  }
+                ]
+              },
+              {
+                "label": "Police Community Relations Division",
+                "amount": 888739,
+                "page": 194,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 758123,
+                    "page": 194
+                  },
+                  {
+                    "label": "Overtime",
+                    "amount": 42549,
+                    "page": 194
+                  },
+                  {
+                    "label": "Holiday Pay",
+                    "amount": 32357,
+                    "page": 194
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 20000,
+                    "page": 194
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 18290,
+                    "page": 194
+                  },
+                  {
+                    "label": "Education Premium Pay",
+                    "amount": 9000,
+                    "page": 194
+                  },
+                  {
+                    "label": "Uniforms & Laundry",
+                    "amount": 6420,
+                    "page": 194
+                  },
+                  {
+                    "label": "Maintenance & Repairs",
+                    "amount": 1500,
+                    "page": 194
+                  },
+                  {
+                    "label": "Office Equipment",
+                    "amount": 500,
+                    "page": 194
+                  }
+                ]
+              },
+              {
+                "label": "Police Training Division",
+                "amount": 805628,
+                "page": 196,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 454426,
+                    "page": 196
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 139930,
+                    "page": 196
+                  },
+                  {
+                    "label": "Dues and Training",
+                    "amount": 130500,
+                    "page": 196
+                  },
+                  {
+                    "label": "Holiday Pay",
+                    "amount": 22485,
+                    "page": 196
+                  },
+                  {
+                    "label": "Office Equipment",
+                    "amount": 21580,
+                    "page": 196
+                  },
+                  {
+                    "label": "Overtime",
+                    "amount": 21409,
+                    "page": 196
+                  },
+                  {
+                    "label": "Education Premium Pay",
+                    "amount": 8000,
+                    "page": 196
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 7298,
+                    "page": 196
+                  }
+                ]
+              },
+              {
+                "label": "Records Control Division",
+                "amount": 656184,
+                "page": 185,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 386089,
+                    "page": 185
+                  },
+                  {
+                    "label": "Maintenance & Repairs",
+                    "amount": 178295,
+                    "page": 185
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 37500,
+                    "page": 185
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 30814,
+                    "page": 185
+                  },
+                  {
+                    "label": "Temporary Payroll",
+                    "amount": 21226,
+                    "page": 185
+                  },
+                  {
+                    "label": "Education Premium Pay",
+                    "amount": 1260,
+                    "page": 185
+                  },
+                  {
+                    "label": "Overtime",
+                    "amount": 1000,
+                    "page": 185
+                  }
+                ]
+              },
+              {
+                "label": "Professional Standards Division",
+                "amount": 577033,
+                "page": 181,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 491913,
+                    "page": 181
+                  },
+                  {
+                    "label": "Holiday Pay",
+                    "amount": 24302,
+                    "page": 181
+                  },
+                  {
+                    "label": "Overtime",
+                    "amount": 22614,
+                    "page": 181
+                  },
+                  {
+                    "label": "Professional Services",
+                    "amount": 10300,
+                    "page": 181
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 8100,
+                    "page": 181
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 7864,
+                    "page": 181
+                  },
+                  {
+                    "label": "Education Premium Pay",
+                    "amount": 7500,
+                    "page": 181
+                  },
+                  {
+                    "label": "Uniforms & Laundry",
+                    "amount": 4440,
+                    "page": 181
+                  }
+                ]
+              },
+              {
+                "label": "Animal Control Division",
+                "amount": 298390,
+                "page": 183,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 198210,
+                    "page": 183
+                  },
+                  {
+                    "label": "Temporary Payroll",
+                    "amount": 49683,
+                    "page": 183
+                  },
+                  {
+                    "label": "Overtime",
+                    "amount": 16978,
+                    "page": 183
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 15200,
+                    "page": 183
+                  },
+                  {
+                    "label": "Holiday Pay",
+                    "amount": 9733,
+                    "page": 183
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 5936,
+                    "page": 183
+                  },
+                  {
+                    "label": "Office Equipment",
+                    "amount": 2000,
+                    "page": 183
+                  },
+                  {
+                    "label": "Advertising",
+                    "amount": 650,
+                    "page": 183
+                  }
+                ]
+              },
+              {
+                "label": "Equipment Operations Division",
+                "amount": 240472,
+                "page": 187,
+                "children": [
+                  {
+                    "label": "Vehicles & Equipment Expense",
+                    "amount": 235000,
+                    "page": 187
+                  },
+                  {
+                    "label": "Telecommunications",
+                    "amount": 5472,
+                    "page": 187
+                  }
+                ]
+              }
+            ],
+            "prior": 19902565,
+            "actual": 20432346
+          },
+          {
+            "label": "Public Works",
+            "amount": 16013604,
+            "page": 45,
+            "children": [
+              {
+                "label": "Contractual Services Division",
+                "amount": 6482333,
+                "page": 227,
+                "children": [
+                  {
+                    "label": "Contractual Services",
+                    "amount": 3466675,
+                    "page": 227
+                  },
+                  {
+                    "label": "Solid Waste Disposal",
+                    "amount": 2825000,
+                    "page": 227
+                  },
+                  {
+                    "label": "Temporary Payroll",
+                    "amount": 97685,
+                    "page": 227
+                  },
+                  {
+                    "label": "Office/Minor Equipment",
+                    "amount": 35000,
+                    "page": 227
+                  },
+                  {
+                    "label": "Professional Services",
+                    "amount": 30000,
+                    "page": 227
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 13000,
+                    "page": 227
+                  },
+                  {
+                    "label": "Advertising",
+                    "amount": 7500,
+                    "page": 227
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 7473,
+                    "page": 227
+                  }
+                ]
+              },
+              {
+                "label": "Grounds Maintenance Division",
+                "amount": 3035628,
+                "page": 237,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 1558411,
+                    "page": 237
+                  },
+                  {
+                    "label": "Maintenance & Repairs",
+                    "amount": 482500,
+                    "page": 237
+                  },
+                  {
+                    "label": "Contractual Services",
+                    "amount": 250000,
+                    "page": 237
+                  },
+                  {
+                    "label": "Utilities",
+                    "amount": 241895,
+                    "page": 237
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 133019,
+                    "page": 237
+                  },
+                  {
+                    "label": "Temporary Payroll",
+                    "amount": 110000,
+                    "page": 237
+                  },
+                  {
+                    "label": "Overtime",
+                    "amount": 108000,
+                    "page": 237
+                  },
+                  {
+                    "label": "Transfer Out",
+                    "amount": 97803,
+                    "page": 237
+                  },
+                  {
+                    "label": "Minor Equipment",
+                    "amount": 54000,
+                    "page": 237
+                  }
+                ]
+              },
+              {
+                "label": "Street Maintenance Division",
+                "amount": 2934365,
+                "page": 230,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 1691404,
+                    "page": 230
+                  },
+                  {
+                    "label": "Overtime",
+                    "amount": 325000,
+                    "page": 230
+                  },
+                  {
+                    "label": "Snow Removal Supplies",
+                    "amount": 316000,
+                    "page": 230
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 150961,
+                    "page": 230
+                  },
+                  {
+                    "label": "Contractual Services",
+                    "amount": 125000,
+                    "page": 230
+                  },
+                  {
+                    "label": "Street Maintenance",
+                    "amount": 100000,
+                    "page": 230
+                  },
+                  {
+                    "label": "Sidewalk Maintenance",
+                    "amount": 77500,
+                    "page": 230
+                  },
+                  {
+                    "label": "Maintenance & Repairs",
+                    "amount": 58500,
+                    "page": 230
+                  },
+                  {
+                    "label": "Solid Waste Disposal",
+                    "amount": 55000,
+                    "page": 230
+                  },
+                  {
+                    "label": "Minor Equipment",
+                    "amount": 20000,
+                    "page": 230
+                  },
+                  {
+                    "label": "Uniforms & Laundry",
+                    "amount": 10000,
+                    "page": 230
+                  },
+                  {
+                    "label": "Rental/Leases",
+                    "amount": 5000,
+                    "page": 230
+                  }
+                ]
+              },
+              {
+                "label": "Fleet Maintenance Division",
+                "amount": 1880701,
+                "page": 233,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 795930,
+                    "page": 233
+                  },
+                  {
+                    "label": "Vehicles & Equipment Expense",
+                    "amount": 730364,
+                    "page": 233
+                  },
+                  {
+                    "label": "Contractual Services",
+                    "amount": 126000,
+                    "page": 233
+                  },
+                  {
+                    "label": "Maintenance & Repairs",
+                    "amount": 82000,
+                    "page": 233
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 62807,
+                    "page": 233
+                  },
+                  {
+                    "label": "Temporary Payroll",
+                    "amount": 30000,
+                    "page": 233
+                  },
+                  {
+                    "label": "Overtime",
+                    "amount": 20000,
+                    "page": 233
+                  },
+                  {
+                    "label": "Telecommunications",
+                    "amount": 20000,
+                    "page": 233
+                  },
+                  {
+                    "label": "Information Technology",
+                    "amount": 13600,
+                    "page": 233
+                  }
+                ]
+              },
+              {
+                "label": "Public Works Management Division",
+                "amount": 841633,
+                "page": 225,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 447400,
+                    "page": 225
+                  },
+                  {
+                    "label": "Information Technology",
+                    "amount": 130450,
+                    "page": 225
+                  },
+                  {
+                    "label": "Temporary Payroll",
+                    "amount": 77672,
+                    "page": 225
+                  },
+                  {
+                    "label": "Uniforms & Laundry",
+                    "amount": 59350,
+                    "page": 225
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 39681,
+                    "page": 225
+                  },
+                  {
+                    "label": "Telecommunications",
+                    "amount": 15120,
+                    "page": 225
+                  },
+                  {
+                    "label": "Training",
+                    "amount": 15000,
+                    "page": 225
+                  },
+                  {
+                    "label": "Contractual Services",
+                    "amount": 14000,
+                    "page": 225
+                  },
+                  {
+                    "label": "Meals",
+                    "amount": 14000,
+                    "page": 225
+                  },
+                  {
+                    "label": "Overtime",
+                    "amount": 13500,
+                    "page": 225
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 8700,
+                    "page": 225
+                  },
+                  {
+                    "label": "Dues and Travel",
+                    "amount": 4500,
+                    "page": 225
+                  },
+                  {
+                    "label": "Education Premium Pay",
+                    "amount": 1260,
+                    "page": 225
+                  },
+                  {
+                    "label": "Operating Expense",
+                    "amount": 1000,
+                    "page": 225
+                  }
+                ]
+              },
+              {
+                "label": "Traffic Safety Control Division",
+                "amount": 838944,
+                "page": 235,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 527933,
+                    "page": 235
+                  },
+                  {
+                    "label": "Maintenance & Repairs",
+                    "amount": 160000,
+                    "page": 235
+                  },
+                  {
+                    "label": "Contractual Services",
+                    "amount": 69800,
+                    "page": 235
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 41011,
+                    "page": 235
+                  },
+                  {
+                    "label": "Overtime",
+                    "amount": 22000,
+                    "page": 235
+                  },
+                  {
+                    "label": "Uniforms & Laundry",
+                    "amount": 10000,
+                    "page": 235
+                  },
+                  {
+                    "label": "Office Equipment",
+                    "amount": 3500,
+                    "page": 235
+                  },
+                  {
+                    "label": "Information Technology",
+                    "amount": 3500,
+                    "page": 235
+                  },
+                  {
+                    "label": "Rental/Leases",
+                    "amount": 1200,
+                    "page": 235
+                  }
+                ]
+              }
+            ],
+            "prior": 14476259,
+            "actual": 14076755
+          },
+          {
+            "label": "Fire",
+            "amount": 15964005,
+            "page": 45,
+            "children": [
+              {
+                "label": "Firefighting Division",
+                "amount": 12221690,
+                "page": 159,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 8803852,
+                    "page": 159
+                  },
+                  {
+                    "label": "Overtime",
+                    "amount": 2160574,
+                    "page": 159
+                  },
+                  {
+                    "label": "Holiday Pay",
+                    "amount": 611980,
+                    "page": 159
+                  },
+                  {
+                    "label": "Uniforms & Laundry",
+                    "amount": 200620,
+                    "page": 159
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 171094,
+                    "page": 159
+                  },
+                  {
+                    "label": "Utilities",
+                    "amount": 140960,
+                    "page": 159
+                  },
+                  {
+                    "label": "Education Premium Pay",
+                    "amount": 45500,
+                    "page": 159
+                  },
+                  {
+                    "label": "Minor Equipment",
+                    "amount": 41500,
+                    "page": 159
+                  },
+                  {
+                    "label": "Education Tuition Reimbursement",
+                    "amount": 25000,
+                    "page": 159
+                  },
+                  {
+                    "label": "Miscellaneous Supplies",
+                    "amount": 8500,
+                    "page": 159
+                  },
+                  {
+                    "label": "Maintenance & Repairs",
+                    "amount": 8000,
+                    "page": 159
+                  },
+                  {
+                    "label": "Operating Expense-Misc.",
+                    "amount": 2110,
+                    "page": 159
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 2000,
+                    "page": 159
+                  }
+                ]
+              },
+              {
+                "label": "Management Division",
+                "amount": 1108370,
+                "page": 155,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 633348,
+                    "page": 155
+                  },
+                  {
+                    "label": "Information Technology",
+                    "amount": 188591,
+                    "page": 155
+                  },
+                  {
+                    "label": "Professional Services",
+                    "amount": 119825,
+                    "page": 155
+                  },
+                  {
+                    "label": "Telecommunications",
+                    "amount": 55500,
+                    "page": 155
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 44815,
+                    "page": 155
+                  },
+                  {
+                    "label": "Temporary Payroll",
+                    "amount": 30225,
+                    "page": 155
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 16321,
+                    "page": 155
+                  },
+                  {
+                    "label": "Dues and Travel",
+                    "amount": 14035,
+                    "page": 155
+                  },
+                  {
+                    "label": "Overtime",
+                    "amount": 2500,
+                    "page": 155
+                  },
+                  {
+                    "label": "Uniforms & Laundry",
+                    "amount": 2250,
+                    "page": 155
+                  },
+                  {
+                    "label": "Education Premium Pay",
+                    "amount": 960,
+                    "page": 155
+                  }
+                ]
+              },
+              {
+                "label": "Emergency Medical Services Division",
+                "amount": 852541,
+                "page": 162,
+                "children": [
+                  {
+                    "label": "Stipends",
+                    "amount": 291722,
+                    "page": 162
+                  },
+                  {
+                    "label": "Miscellaneous Supplies",
+                    "amount": 190704,
+                    "page": 162
+                  },
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 116345,
+                    "page": 162
+                  },
+                  {
+                    "label": "Professional Services",
+                    "amount": 115667,
+                    "page": 162
+                  },
+                  {
+                    "label": "Overtime",
+                    "amount": 40900,
+                    "page": 162
+                  },
+                  {
+                    "label": "Maintenance & Repairs",
+                    "amount": 39457,
+                    "page": 162
+                  },
+                  {
+                    "label": "Training",
+                    "amount": 34375,
+                    "page": 162
+                  },
+                  {
+                    "label": "Dues and Travel",
+                    "amount": 8680,
+                    "page": 162
+                  },
+                  {
+                    "label": "Holiday Pay",
+                    "amount": 8574,
+                    "page": 162
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 5117,
+                    "page": 162
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 1000,
+                    "page": 162
+                  }
+                ]
+              },
+              {
+                "label": "Prevention Division",
+                "amount": 666132,
+                "page": 164,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 521154,
+                    "page": 164
+                  },
+                  {
+                    "label": "Overtime",
+                    "amount": 30000,
+                    "page": 164
+                  },
+                  {
+                    "label": "Temporary Payroll",
+                    "amount": 28057,
+                    "page": 164
+                  },
+                  {
+                    "label": "Miscellaneous Supplies",
+                    "amount": 27500,
+                    "page": 164
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 26700,
+                    "page": 164
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 10071,
+                    "page": 164
+                  },
+                  {
+                    "label": "Uniforms & Laundry",
+                    "amount": 10000,
+                    "page": 164
+                  },
+                  {
+                    "label": "Office Equipment",
+                    "amount": 7500,
+                    "page": 164
+                  },
+                  {
+                    "label": "Dues and Travel",
+                    "amount": 4000,
+                    "page": 164
+                  },
+                  {
+                    "label": "Training",
+                    "amount": 1150,
+                    "page": 164
+                  }
+                ]
+              },
+              {
+                "label": "Equipment Operations & Maintenance Division",
+                "amount": 465688,
+                "page": 168,
+                "children": [
+                  {
+                    "label": "Vehicles & Equipment Expense",
+                    "amount": 332519,
+                    "page": 168
+                  },
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 107930,
+                    "page": 168
+                  },
+                  {
+                    "label": "Overtime",
+                    "amount": 12000,
+                    "page": 168
+                  },
+                  {
+                    "label": "Minor Equipment",
+                    "amount": 10000,
+                    "page": 168
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 1739,
+                    "page": 168
+                  },
+                  {
+                    "label": "Training",
+                    "amount": 1000,
+                    "page": 168
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 500,
+                    "page": 168
+                  }
+                ]
+              },
+              {
+                "label": "Training Division",
+                "amount": 257903,
+                "page": 169,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 136216,
+                    "page": 169
+                  },
+                  {
+                    "label": "Training",
+                    "amount": 63337,
+                    "page": 169
+                  },
+                  {
+                    "label": "Professional Services",
+                    "amount": 27000,
+                    "page": 169
+                  },
+                  {
+                    "label": "Holiday Pay",
+                    "amount": 10039,
+                    "page": 169
+                  },
+                  {
+                    "label": "Overtime",
+                    "amount": 5000,
+                    "page": 169
+                  },
+                  {
+                    "label": "Miscellaneous Supplies",
+                    "amount": 5000,
+                    "page": 169
+                  },
+                  {
+                    "label": "Office Equipment",
+                    "amount": 4000,
+                    "page": 169
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 3050,
+                    "page": 169
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 2261,
+                    "page": 169
+                  },
+                  {
+                    "label": "Education Premium Pay",
+                    "amount": 2000,
+                    "page": 169
+                  }
+                ]
+              },
+              {
+                "label": "Emergency Management Division",
+                "amount": 198063,
+                "page": 157,
+                "children": [
+                  {
+                    "label": "Temporary Payroll",
+                    "amount": 155808,
+                    "page": 157
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 16100,
+                    "page": 157
+                  },
+                  {
+                    "label": "Professional Services",
+                    "amount": 10000,
+                    "page": 157
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 4155,
+                    "page": 157
+                  },
+                  {
+                    "label": "Overtime",
+                    "amount": 3000,
+                    "page": 157
+                  },
+                  {
+                    "label": "Office Equipment",
+                    "amount": 3000,
+                    "page": 157
+                  },
+                  {
+                    "label": "Dues & Travel",
+                    "amount": 2500,
+                    "page": 157
+                  },
+                  {
+                    "label": "Supplies",
+                    "amount": 2000,
+                    "page": 157
+                  },
+                  {
+                    "label": "Uniforms & Laundry",
+                    "amount": 1500,
+                    "page": 157
+                  }
+                ]
+              },
+              {
+                "label": "Station Operations & Maintenance Division",
+                "amount": 193618,
+                "page": 167,
+                "children": [
+                  {
+                    "label": "Utilities",
+                    "amount": 119118,
+                    "page": 167
+                  },
+                  {
+                    "label": "Building/Grounds Maintenance",
+                    "amount": 74500,
+                    "page": 167
+                  }
+                ]
+              }
+            ],
+            "prior": 15750294,
+            "actual": 16168075
+          },
+          {
+            "label": "Leisure Services & Social Services",
+            "amount": 4671043,
+            "page": 45,
+            "children": [
+              {
+                "label": "Case Management Division",
+                "amount": 1378800,
+                "page": 269,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 782500,
+                    "page": 269
+                  },
+                  {
+                    "label": "General Contributions",
+                    "amount": 256253,
+                    "page": 269
+                  },
+                  {
+                    "label": "Temporary Payroll",
+                    "amount": 134537,
+                    "page": 269
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 64116,
+                    "page": 269
+                  },
+                  {
+                    "label": "Contractual Services",
+                    "amount": 43000,
+                    "page": 269
+                  },
+                  {
+                    "label": "Professional Services",
+                    "amount": 36142,
+                    "page": 269
+                  },
+                  {
+                    "label": "Town Assistance",
+                    "amount": 29250,
+                    "page": 269
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 10950,
+                    "page": 269
+                  },
+                  {
+                    "label": "Training",
+                    "amount": 6000,
+                    "page": 269
+                  },
+                  {
+                    "label": "Information Technology",
+                    "amount": 5708,
+                    "page": 269
+                  },
+                  {
+                    "label": "Supplies",
+                    "amount": 5000,
+                    "page": 269
+                  },
+                  {
+                    "label": "Telecommunications",
+                    "amount": 2174,
+                    "page": 269
+                  },
+                  {
+                    "label": "Dues and Travel",
+                    "amount": 2170,
+                    "page": 269
+                  },
+                  {
+                    "label": "Office Equipment",
+                    "amount": 900,
+                    "page": 269
+                  },
+                  {
+                    "label": "Vehicle & Equipment Expense",
+                    "amount": 100,
+                    "page": 269
+                  }
+                ]
+              },
+              {
+                "label": "Elmwood Community Center",
+                "amount": 1089303,
+                "page": 273,
+                "children": [
+                  {
+                    "label": "Temporary Payroll",
+                    "amount": 552562,
+                    "page": 273
+                  },
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 220706,
+                    "page": 273
+                  },
+                  {
+                    "label": "Contractual Services",
+                    "amount": 215850,
+                    "page": 273
+                  },
+                  {
+                    "label": "Recreational Supplies",
+                    "amount": 47000,
+                    "page": 273
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 42575,
+                    "page": 273
+                  },
+                  {
+                    "label": "Training",
+                    "amount": 3000,
+                    "page": 273
+                  },
+                  {
+                    "label": "Overtime",
+                    "amount": 2300,
+                    "page": 273
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 2160,
+                    "page": 273
+                  },
+                  {
+                    "label": "Telecommunications",
+                    "amount": 1200,
+                    "page": 273
+                  },
+                  {
+                    "label": "Operating Expense – Miscellaneous",
+                    "amount": 1000,
+                    "page": 273
+                  },
+                  {
+                    "label": "Advertising",
+                    "amount": 950,
+                    "page": 273
+                  }
+                ]
+              },
+              {
+                "label": "Outdoor Pools Division",
+                "amount": 563580,
+                "page": 284,
+                "children": [
+                  {
+                    "label": "Temporary Payroll",
+                    "amount": 353600,
+                    "page": 284
+                  },
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 67686,
+                    "page": 284
+                  },
+                  {
+                    "label": "Contractual Services",
+                    "amount": 53922,
+                    "page": 284
+                  },
+                  {
+                    "label": "Operating Expense – Miscellaneous",
+                    "amount": 45000,
+                    "page": 284
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 11982,
+                    "page": 284
+                  },
+                  {
+                    "label": "Maintenance & Repairs",
+                    "amount": 10000,
+                    "page": 284
+                  },
+                  {
+                    "label": "Recreational Supplies",
+                    "amount": 10000,
+                    "page": 284
+                  },
+                  {
+                    "label": "Overtime",
+                    "amount": 5000,
+                    "page": 284
+                  },
+                  {
+                    "label": "Vehicles & Equipment Expense",
+                    "amount": 3000,
+                    "page": 284
+                  },
+                  {
+                    "label": "Uniforms & Laundry",
+                    "amount": 1500,
+                    "page": 284
+                  },
+                  {
+                    "label": "Telecommunications",
+                    "amount": 900,
+                    "page": 284
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 500,
+                    "page": 284
+                  },
+                  {
+                    "label": "Dues and Travel",
+                    "amount": 250,
+                    "page": 284
+                  },
+                  {
+                    "label": "Meals",
+                    "amount": 240,
+                    "page": 284
+                  }
+                ]
+              },
+              {
+                "label": "Leisure Services & Social Services Management Division",
+                "amount": 512148,
+                "page": 267,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 360255,
+                    "page": 267
+                  },
+                  {
+                    "label": "Contractual Services",
+                    "amount": 35500,
+                    "page": 267
+                  },
+                  {
+                    "label": "Information Technology",
+                    "amount": 30075,
+                    "page": 267
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 26873,
+                    "page": 267
+                  },
+                  {
+                    "label": "Temporary Payroll",
+                    "amount": 24658,
+                    "page": 267
+                  },
+                  {
+                    "label": "Professional Services",
+                    "amount": 17000,
+                    "page": 267
+                  },
+                  {
+                    "label": "Advertising",
+                    "amount": 11000,
+                    "page": 267
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 2650,
+                    "page": 267
+                  },
+                  {
+                    "label": "Dues and Travel",
+                    "amount": 2200,
+                    "page": 267
+                  },
+                  {
+                    "label": "Training",
+                    "amount": 1000,
+                    "page": 267
+                  },
+                  {
+                    "label": "Education Premium Pay",
+                    "amount": 882,
+                    "page": 267
+                  },
+                  {
+                    "label": "Vehicles & Equipment Expense",
+                    "amount": 55,
+                    "page": 267
+                  }
+                ]
+              },
+              {
+                "label": "Community & Neighborhood Services Division",
+                "amount": 361963,
+                "page": 272,
+                "children": [
+                  {
+                    "label": "Dial-A-Ride Transportation",
+                    "amount": 323463,
+                    "page": 272
+                  },
+                  {
+                    "label": "General Contributions",
+                    "amount": 38500,
+                    "page": 272
+                  }
+                ]
+              },
+              {
+                "label": "West Hartford Senior Center",
+                "amount": 349130,
+                "page": 279,
+                "children": [
+                  {
+                    "label": "Temporary Payroll",
+                    "amount": 125366,
+                    "page": 279
+                  },
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 114608,
+                    "page": 279
+                  },
+                  {
+                    "label": "Contractual Services",
+                    "amount": 55000,
+                    "page": 279
+                  },
+                  {
+                    "label": "Special Events",
+                    "amount": 25000,
+                    "page": 279
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 18026,
+                    "page": 279
+                  },
+                  {
+                    "label": "Office Equipment",
+                    "amount": 3650,
+                    "page": 279
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 3015,
+                    "page": 279
+                  },
+                  {
+                    "label": "Advertising",
+                    "amount": 2800,
+                    "page": 279
+                  },
+                  {
+                    "label": "Dues and Travel",
+                    "amount": 885,
+                    "page": 279
+                  },
+                  {
+                    "label": "Recreational Supplies",
+                    "amount": 500,
+                    "page": 279
+                  },
+                  {
+                    "label": "Telecommunications",
+                    "amount": 280,
+                    "page": 279
+                  }
+                ]
+              },
+              {
+                "label": "Elmwood Senior Center",
+                "amount": 248778,
+                "page": 276,
+                "children": [
+                  {
+                    "label": "Temporary Payroll",
+                    "amount": 97100,
+                    "page": 276
+                  },
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 75500,
+                    "page": 276
+                  },
+                  {
+                    "label": "Contractual Services",
+                    "amount": 32000,
+                    "page": 276
+                  },
+                  {
+                    "label": "Special Events",
+                    "amount": 25000,
+                    "page": 276
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 6973,
+                    "page": 276
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 3450,
+                    "page": 276
+                  },
+                  {
+                    "label": "Advertising",
+                    "amount": 3000,
+                    "page": 276
+                  },
+                  {
+                    "label": "Office Equipment",
+                    "amount": 2025,
+                    "page": 276
+                  },
+                  {
+                    "label": "Recreational Supplies",
+                    "amount": 1685,
+                    "page": 276
+                  },
+                  {
+                    "label": "Telecommunications",
+                    "amount": 1270,
+                    "page": 276
+                  },
+                  {
+                    "label": "Dues and Travel",
+                    "amount": 775,
+                    "page": 276
+                  }
+                ]
+              },
+              {
+                "label": "Parks & Gyms Division",
+                "amount": 167341,
+                "page": 282,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 99246,
+                    "page": 282
+                  },
+                  {
+                    "label": "Temporary Payroll",
+                    "amount": 36600,
+                    "page": 282
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 8295,
+                    "page": 282
+                  },
+                  {
+                    "label": "Overtime",
+                    "amount": 6000,
+                    "page": 282
+                  },
+                  {
+                    "label": "Maintenance & Repairs",
+                    "amount": 5500,
+                    "page": 282
+                  },
+                  {
+                    "label": "Contractual Services",
+                    "amount": 4000,
+                    "page": 282
+                  },
+                  {
+                    "label": "Vehicles & Equipment Expense",
+                    "amount": 2250,
+                    "page": 282
+                  },
+                  {
+                    "label": "Telecommunications",
+                    "amount": 1650,
+                    "page": 282
+                  },
+                  {
+                    "label": "Uniforms & Laundry",
+                    "amount": 1500,
+                    "page": 282
+                  },
+                  {
+                    "label": "Recreational Supplies",
+                    "amount": 1500,
+                    "page": 282
+                  },
+                  {
+                    "label": "Dues & Travel",
+                    "amount": 800,
+                    "page": 282
+                  }
+                ]
+              }
+            ],
+            "prior": 4400511,
+            "actual": 4690190
+          },
+          {
+            "label": "Library",
+            "amount": 4176802,
+            "page": 45,
+            "children": [
+              {
+                "label": "Administrative Services Division",
+                "amount": 1428400,
+                "page": 314,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 830279,
+                    "page": 314
+                  },
+                  {
+                    "label": "Temporary Payroll",
+                    "amount": 300250,
+                    "page": 314
+                  },
+                  {
+                    "label": "Information Technology",
+                    "amount": 130250,
+                    "page": 314
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 84581,
+                    "page": 314
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 59900,
+                    "page": 314
+                  },
+                  {
+                    "label": "Dues and Travel",
+                    "amount": 6400,
+                    "page": 314
+                  },
+                  {
+                    "label": "Professional Services",
+                    "amount": 6000,
+                    "page": 314
+                  },
+                  {
+                    "label": "Education Premium Pay",
+                    "amount": 4740,
+                    "page": 314
+                  },
+                  {
+                    "label": "Telecommunications",
+                    "amount": 3800,
+                    "page": 314
+                  },
+                  {
+                    "label": "Contractual Services",
+                    "amount": 1200,
+                    "page": 314
+                  },
+                  {
+                    "label": "ADA Expenditures",
+                    "amount": 1000,
+                    "page": 314
+                  }
+                ]
+              },
+              {
+                "label": "Adult Services Division",
+                "amount": 1139626,
+                "page": 318,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 547157,
+                    "page": 318
+                  },
+                  {
+                    "label": "Library Materials",
+                    "amount": 285640,
+                    "page": 318
+                  },
+                  {
+                    "label": "Temporary Payroll",
+                    "amount": 238341,
+                    "page": 318
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 59278,
+                    "page": 318
+                  },
+                  {
+                    "label": "Overtime",
+                    "amount": 5790,
+                    "page": 318
+                  },
+                  {
+                    "label": "Education Premium Pay",
+                    "amount": 2520,
+                    "page": 318
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 900,
+                    "page": 318
+                  }
+                ]
+              },
+              {
+                "label": "Children’s Services Division",
+                "amount": 499626,
+                "page": 324,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 294805,
+                    "page": 324
+                  },
+                  {
+                    "label": "Temporary Payroll",
+                    "amount": 110700,
+                    "page": 324
+                  },
+                  {
+                    "label": "Library Materials",
+                    "amount": 51350,
+                    "page": 324
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 30781,
+                    "page": 324
+                  },
+                  {
+                    "label": "Overtime",
+                    "amount": 3930,
+                    "page": 324
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 3800,
+                    "page": 324
+                  },
+                  {
+                    "label": "Professional Services",
+                    "amount": 3000,
+                    "page": 324
+                  },
+                  {
+                    "label": "Education Premium Pay",
+                    "amount": 1260,
+                    "page": 324
+                  }
+                ]
+              },
+              {
+                "label": "Bishops Corner Branch Library",
+                "amount": 496158,
+                "page": 322,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 300598,
+                    "page": 322
+                  },
+                  {
+                    "label": "Temporary Payroll",
+                    "amount": 112770,
+                    "page": 322
+                  },
+                  {
+                    "label": "Library Materials",
+                    "amount": 49000,
+                    "page": 322
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 31230,
+                    "page": 322
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 1300,
+                    "page": 322
+                  },
+                  {
+                    "label": "Education Premium Pay",
+                    "amount": 1260,
+                    "page": 322
+                  }
+                ]
+              },
+              {
+                "label": "Faxon Branch Library",
+                "amount": 430779,
+                "page": 320,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 278412,
+                    "page": 320
+                  },
+                  {
+                    "label": "Temporary Payroll",
+                    "amount": 77350,
+                    "page": 320
+                  },
+                  {
+                    "label": "Library Materials",
+                    "amount": 45900,
+                    "page": 320
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 26557,
+                    "page": 320
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 1300,
+                    "page": 320
+                  },
+                  {
+                    "label": "Education Premium Pay",
+                    "amount": 1260,
+                    "page": 320
+                  }
+                ]
+              },
+              {
+                "label": "Teen Services Division",
+                "amount": 182213,
+                "page": 326,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 111640,
+                    "page": 326
+                  },
+                  {
+                    "label": "Temporary Payroll",
+                    "amount": 40200,
+                    "page": 326
+                  },
+                  {
+                    "label": "Library Materials",
+                    "amount": 15700,
+                    "page": 326
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 11473,
+                    "page": 326
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 1800,
+                    "page": 326
+                  },
+                  {
+                    "label": "Professional Services",
+                    "amount": 1400,
+                    "page": 326
+                  }
+                ]
+              }
+            ],
+            "prior": 4090275,
+            "actual": 3971810
+          },
+          {
+            "label": "Community Development",
+            "amount": 3984422,
+            "page": 45,
+            "children": [
+              {
+                "label": "Engineering Division",
+                "amount": 1561110,
+                "page": 210,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 1218233,
+                    "page": 210
+                  },
+                  {
+                    "label": "Contractual Services",
+                    "amount": 225000,
+                    "page": 210
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 89990,
+                    "page": 210
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 5800,
+                    "page": 210
+                  },
+                  {
+                    "label": "Telecommunications",
+                    "amount": 5500,
+                    "page": 210
+                  },
+                  {
+                    "label": "Field Operations",
+                    "amount": 5000,
+                    "page": 210
+                  },
+                  {
+                    "label": "Temporary Payroll",
+                    "amount": 4337,
+                    "page": 210
+                  },
+                  {
+                    "label": "Information Technology",
+                    "amount": 3000,
+                    "page": 210
+                  },
+                  {
+                    "label": "Dues and Travel",
+                    "amount": 2000,
+                    "page": 210
+                  },
+                  {
+                    "label": "Uniforms & Laundry",
+                    "amount": 1500,
+                    "page": 210
+                  },
+                  {
+                    "label": "Training",
+                    "amount": 750,
+                    "page": 210
+                  }
+                ]
+              },
+              {
+                "label": "Building Inspection Division",
+                "amount": 1284792,
+                "page": 213,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 1091292,
+                    "page": 213
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 83071,
+                    "page": 213
+                  },
+                  {
+                    "label": "Temporary Payroll",
+                    "amount": 53229,
+                    "page": 213
+                  },
+                  {
+                    "label": "Professional Services",
+                    "amount": 35000,
+                    "page": 213
+                  },
+                  {
+                    "label": "Telecommunications",
+                    "amount": 7000,
+                    "page": 213
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 4050,
+                    "page": 213
+                  },
+                  {
+                    "label": "Uniforms & Laundry",
+                    "amount": 3200,
+                    "page": 213
+                  },
+                  {
+                    "label": "Training",
+                    "amount": 3000,
+                    "page": 213
+                  },
+                  {
+                    "label": "Emergency Supplies",
+                    "amount": 2000,
+                    "page": 213
+                  },
+                  {
+                    "label": "Dues and Travel",
+                    "amount": 1750,
+                    "page": 213
+                  },
+                  {
+                    "label": "Overtime",
+                    "amount": 1000,
+                    "page": 213
+                  },
+                  {
+                    "label": "Advertising",
+                    "amount": 200,
+                    "page": 213
+                  }
+                ]
+              },
+              {
+                "label": "Planning & Zoning Division",
+                "amount": 733780,
+                "page": 216,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 644773,
+                    "page": 216
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 48057,
+                    "page": 216
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 11500,
+                    "page": 216
+                  },
+                  {
+                    "label": "Advertising",
+                    "amount": 10000,
+                    "page": 216
+                  },
+                  {
+                    "label": "Professional Services",
+                    "amount": 10000,
+                    "page": 216
+                  },
+                  {
+                    "label": "Contractual Services",
+                    "amount": 5000,
+                    "page": 216
+                  },
+                  {
+                    "label": "Dues and Travel",
+                    "amount": 1250,
+                    "page": 216
+                  },
+                  {
+                    "label": "Telecommunications",
+                    "amount": 1200,
+                    "page": 216
+                  },
+                  {
+                    "label": "Training",
+                    "amount": 1000,
+                    "page": 216
+                  },
+                  {
+                    "label": "Uniforms & Laundry",
+                    "amount": 1000,
+                    "page": 216
+                  }
+                ]
+              },
+              {
+                "label": "Management Division",
+                "amount": 404740,
+                "page": 208,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 287265,
+                    "page": 208
+                  },
+                  {
+                    "label": "Information Technology",
+                    "amount": 80000,
+                    "page": 208
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 20865,
+                    "page": 208
+                  },
+                  {
+                    "label": "Vehicles & Equipment Expense",
+                    "amount": 13000,
+                    "page": 208
+                  },
+                  {
+                    "label": "Education Premium Pay",
+                    "amount": 1260,
+                    "page": 208
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 950,
+                    "page": 208
+                  },
+                  {
+                    "label": "Dues and Travel",
+                    "amount": 700,
+                    "page": 208
+                  },
+                  {
+                    "label": "Telecommunications",
+                    "amount": 600,
+                    "page": 208
+                  },
+                  {
+                    "label": "Training",
+                    "amount": 100,
+                    "page": 208
+                  }
+                ]
+              }
+            ],
+            "prior": 3803488,
+            "actual": 3672592
+          },
+          {
+            "label": "Financial Services",
+            "amount": 3022052,
+            "page": 45,
+            "children": [
+              {
+                "label": "Financial Operations Division",
+                "amount": 1248594,
+                "page": 115,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 994254,
+                    "page": 115
+                  },
+                  {
+                    "label": "Temporary Payroll",
+                    "amount": 155206,
+                    "page": 115
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 75384,
+                    "page": 115
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 14850,
+                    "page": 115
+                  },
+                  {
+                    "label": "Education Premium Pay",
+                    "amount": 3480,
+                    "page": 115
+                  },
+                  {
+                    "label": "Dues and Travel",
+                    "amount": 2810,
+                    "page": 115
+                  },
+                  {
+                    "label": "Overtime",
+                    "amount": 1500,
+                    "page": 115
+                  },
+                  {
+                    "label": "Professional Services",
+                    "amount": 1110,
+                    "page": 115
+                  }
+                ]
+              },
+              {
+                "label": "Financial Systems Division",
+                "amount": 770879,
+                "page": 123,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 372400,
+                    "page": 123
+                  },
+                  {
+                    "label": "Information Technology",
+                    "amount": 364074,
+                    "page": 123
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 27405,
+                    "page": 123
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 4000,
+                    "page": 123
+                  },
+                  {
+                    "label": "Professional Services",
+                    "amount": 3000,
+                    "page": 123
+                  }
+                ]
+              },
+              {
+                "label": "Revenue Collection Division",
+                "amount": 548173,
+                "page": 120,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 349332,
+                    "page": 120
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 114300,
+                    "page": 120
+                  },
+                  {
+                    "label": "Information Technology",
+                    "amount": 23035,
+                    "page": 120
+                  },
+                  {
+                    "label": "Temporary Payroll",
+                    "amount": 20000,
+                    "page": 120
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 18923,
+                    "page": 120
+                  },
+                  {
+                    "label": "Contractual Services",
+                    "amount": 15053,
+                    "page": 120
+                  },
+                  {
+                    "label": "Overtime",
+                    "amount": 2500,
+                    "page": 120
+                  },
+                  {
+                    "label": "Dues and Travel",
+                    "amount": 1730,
+                    "page": 120
+                  },
+                  {
+                    "label": "Training",
+                    "amount": 1300,
+                    "page": 120
+                  },
+                  {
+                    "label": "Advertising",
+                    "amount": 1000,
+                    "page": 120
+                  },
+                  {
+                    "label": "Professional Services",
+                    "amount": 1000,
+                    "page": 120
+                  }
+                ]
+              },
+              {
+                "label": "Purchasing Division",
+                "amount": 356826,
+                "page": 118,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 313955,
+                    "page": 118
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 23411,
+                    "page": 118
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 12600,
+                    "page": 118
+                  },
+                  {
+                    "label": "Dues and Travel",
+                    "amount": 3860,
+                    "page": 118
+                  },
+                  {
+                    "label": "Training",
+                    "amount": 2000,
+                    "page": 118
+                  },
+                  {
+                    "label": "Advertising",
+                    "amount": 1000,
+                    "page": 118
+                  }
+                ]
+              },
+              {
+                "label": "Mail & Delivery Services Division",
+                "amount": 97580,
+                "page": 125,
+                "children": [
+                  {
+                    "label": "Professional Services",
+                    "amount": 95580,
+                    "page": 125
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 2000,
+                    "page": 125
+                  }
+                ]
+              }
+            ],
+            "prior": 2985937,
+            "actual": 3020125
+          },
+          {
+            "label": "Plant and Facilities Services",
+            "amount": 2732208,
+            "page": 45,
+            "children": [
+              {
+                "label": "Facilities Services Division",
+                "amount": 2472794,
+                "page": 254,
+                "children": [
+                  {
+                    "label": "Utilities",
+                    "amount": 645280,
+                    "page": 254
+                  },
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 631281,
+                    "page": 254
+                  },
+                  {
+                    "label": "Temporary Payroll",
+                    "amount": 576643,
+                    "page": 254
+                  },
+                  {
+                    "label": "Contractual Services",
+                    "amount": 307000,
+                    "page": 254
+                  },
+                  {
+                    "label": "Building Maintenance",
+                    "amount": 120000,
+                    "page": 254
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 95215,
+                    "page": 254
+                  },
+                  {
+                    "label": "Overtime",
+                    "amount": 80000,
+                    "page": 254
+                  },
+                  {
+                    "label": "Uniforms & Laundry",
+                    "amount": 4700,
+                    "page": 254
+                  },
+                  {
+                    "label": "Vehicles & Equip. Exp.",
+                    "amount": 3950,
+                    "page": 254
+                  },
+                  {
+                    "label": "Meals",
+                    "amount": 3500,
+                    "page": 254
+                  },
+                  {
+                    "label": "Telecommunications",
+                    "amount": 3500,
+                    "page": 254
+                  },
+                  {
+                    "label": "Miscellaneous Supplies",
+                    "amount": 1500,
+                    "page": 254
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 225,
+                    "page": 254
+                  }
+                ]
+              },
+              {
+                "label": "Capital Projects Management Division",
+                "amount": 259414,
+                "page": 257,
+                "children": [
+                  {
+                    "label": "Regular Payroll",
+                    "amount": 239852,
+                    "page": 257
+                  },
+                  {
+                    "label": "Social Security",
+                    "amount": 18002,
+                    "page": 257
+                  },
+                  {
+                    "label": "Education Premium Pay",
+                    "amount": 1260,
+                    "page": 257
+                  },
+                  {
+                    "label": "Office Expense",
+                    "amount": 300,
+                    "page": 257
+                  }
+                ]
+              }
+            ],
+            "prior": 2921972,
+            "actual": 2924157
+          },
+          {
+            "label": "Information Technology",
+            "amount": 1373367,
+            "page": 45,
+            "children": [
+              {
+                "label": "Information Technology",
+                "amount": 504000,
+                "page": 106
+              },
+              {
+                "label": "Regular Payroll",
+                "amount": 490748,
+                "page": 106
+              },
+              {
+                "label": "Information Systems",
+                "amount": 121715,
+                "page": 106
+              },
+              {
+                "label": "Telecommunications",
+                "amount": 120000,
+                "page": 106
+              },
+              {
+                "label": "Rental & Leases",
+                "amount": 50940,
+                "page": 106
+              },
+              {
+                "label": "Professional Services",
+                "amount": 41500,
+                "page": 106
+              },
+              {
+                "label": "Social Security",
+                "amount": 36464,
+                "page": 106
+              },
+              {
+                "label": "Training",
+                "amount": 5000,
+                "page": 106
+              },
+              {
+                "label": "Dues and Travel",
+                "amount": 2000,
+                "page": 106
+              },
+              {
+                "label": "Office Expense",
+                "amount": 1000,
+                "page": 106
+              }
+            ],
+            "prior": 1453028,
+            "actual": 1442654
+          },
+          {
+            "label": "Town Manager",
+            "amount": 1032243,
+            "page": 45,
+            "children": [
+              {
+                "label": "Regular Payroll",
+                "amount": 840392,
+                "page": 85
+              },
+              {
+                "label": "Professional Services",
+                "amount": 68000,
+                "page": 85
+              },
+              {
+                "label": "Social Security",
+                "amount": 59481,
+                "page": 85
+              },
+              {
+                "label": "Information Technology",
+                "amount": 22000,
+                "page": 85
+              },
+              {
+                "label": "Office Expense",
+                "amount": 16160,
+                "page": 85
+              },
+              {
+                "label": "Training",
+                "amount": 13500,
+                "page": 85
+              },
+              {
+                "label": "Dues and Travel",
+                "amount": 11450,
+                "page": 85
+              },
+              {
+                "label": "Education Premium Pay",
+                "amount": 1260,
+                "page": 85
+              }
+            ],
+            "prior": 1010911,
+            "actual": 944934
+          },
+          {
+            "label": "Assessor's Office",
+            "amount": 1021579,
+            "page": 45,
+            "children": [
+              {
+                "label": "Regular Payroll",
+                "amount": 876121,
+                "page": 97
+              },
+              {
+                "label": "Social Security",
+                "amount": 54253,
+                "page": 97
+              },
+              {
+                "label": "Information Technology",
+                "amount": 47150,
+                "page": 97
+              },
+              {
+                "label": "Office Expense",
+                "amount": 27917,
+                "page": 97
+              },
+              {
+                "label": "Training",
+                "amount": 5391,
+                "page": 97
+              },
+              {
+                "label": "Dues and Travel",
+                "amount": 3927,
+                "page": 97
+              },
+              {
+                "label": "Education Premium Pay",
+                "amount": 2520,
+                "page": 97
+              },
+              {
+                "label": "Overtime",
+                "amount": 2200,
+                "page": 97
+              },
+              {
+                "label": "Vehicles & Equipment Expense",
+                "amount": 2100,
+                "page": 97
+              }
+            ],
+            "prior": 1018407,
+            "actual": 981783
+          },
+          {
+            "label": "Human Resources",
+            "amount": 688382,
+            "page": 45,
+            "children": [
+              {
+                "label": "Regular Payroll",
+                "amount": 492585,
+                "page": 140
+              },
+              {
+                "label": "Professional Services",
+                "amount": 101000,
+                "page": 140
+              },
+              {
+                "label": "Social Security",
+                "amount": 34937,
+                "page": 140
+              },
+              {
+                "label": "Contractual Services",
+                "amount": 15000,
+                "page": 140
+              },
+              {
+                "label": "Office Expense",
+                "amount": 14800,
+                "page": 140
+              },
+              {
+                "label": "Education Tuition Reimbursement",
+                "amount": 10000,
+                "page": 140
+              },
+              {
+                "label": "Training",
+                "amount": 7500,
+                "page": 140
+              },
+              {
+                "label": "Advertising",
+                "amount": 5000,
+                "page": 140
+              },
+              {
+                "label": "Information Technology",
+                "amount": 3000,
+                "page": 140
+              },
+              {
+                "label": "Meals",
+                "amount": 2000,
+                "page": 140
+              },
+              {
+                "label": "Dues and Travel",
+                "amount": 1300,
+                "page": 140
+              },
+              {
+                "label": "Education Premium Pay",
+                "amount": 1260,
+                "page": 140
+              }
+            ],
+            "prior": 657538,
+            "actual": 667644
+          },
+          {
+            "label": "Corporation Counsel",
+            "amount": 642703,
+            "page": 45,
+            "children": [
+              {
+                "label": "Regular Payroll",
+                "amount": 415467,
+                "page": 89
+              },
+              {
+                "label": "Contractual Services",
+                "amount": 96441,
+                "page": 89
+              },
+              {
+                "label": "Professional Services",
+                "amount": 60000,
+                "page": 89
+              },
+              {
+                "label": "Social Security",
+                "amount": 30335,
+                "page": 89
+              },
+              {
+                "label": "Temporary Payroll",
+                "amount": 20000,
+                "page": 89
+              },
+              {
+                "label": "Office Expense",
+                "amount": 15100,
+                "page": 89
+              },
+              {
+                "label": "Dues and Travel",
+                "amount": 4100,
+                "page": 89
+              },
+              {
+                "label": "Education Premium Pay",
+                "amount": 1260,
+                "page": 89
+              }
+            ],
+            "prior": 576305,
+            "actual": 598699
+          },
+          {
+            "label": "Town Council",
+            "amount": 499223,
+            "page": 45,
+            "children": [
+              {
+                "label": "Regular Payroll",
+                "amount": 177113,
+                "page": 70
+              },
+              {
+                "label": "General Contributions",
+                "amount": 116000,
+                "page": 70
+              },
+              {
+                "label": "Dues",
+                "amount": 100170,
+                "page": 70
+              },
+              {
+                "label": "Professional Services",
+                "amount": 80000,
+                "page": 70
+              },
+              {
+                "label": "Information Technology",
+                "amount": 13335,
+                "page": 70
+              },
+              {
+                "label": "Social Security",
+                "amount": 12125,
+                "page": 70
+              },
+              {
+                "label": "Education Premium Pay",
+                "amount": 480,
+                "page": 70
+              }
+            ],
+            "prior": 492491,
+            "actual": 478805
+          },
+          {
+            "label": "Town Clerk",
+            "amount": 458265,
+            "page": 45,
+            "children": [
+              {
+                "label": "Regular Payroll",
+                "amount": 295179,
+                "page": 75
+              },
+              {
+                "label": "Information Technology",
+                "amount": 50000,
+                "page": 75
+              },
+              {
+                "label": "Office Expense",
+                "amount": 29200,
+                "page": 75
+              },
+              {
+                "label": "Social Security",
+                "amount": 23647,
+                "page": 75
+              },
+              {
+                "label": "Temporary Payroll",
+                "amount": 23604,
+                "page": 75
+              },
+              {
+                "label": "Professional Services",
+                "amount": 21000,
+                "page": 75
+              },
+              {
+                "label": "Advertising",
+                "amount": 9000,
+                "page": 75
+              },
+              {
+                "label": "Dues and Travel",
+                "amount": 3000,
+                "page": 75
+              },
+              {
+                "label": "Office Equipment",
+                "amount": 2195,
+                "page": 75
+              },
+              {
+                "label": "Education Premium Pay",
+                "amount": 1440,
+                "page": 75
+              }
+            ],
+            "prior": 432582,
+            "actual": 404128
+          },
+          {
+            "label": "Registrar of Voters",
+            "amount": 439798,
+            "page": 45,
+            "children": [
+              {
+                "label": "Temporary Payroll",
+                "amount": 337741,
+                "page": 93
+              },
+              {
+                "label": "Office Expense",
+                "amount": 51500,
+                "page": 93
+              },
+              {
+                "label": "Operating Expense – Miscellaneous",
+                "amount": 20000,
+                "page": 93
+              },
+              {
+                "label": "Social Security",
+                "amount": 17187,
+                "page": 93
+              },
+              {
+                "label": "Dues and Travel",
+                "amount": 8570,
+                "page": 93
+              },
+              {
+                "label": "Professional Services",
+                "amount": 3300,
+                "page": 93
+              },
+              {
+                "label": "Telecommunications",
+                "amount": 1000,
+                "page": 93
+              },
+              {
+                "label": "Advertising",
+                "amount": 500,
+                "page": 93
+              }
+            ],
+            "prior": 381655,
+            "actual": 404076
+          }
+        ]
+      },
+      {
+        "label": "Capital Financing",
+        "amount": 17320930,
+        "page": 45,
+        "children": [
+          {
+            "label": "Transfer For Debt Service",
+            "amount": 17205930,
+            "page": 66
+          },
+          {
+            "label": "Debt Administration",
+            "amount": 115000,
+            "page": 66
+          }
+        ],
+        "prior": 16900315,
+        "actual": 16796590
+      }
+    ]
+  }
+}

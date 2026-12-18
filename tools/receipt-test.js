@@ -81,7 +81,7 @@
     document.addEventListener('submit', e => {e.preventDefault();attempts.push('submit');}, true);
     document.addEventListener('securitypolicyviolation', e => attempts.push(e.violatedDirective));
     const csp = document.querySelector('meta[http-equiv="Content-Security-Policy"]').content;
-    check(csp.includes("connect-src 'none'") && csp.includes("form-action 'none'"),'no outbound forms or API');
+    check(csp.includes("connect-src https://towndollars.com/api/acknowledgment;") && csp.includes("form-action 'none'"),'no forms and only the disclosure endpoint');
     check(!document.querySelector('form,script[src],iframe'),'no live embeds');
     layout('initial');
     searchFor('105 a');

@@ -1,7 +1,8 @@
 <section id="services" class="section" tabindex="-1" aria-labelledby="servicesTitle">
   <div class="eyebrow">West Hartford · Appeal support</div>
   <h2 id="servicesTitle">Compare appeal packages</h2>
-  <p class="lede">Use the <a href="#deadlines">free appeal guide</a> on your own, or explore these proposed packages. Booking is not yet available.</p>
+  <p class="lede">Use the <a href="#deadlines">free appeal guide</a> to file on your own, or compare the help we plan to offer.</p>
+  <p class="plan-availability"><strong>Reservations are closed.</strong> When appointments open, we plan to ask for a <strong>$10 deposit</strong> to reserve a spot. No spot is held and no payment is taken today.</p>
   <!-- package-jumps -->
   <div class="plan-options">
     <article id="evaluationPackage" tabindex="-1" aria-labelledby="evaluationName">
@@ -12,14 +13,32 @@
       <h3 id="evaluationName">Evaluation</h3>
       <strong class="plan-price">$49.99</strong>
       <ul>
-        <li>Review of your property card and valuation notice</li>
-        <li>List of discrepancies to verify</li>
-        <li>Questions for the assessor</li>
+        <li>You complete a short questionnaire about what looks wrong.</li>
+        <li>Our team compares your property card with your valuation notice.</li>
+        <li>You get a written review of what supports a change, what’s missing and what to ask the assessor.</li>
       </ul>
       <details>
-        <summary>What to gather<span class="sr-only"> for the evaluation</span></summary>
-        <p>Start with your notice and property card. Mark details that look wrong, such as the living area or garage size.</p>
+        <summary>Try the questionnaire</summary>
+        <p id="questionHint">Practice only. Check all that apply. Your answers stay in this tab. We don’t receive or score them.</p>
+        <fieldset class="plan-questions" aria-describedby="questionHint">
+          <legend>What looks wrong?</legend>
+          <label><input type="checkbox" autocomplete="off">Home size or features</label>
+          <label><input type="checkbox" autocomplete="off">Property condition</label>
+          <label><input type="checkbox" autocomplete="off">Value compared with nearby sales</label>
+        </fieldset>
+        <fieldset class="plan-questions">
+          <legend>Which records do you have?</legend>
+          <label><input type="checkbox" autocomplete="off">Property card</label>
+          <label><input type="checkbox" autocomplete="off">Valuation notice</label>
+        </fieldset>
+        <fieldset class="plan-questions">
+          <legend>What could support a change?</legend>
+          <label><input type="checkbox" autocomplete="off">Photos or measurements</label>
+          <label><input type="checkbox" autocomplete="off">Recent sale prices</label>
+          <label><input type="checkbox" autocomplete="off">Repair estimates</label>
+        </fieldset>
       </details>
+      <button type="button" data-plan="evaluation" aria-expanded="false" aria-controls="disclosurePanel">Review disclosure<span class="sr-only"> for the evaluation</span></button>
     </article>
     <article id="proposalPackage" tabindex="-1" aria-labelledby="proposalName">
       <div class="plan-line">
@@ -29,14 +48,15 @@
       <h3 id="proposalName">Simple appeal proposal</h3>
       <strong class="plan-price">$99.99</strong>
       <ul>
-        <li>Everything in the evaluation</li>
-        <li>A draft explaining the change you’re requesting and why</li>
-        <li>An index of supporting evidence</li>
+        <li>Everything in the evaluation.</li>
+        <li>We draft the change you’re requesting, explain why and identify other evidence to gather.</li>
+        <li>You get a packet with the draft and an index of exhibits to review, sign and submit yourself.</li>
       </ul>
       <details>
         <summary>What to gather<span class="sr-only"> for the proposal</span></summary>
         <p>Bring the records for the evaluation, plus dated photos, measurements or other documents that support the change.</p>
       </details>
+      <button type="button" data-plan="proposal" aria-expanded="false" aria-controls="disclosurePanel">Review disclosure<span class="sr-only"> for the simple appeal proposal</span></button>
     </article>
     <article id="consultPackage" tabindex="-1" aria-labelledby="consultName">
       <div class="plan-line">
@@ -46,15 +66,29 @@
       <h3 id="consultName">In-depth review</h3>
       <strong class="plan-price">$299</strong>
       <ul>
-        <li>Everything in the proposal</li>
-        <li>Review of comparable sales and how the homes differ</li>
-        <li><strong>30-minute consultation</strong> to discuss your evidence</li>
+        <li>Everything in the simple appeal proposal.</li>
+        <li>We compare recent sales and explain how those homes differ from yours.</li>
+        <li>You get a <strong>30-minute consultation</strong> with a reviewer to discuss your evidence, questions and next steps.</li>
       </ul>
       <details>
         <summary>What to gather<span class="sr-only"> for the review</span></summary>
         <p>Bring your proposal materials, recent nearby sales and the questions you’d like to discuss during the consultation.</p>
       </details>
+      <button type="button" data-plan="consult" aria-expanded="false" aria-controls="disclosurePanel">Review disclosure<span class="sr-only"> for the in-depth review</span></button>
     </article>
   </div>
-  <p class="footnote">You file directly with the town. No appraisal, legal advice, representation or guarantee of a lower assessment.</p>
+  <p class="footnote">You decide whether to appeal and file directly with the town. We provide no legal advice, appraisal or representation. We can’t guarantee a lower assessment or tax bill.</p>
+  <section id="disclosurePanel" aria-labelledby="scopeTitle" hidden>
+    <div class="eyebrow" id="scopePlan"></div>
+    <h3 id="scopeTitle" tabindex="-1">Before you decide</h3>
+    <p id="scopeTerms">We use available records to help you understand how an assessor may have valued your home and organize facts for your appeal. We don’t speak for the assessor. We provide no legal advice, appraisal or representation.</p>
+    <p id="scopeLimits"><strong>No outcome is guaranteed.</strong> Your assessment or tax bill may stay the same or increase. You decide whether to appeal, verify the evidence, check deadlines, sign and file with the town.</p>
+    <p id="scopeStatus">Reservations are closed. Checking the box does not reserve a spot, authorize a payment or file an appeal.</p>
+    <p class="small" id="scopeRecord">Optional · Checking this box saves the disclosure, package, price, time and a random receipt ID privately for 730 days. We exclude your name, address and questionnaire answers. You can download a copy.</p>
+    <p class="small" id="scopeOffline" hidden>Preview only. Checking this box creates a personal copy in this tab. You can download it. TownDollars receives no record.</p>
+    <label for="acknowledge"><input type="checkbox" id="acknowledge" autocomplete="off" aria-describedby="scopeRecord"><span id="scopeCheck">I’ve read and understand these limits. Save my acknowledgment.</span></label>
+    <div role="status" id="ackStatus"></div>
+    <button type="button" id="ackDownload" hidden>Download acknowledgment</button>
+    <button type="button" class="text-btn" id="closeDisclosure">Back to package</button>
+  </section>
 </section>
