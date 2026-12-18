@@ -126,7 +126,7 @@
     location.hash="about";await next();test(!$("about").hidden&&$("townContent").hidden,"about");layout("about");
     location.hash="deadlines";await next();test(!$("townContent").hidden&&$("about").hidden,"guide");
     $("suggestion").value="<b>escaped</b>";prepareNote();test(!$("note").querySelector("b"),"note plain text");
-    test(!document.querySelector("form:not(#openingForm),script[src],iframe"),"no payment forms");
+    test(!document.querySelector("form:not(#openingForm):not(#boardForm):not(#feedbackForm),script[src],iframe"),"no payment forms");
   }catch(error){console.error("ERROR",error.stack);failed.push("error")}
   console.error("COMPLETE",checks.length,failed.length,failed.join(" | "));
 })();

@@ -58,3 +58,6 @@ Use a dedicated Town partnerships page on the same website, linked from the head
 
 ### Header navigation
 Start with no current link on a fresh visit. Use aria-current for the visible section or standalone page, independently of the last hash. Hover must not mark a link current. Keep keyboard outlines on interactive controls, without framing a whole destination section. Check back/forward, direct links, repeated clicks, scrolling and return from a coming-soon town with python tools/navigation-uat.py.
+
+### Feedback
+The footer and budget corrections link to #corrections. Use the shared feedback form. Keep print and share local without contact fields. Only explicit submission sends the typed message, category, topic, name, email, version, permission and random receipt ID. Never prefill a parcel or household estimate.
