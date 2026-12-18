@@ -771,6 +771,33 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   #ackDownload,#closeDisclosure{margin:.6rem .4rem 0 0;color:var(--green)}
   #services [data-plan][aria-expanded=true]{background:var(--green);color:var(--on-green)}
   @media(max-width:22rem){#disclosurePanel label{display:block}#ackDownload,#closeDisclosure{margin-right:0}}
+  #disclosurePanel #availabilityTitle{margin:.45rem 0}
+  #disclosurePanel #ackStatus:empty{display:none}
+  #disclosurePanel .save-failed{color:var(--error);font-weight:600}
+  #disclosurePanel .text-btn{margin:.45rem .7rem 0 0;text-underline-offset:.2rem;text-decoration:underline;color:var(--green)}
+  #disclosurePanel .primary{display:flex;width:100%;margin:.8rem 0 0;color:var(--on-green)}
+  #disclosurePanel .offer-card{margin:.9rem 0;padding:clamp(.75rem,2vw,1.2rem);border-radius:.6rem;background:var(--bg)}
+  #disclosurePanel h4{font:700 1.25rem/1.35 "Public Sans",sans-serif;margin:0}
+  #disclosurePanel dl{margin:.45rem 0 .85rem}
+  #disclosurePanel dl div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.1rem .65rem;padding:.55rem 0}
+  #disclosurePanel dt{margin-right:.35rem;color:var(--ink);font-weight:500}
+  #disclosurePanel dd{font:700 1.075rem/1.4 var(--digits);color:var(--ink)}
+  #disclosurePanel dl div:nth-child(2) :is(dt,dd){color:var(--green);font-weight:700}
+  #disclosurePanel .no-booking{padding:.8rem .95rem;background:var(--soft);border-radius:.5rem}
+  #disclosurePanel .saved-copy{margin-top:1rem;border-top:1px dashed var(--track);padding-top:.95rem;overflow-wrap:anywhere}
+  #disclosurePanel #savedStatus{font-size:.96rem;color:var(--muted)}
+  #disclosurePanel #ackDownload{margin:.55rem 0 .15rem}
+  #services [data-plan]{background:var(--green);color:var(--on-green);padding:.85rem .45rem}
+  #services [data-plan]:hover{background:var(--green);text-decoration:underline;text-underline-offset:.2rem}
+  #services [data-plan]:disabled{cursor:default}
+  #disclosurePanel label:has(input:disabled){cursor:default}
+  #scopeTitle,#availabilityTitle{scroll-margin-top:1rem}
+  @media(max-width:28rem){
+    #disclosurePanel #ackDownload{width:100%}
+    #disclosurePanel .text-btn{display:flex;margin:.35rem 0;width:100%}
+    #disclosurePanel .offer-card{margin-left:-.35rem;margin-right:-.35rem}
+    #disclosurePanel .no-booking{padding:.75rem}
+  }
 /* packages:end */
 </style>
 </head>
@@ -995,7 +1022,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <div class="eyebrow">West Hartford · Appeal support</div>
   <h2 id="servicesTitle">Compare appeal packages</h2>
   <p class="lede">Use the <a href="#deadlines">free appeal guide</a> to file on your own, or compare the help we plan to offer.</p>
-  <p class="plan-availability"><strong>Reservations are closed.</strong> When appointments open, we plan to ask for a <strong>$10 deposit</strong> to reserve a spot. No spot is held and no payment is taken today.</p>
+  <p class="plan-availability"><strong id="availabilitySummary">Reservations are closed.</strong> <span id="availabilityIntro">Review the proposed 50% deposit and refund terms below. No signup or payment is available today.</span></p>
   <div class="package-jumps" role="group" aria-label="Jump to a package"><a href="#evaluationPackage"><span>Evaluation</span><b>$49.99</b></a><a href="#proposalPackage"><span>Simple appeal proposal</span><b>$99.99</b></a><a href="#consultPackage"><span>In-depth review</span><b>$299</b></a></div>
   <div class="plan-options">
     <article id="evaluationPackage" tabindex="-1" aria-labelledby="evaluationName">
@@ -1031,7 +1058,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <label><input type="checkbox" autocomplete="off">Repair estimates</label>
         </fieldset>
       </details>
-      <button type="button" data-plan="evaluation" aria-expanded="false" aria-controls="disclosurePanel">Review disclosure<span class="sr-only"> for the evaluation</span></button>
+      <button type="button" data-plan="evaluation" aria-expanded="false" aria-controls="disclosurePanel">Check availability<span class="sr-only"> for the evaluation</span></button>
     </article>
     <article id="proposalPackage" tabindex="-1" aria-labelledby="proposalName">
       <div class="plan-line">
@@ -1049,7 +1076,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <summary>What to gather<span class="sr-only"> for the proposal</span></summary>
         <p>Bring the records for the evaluation, plus dated photos, measurements or other documents that support the change.</p>
       </details>
-      <button type="button" data-plan="proposal" aria-expanded="false" aria-controls="disclosurePanel">Review disclosure<span class="sr-only"> for the simple appeal proposal</span></button>
+      <button type="button" data-plan="proposal" aria-expanded="false" aria-controls="disclosurePanel">Check availability<span class="sr-only"> for the simple appeal proposal</span></button>
     </article>
     <article id="consultPackage" tabindex="-1" aria-labelledby="consultName">
       <div class="plan-line">
@@ -1067,21 +1094,49 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <summary>What to gather<span class="sr-only"> for the review</span></summary>
         <p>Bring your proposal materials, recent nearby sales and the questions you’d like to discuss during the consultation.</p>
       </details>
-      <button type="button" data-plan="consult" aria-expanded="false" aria-controls="disclosurePanel">Review disclosure<span class="sr-only"> for the in-depth review</span></button>
+      <button type="button" data-plan="consult" aria-expanded="false" aria-controls="disclosurePanel">Check availability<span class="sr-only"> for the in-depth review</span></button>
     </article>
   </div>
   <p class="footnote">You decide whether to appeal and file directly with the town. We provide no legal advice, appraisal or representation. We can’t guarantee a lower assessment or tax bill.</p>
-  <section id="disclosurePanel" aria-labelledby="scopeTitle" hidden>
+  <section id="disclosurePanel" aria-labelledby="scopePlan" hidden>
     <div class="eyebrow" id="scopePlan"></div>
-    <h3 id="scopeTitle" tabindex="-1">Before you decide</h3>
-    <p id="scopeTerms">We use available records to help you understand how an assessor may have valued your home and organize facts for your appeal. We don’t speak for the assessor. We provide no legal advice, appraisal or representation.</p>
-    <p id="scopeLimits"><strong>No outcome is guaranteed.</strong> Your assessment or tax bill may stay the same or increase. You decide whether to appeal, verify the evidence, check deadlines, sign and file with the town.</p>
-    <p id="scopeStatus">Reservations are closed. Checking the box does not reserve a spot, authorize a payment or file an appeal.</p>
-    <p class="small" id="scopeRecord">Optional · Checking this box saves the disclosure, package, price, time and a random receipt ID privately for 730 days. We exclude your name, address and questionnaire answers. You can download a copy.</p>
-    <p class="small" id="scopeOffline" hidden>Preview only. Checking this box creates a personal copy in this tab. You can download it. TownDollars receives no record.</p>
-    <label for="acknowledge"><input type="checkbox" id="acknowledge" autocomplete="off" aria-describedby="scopeRecord"><span id="scopeCheck">I’ve read and understand these limits. Save my acknowledgment.</span></label>
-    <div role="status" id="ackStatus"></div>
-    <button type="button" id="ackDownload" hidden>Download acknowledgment</button>
+    <div id="termsStep">
+      <h3 id="scopeTitle" tabindex="-1">Before you continue</h3>
+      <p id="scopeTerms">We use available records to help you understand how an assessor may have valued your home and organize facts for your appeal. We don’t speak for the assessor. We provide no legal advice, appraisal or representation.</p>
+      <p id="scopeLimits"><strong>No outcome is guaranteed.</strong> Your assessment or tax bill may stay the same or increase. You decide whether to appeal, verify the evidence, check deadlines, sign and file with the town.</p>
+      <p id="scopeStatus">Checking the box opens availability and deposit terms. It does not sign you up, reserve a spot, authorize payment or file an appeal.</p>
+      <p class="small" id="scopeRecord">Optional · We save the disclosure, package, price, time and a random receipt ID privately for 730 days. We exclude your name, address and questionnaire answers. You can download a copy.</p>
+      <p class="small" id="scopeOffline" hidden>Preview only. Checking this box creates a personal copy in this tab. You can download it. TownDollars receives no record.</p>
+      <label for="acknowledge"><input type="checkbox" id="acknowledge" autocomplete="off" aria-describedby="scopeRecord"><span id="scopeCheck">I’ve read and understand these limits. Save my acknowledgment and show availability.</span></label>
+      <p id="ackStatus" role="status"></p>
+      <button type="button" class="primary" id="retryAck" hidden>Retry and continue</button>
+      <button type="button" class="primary" id="resumeTerms" hidden>Continue to availability</button>
+      <button type="button" class="text-btn" id="viewOnly">View availability without saving</button>
+    </div>
+    <div id="availabilityStep" hidden>
+      <h3 id="availabilityTitle" tabindex="-1" aria-describedby="saveConfirmation availabilityNotice">Appointment availability</h3>
+      <p class="small" id="saveConfirmation" hidden></p>
+      <p id="availabilityNotice"></p>
+      <div class="offer-card" id="depositTerms">
+        <h4>Proposed 50% deposit</h4>
+        <dl>
+          <div><dt>Package price</dt><dd id="packagePrice"></dd></div>
+          <div><dt>Refundable deposit</dt><dd id="depositPrice"></dd></div>
+          <div><dt>Remaining balance</dt><dd id="balancePrice"></dd></div>
+        </dl>
+        <p class="small" id="centNote">The deposit rounds up by half a cent. The balance accounts for the difference.</p>
+        <p><strong>First chance at an opening.</strong> If reservations open, deposit holders will get first access to available appointments. Your deposit goes toward the full price. It doesn’t guarantee an appointment.</p>
+        <p><strong>Full refund if no offer.</strong> If we haven’t offered you an appointment, we’ll initiate a full refund to your original payment method by <time datetime="2027-01-15">January 15, 2027</time>. Your bank may take additional time to post it.</p>
+      </div>
+      <p class="no-booking"><strong>No payment today.</strong> We haven’t booked an appointment, added you to a waitlist or collected your contact details.</p>
+      <p>Don’t wait for an opening to check your filing deadline. <a href="https://www.westhartfordct.gov/government-services/boards-commisions/board-of-assessment-appeals">Check the town’s dates and forms</a>.</p>
+      <div class="saved-copy" id="savedCopy" hidden>
+        <p id="savedStatus" role="status"></p>
+        <button type="button" id="ackDownload">Download acknowledgment</button>
+      </div>
+      <a class="primary" id="freeNext" href="#deadlines">Use the free appeal guide</a>
+      <button type="button" id="reviewAgain" class="text-btn">Back to disclosure</button>
+    </div>
     <button type="button" class="text-btn" id="closeDisclosure">Back to package</button>
   </section>
 </section>
@@ -1870,15 +1925,41 @@ byId("townSelect").addEventListener("change",e=>chooseTown(e.target.value));
 document.querySelectorAll("[data-town]").forEach(b=>b.addEventListener("click",()=>chooseTown(b.dataset.town)));
 byId("viewWest").addEventListener("click",()=>chooseTown("west-hartford"));
 window.addEventListener("hashchange",showPage);
-// Disclosure records are separate from the questionnaire, calculator and property search.
+// Availability is a dated notice only. No contact details or payment are requested.
 let selectedPlan=null;
-const acknowledgmentCopies=new Map(), pendingIds=new Map(), saving=new Set();
+const acknowledgmentCopies=new Map(),pendingIds=new Map(),saving=new Set();
 const checkBox=byId("acknowledge");
 const plans=document.querySelectorAll("[data-plan]");
-const disclosureVersion="2026-12-18.2";
+const disclosureVersion="2026-12-18.3";
 const keepReceipt=location.origin==="https://towndollars.com";
 show("scopeRecord",keepReceipt);show("scopeOffline",!keepReceipt);
 checkBox.setAttribute("aria-describedby",keepReceipt?"scopeRecord":"scopeOffline");
+
+function offerWindow(now){
+  // Both cutoffs are at midnight Eastern Standard Time after the inclusive date.
+  return {closed:now<Date.parse("2027-01-01T00:00:00-05:00"),
+          current:now<Date.parse("2027-01-16T00:00:00-05:00")};
+}
+function splitPrice(cents){
+  const deposit=Math.floor((cents+1)/2);
+  return {deposit,balance:cents-deposit};
+}
+function refreshAvailability(){
+  const period=offerWindow(Date.now());
+  put("availabilitySummary",period.closed?"No appointments through December 31, 2026.":"Reservations are closed.");
+  put("availabilityTitle",period.closed?"No openings in 2026":"Appointments are unavailable");
+  put("availabilityNotice",period.closed?"No appointments are available through December 31. We haven’t released January dates yet.":
+      period.current?"We haven’t confirmed new appointment times.":"The January 15 priority offer period has ended. New terms and dates haven’t been announced.");
+  show("depositTerms",period.current);
+  if(!period.current)put("availabilityIntro","The January offer period has ended. No new dates or deposits are available.");
+}
+refreshAvailability();
+window.addEventListener("pageshow",refreshAvailability);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshAvailability()});
+function focusPanel(id){
+  byId(id).focus({preventScroll:true});
+  byId("disclosurePanel").scrollIntoView({block:"start"});
+}
 function selectDisclosure(button){
   selectedPlan=button;
   plans.forEach(item=>item.setAttribute("aria-expanded",String(item===button)));
@@ -1886,35 +1967,61 @@ function selectDisclosure(button){
   if(!button)return;
   const article=button.closest("article");
   put("scopePlan",article.querySelector("h3").textContent+" · "+article.querySelector(".plan-price").textContent);
+  show("termsStep",true);show("availabilityStep",false);
   displayAcknowledgment();
-  byId("disclosurePanel").scrollIntoView({block:"start"});
-  byId("scopeTitle").focus({preventScroll:true});
+  focusPanel("scopeTitle");
 }
 for(const plan of plans)plan.onclick=()=>selectDisclosure(plan);
 byId("closeDisclosure").onclick=()=>{
   const last=selectedPlan;
   selectDisclosure(null);
-  jumpTo(last);
+  if(last)jumpTo(last);
 };
 function displayAcknowledgment(){
   if(!selectedPlan)return;
   const key=selectedPlan.dataset.plan,receipt=acknowledgmentCopies.get(key);
-  checkBox.checked=!!receipt||saving.has(key);
-  checkBox.disabled=saving.has(key)||!!(receipt&&keepReceipt);
+  const busy=saving.has(key),failed=!busy&&!receipt&&pendingIds.has(key);
+  checkBox.checked=!!receipt||busy||failed;
+  checkBox.disabled=busy||failed||!!(receipt&&keepReceipt);
+  put("viewOnly",failed?"View availability without retrying":"View availability without saving");
+  put("saveConfirmation",receipt?(keepReceipt?"Acknowledgment saved. You can download your receipt below.":"Personal copy only. Nothing was sent."):"");
+  show("saveConfirmation",!!receipt);
   show("ackDownload",!!receipt);
-  const msg=receipt?(keepReceipt?
-    "Saved "+new Date(receipt.serverTime).toLocaleString()+" · Receipt "+receipt.reference+". No booking or charge.":
-    "Personal copy created on this device. Uncheck to clear this copy."):
-    saving.has(key)?"Saving acknowledgment…":pendingIds.has(key)?
-    "We couldn’t confirm the save. Check the box again to retry with the same receipt ID.":"";
-  put("ackStatus",msg);
+  show("savedCopy",!!receipt);
+  show("resumeTerms",!!receipt);
+  show("viewOnly",!receipt&&!busy);
+  show("retryAck",failed);
+  byId("ackStatus").classList.toggle("save-failed",failed);
+  byId("termsStep").setAttribute("aria-busy",String(busy));
+  const saved=receipt?(keepReceipt?
+    "Acknowledgment saved "+new Date(receipt.serverTime).toLocaleString()+" · Receipt "+receipt.reference:
+    "Personal copy created on this device. No record was sent."):"";
+  put("savedStatus",saved);
+  put("ackStatus",busy?"Saving your acknowledgment…":failed?
+    "We couldn’t confirm the save. Retry with the same receipt ID, or view availability without retrying.":"");
 }
+function showAvailability(){
+  if(!selectedPlan)return;
+  refreshAvailability();
+  const price=selectedPlan.closest("article").querySelector(".plan-price").textContent;
+  const cents=Math.round(Number(price.slice(1))*100);
+  const {deposit,balance}=splitPrice(cents);
+  put("packagePrice",annualFmt(cents/100));
+  put("depositPrice",annualFmt(deposit/100));
+  put("balancePrice",annualFmt(balance/100));
+  show("centNote",cents%2===1);
+  show("termsStep",false);show("availabilityStep",true);
+  displayAcknowledgment();
+  focusPanel("availabilityTitle");
+}
+byId("viewOnly").onclick=byId("resumeTerms").onclick=showAvailability;
+byId("reviewAgain").onclick=()=>selectDisclosure(selectedPlan);
 function newReference(){
   const bytes=crypto.getRandomValues(new Uint8Array(16));
   bytes[6]=(bytes[6]&15)|64;bytes[8]=(bytes[8]&63)|128;
   return Array.from(bytes,(b,i)=>([4,6,8,10].includes(i)?"-":"")+b.toString(16).padStart(2,"0")).join("");
 }
-checkBox.onchange=async event=>{
+async function saveAndContinue(event){
   if(!selectedPlan)return;
   const key=selectedPlan.dataset.plan;
   if(!checkBox.checked){
@@ -1931,14 +2038,14 @@ checkBox.onchange=async event=>{
   if(!keepReceipt){
     acknowledgmentCopies.set(key,{kind:"Personal preview copy only. Device time and identity are unverified.",
       reference,deviceTime:new Date().toISOString(),version:disclosureVersion,package:packageName,terms,acknowledgment,checked:true});
-    displayAcknowledgment();return;
+    showAvailability();return;
   }
   pendingIds.set(key,reference);saving.add(key);displayAcknowledgment();
-  const controller=new AbortController(),deadline=setTimeout(()=>controller.abort(),15000);
+  const controller=new AbortController(),deadline=setTimeout(()=>controller.abort(),12000);
   try{
     const result=await fetch("/api/acknowledgment",{
       method:"POST",mode:"same-origin",credentials:"omit",redirect:"error",cache:"no-store",
-      referrerPolicy:"no-referrer",headers:{"Content-Type":"application/json"},signal:controller.signal,
+      referrerPolicy:"strict-origin",headers:{"Content-Type":"application/json"},signal:controller.signal,
       body:JSON.stringify({plan:key,version:disclosureVersion,checked:true,reference})
     });
     if(!result.ok)throw Error();
@@ -1949,11 +2056,21 @@ checkBox.onchange=async event=>{
        !/^[a-f0-9]{64}$/.test(receipt.sha256))throw Error();
     acknowledgmentCopies.set(key,receipt);pendingIds.delete(key);
   }catch{
-    // Keep the same random ID on retry even if the server committed before the response was lost.
+    // A retry uses the original reference if storage succeeded but the response was lost.
   }finally{
-    clearTimeout(deadline);saving.delete(key);displayAcknowledgment();
+    clearTimeout(deadline);saving.delete(key);
+    if(selectedPlan&&selectedPlan.dataset.plan===key){
+      displayAcknowledgment();
+      if(!byId("termsStep").hidden&&!byId("townContent").hidden&&byId("disclosurePanel").getBoundingClientRect().bottom>0&&
+         byId("disclosurePanel").getBoundingClientRect().top<window.innerHeight){
+        if(acknowledgmentCopies.has(key))showAvailability();
+        else byId("retryAck").focus();
+      }
+    }
   }
-};
+}
+checkBox.onchange=saveAndContinue;
+byId("retryAck").onclick=saveAndContinue;
 byId("ackDownload").onclick=()=>{
   const receipt=acknowledgmentCopies.get(selectedPlan.dataset.plan);
   if(receipt){

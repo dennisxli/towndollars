@@ -84,7 +84,7 @@ assert.equal(html.match(/<a [^>]*href="#services"/g).length,4);
 assert(html.includes('id="restore"') && html.includes('id="editReceipt"'));
 console.log('PASS · report digest, full coverage, editable receipt, appeal links and price cards');
 
-assert(html.includes('Reservations are closed.') && html.includes('$10 deposit'));
+assert(html.includes('Reservations are closed.') && html.includes('50% deposit') && !html.includes('$10 deposit'));
 assert(!html.match(/<input [^>]*id="acknowledge"[^>]*checked/i));
 assert(html.match(/<button [^>]*data-plan=/g).length===3);
 assert(html.includes('No outcome is guaranteed.'));
@@ -96,6 +96,19 @@ assert.equal((html.match(/fetch\(/g)||[]).length,1);
 assert(html.includes('fetch("/api/acknowledgment",'));
 assert(html.includes('body:JSON.stringify({plan:key,version:disclosureVersion,checked:true,reference})'));
 assert(html.includes('credentials:"omit"'));
+assert(html.includes('referrerPolicy:"strict-origin"'));
+const datesAndPrices=html.slice(html.indexOf('function offerWindow('),html.indexOf('function refreshAvailability('));
+const {offerWindow,splitPrice}=Function(datesAndPrices+'; return {offerWindow,splitPrice}')();
+for(const [at,closed,current] of [
+  ['2027-01-01T04:59:59.999Z',true,true],['2027-01-01T05:00:00Z',false,true],
+  ['2027-01-16T04:59:59.999Z',false,true],['2027-01-16T05:00:00Z',false,false]
+])assert.deepEqual(offerWindow(Date.parse(at)),{closed,current});
+for(const [price,deposit,balance] of [[4999,2500,2499],[9999,5000,4999],[29900,14950,14950]]){
+  assert.deepEqual(splitPrice(price),{deposit,balance});
+  assert.equal(deposit+balance,price);
+}
+assert(html.includes('datetime="2027-01-15"')&&html.includes("No payment today."));
+console.log("PASS · availability, Eastern cutoffs and deposits + balances");
 const contract=require('../lib/disclosure.json');
 assert(html.includes('const disclosureVersion="'+contract.version+'";'));
 const label=id=>html.split('id="'+id+'">')[1].split(/<\/(?:span|p)>/)[0].replace(/<[^>]+>/g,'');

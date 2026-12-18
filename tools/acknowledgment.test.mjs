@@ -23,6 +23,19 @@ async function run(fn,body,changes={}){
   return res;
 }
 process.env.VERCEL_ENV="production";
+test("accepts same-origin JSON with charset and optional length, rejects unknown origins and large or malformed bodies",async()=>{
+  const store=storage(),fn=handler(store);
+  const h={...headers,"content-type":"application/json; charset=UTF-8"};
+  delete h["content-length"];
+  const body=JSON.stringify(request());
+  for(const origin of ["null",undefined,"https://example.com"])
+    assert.equal((await run(fn,body,{headers:{...h,origin}})).code,403);
+  for(const invalid of [body+" ".repeat(257),null,"{","[]","false"])
+    assert.equal((await run(fn,invalid,{headers:h})).code,400);
+  assert.equal(store.data.size,0);
+  assert.equal((await run(fn,body,{headers:h})).code,201);
+  assert.equal(store.data.size,1);
+});
 test("all packages, exact server time and content, private, retry-safe records",async()=>{
   for(const plan of Object.keys(terms.packages)){
     const store=storage(), fn=handler(store),body=request(plan);

@@ -23,15 +23,33 @@ For a local HTTP preview, run this from the repository root and open [localhost:
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
 
-### Appeal support
+## Appeal support and availability
 
-**Get appeal help** opens the free guide. **See appeal options** opens a mobile comparison with a practice questionnaire, a written review, a draft packet and an optional 30-minute discussion. The planned $10 deposit is inactive. No service can be booked or purchased.
+**Get appeal help** opens the free guide. **See appeal options** compares three proposed services. The practice questionnaire stays in the current tab. Residents should check filing dates and forms with the Board even when appointments are unavailable.
 
-**Review disclosure** opens the scope, exclusions and resident’s filing responsibilities. On the production domain an optional, initially unchecked box creates a private receipt with the exact terms, version, package and price, action, random reference, server time and SHA-256 checksum. The browser sends only a package key, terms version, random ID and affirmative action. A failed request offers a retry with the original ID. No name, property, answers or device identifier goes into the record. Normal hosting traffic metadata is separate.
+1. Select **Check availability** on a package to read its scope and limits.
+2. Choose **View availability without saving** or check the optional acknowledgment. A confirmed save opens availability and provides a downloadable receipt. If confirmation fails, **Retry and continue** reuses the reference. Residents can also continue without retrying.
+3. Review the proposed terms. Use **Back to disclosure** to revisit the limits or **Back to package** to compare services.
 
-Only `POST /api/acknowledgment` uses private storage. A successful response allows the visitor to download the record. There is no public read endpoint. The service uses a 730-day retention setting expiring at the next UTC midnight. This is an operational default to review with counsel before taking orders. A random ID and checksum do not verify identity or confer evidentiary status. Use a distinct, identifiable agreement with separate commercial terms at booking.
+**Checkout is closed.** No action signs anyone up, joins a waiting list, grants priority, books an appointment, authorizes a payment or files an appeal. There are no openings through December 31, 2026. January appointments are unconfirmed.
 
-Authorized project operators can open **Vercel → Storage → towndollars-acknowledgments → Browser → acknowledgments**. Locate the JSON file by receipt ID. Verify the original download off-site with `node tools/verify-acknowledgment.mjs private.json visitor.txt`. The second argument is optional. Keep both files out of Git. The comparator checks the embedded JSON, not the introductory text. Never use the separate `checks/` records as acknowledgments.
+| Proposed package | Price | Refundable 50% deposit | Remaining balance |
+| --- | ---: | ---: | ---: |
+| Evaluation | $49.99 | $25.00 | $24.99 |
+| Simple appeal proposal | $99.99 | $50.00 | $49.99 |
+| In-depth review with a 30-minute consultation | $299.00 | $149.50 | $149.50 |
+
+Under the proposal, half cents round up and the full deposit counts toward the price. Deposit holders would get first access to openings. An appointment is never guaranteed. If no appointment has been offered, the team would initiate a full refund to the original payment method by January 15, 2027. Banks may take additional time to post it. No balance is charged automatically. The dated proposal expires after January 15 Eastern time.
+
+### Disclosure receipts and privacy
+
+On the production domain the optional checkbox creates a private receipt with the exact disclosure, version, package and price, action, random reference, server time and SHA-256 checksum. The browser sends only a package key, terms version, random reference and affirmative action. Names, properties, answers and device identifiers stay out of the record. Normal hosting traffic metadata is separate.
+
+Only `POST /api/acknowledgment` uses private storage. There is no public read endpoint. The service uses a 730-day retention setting with expiry at the following UTC midnight. Review retention with counsel before taking orders. A checksum helps detect changes. Identity remains unverified. Download the copy before leaving the tab.
+
+The private operations database and CRM are separate from the public site. They receive no visitor activity, contact details or anonymous receipts. Enrollment, outreach, checkout and refund processing are disabled.
+
+Authorized operators can locate the JSON file by receipt reference in **Vercel → Storage → private Blob store → Browser → acknowledgments**. Compare the stored JSON against a visitor copy locally with `node tools/verify-acknowledgment.mjs private.json visitor.txt`. The second argument is optional. The comparator checks the embedded JSON. Keep both files out of Git. Reserve `checks/` for synthetic tests.
 
 Edit the source components in `tools/packages/` and run `node tools/packages/build.cjs` to refresh their inline copies in `index.html`. Vercel installs the pinned Blob SDK and bundles the function. Keep the embedded disclosure and server contract synchronized and increment the version whenever the words or price change.
 
@@ -45,6 +63,7 @@ Edit the source components in `tools/packages/` and run `node tools/packages/bui
 | [favicon.svg](favicon.svg), [favicon.ico](favicon.ico), [apple-touch-icon.png](apple-touch-icon.png) | Browser and home screen icons |
 | [tools/parcel_index.py](tools/parcel_index.py) | Build the local search index from the dated town report |
 | [api/acknowledgment.mjs](api/acknowledgment.mjs), [lib/](lib/) | One private receipt function and versioned terms |
+| [supabase/](supabase/) | Private operations schema, service terms, prices and read-only verification. Excluded from the Vercel deployment. |
 | [tools/acknowledgment.test.mjs](tools/acknowledgment.test.mjs) | Offline tests for validation, private storage and retries |
 | [tools/budget-build.cjs](tools/budget-build.cjs) | Validate and sync the public source ledger |
 | [tools/verify_source.py](tools/verify_source.py) | Compare source documents with the ledger |
@@ -89,7 +108,7 @@ Two parsers independently checked all 22,450 source rows. Excluding commercial r
 
 ## Hosting
 
-Use the [GitHub repository](https://github.com/dennisxli/towndollars) with the Vercel project `towndollars` on Vercel Pro. The production branch is `main`. Use the repository root, framework **Other**, automatic dependency installation, default build settings and the connected private Blob store. Never put its credential in the client. Check the deployment's commit before sharing a URL. Treat the Markdown files as public too.
+Use the existing GitHub repository and its linked Vercel Pro deployment. The production branch is `main`. Use the repository root, framework **Other**, automatic dependency installation, default build settings and the connected private Blob store. Never put its credential in the client. Check the deployment's commit before sharing a URL. Treat the Markdown files as public too.
 
 Vercel manages [towndollars.com](https://towndollars.com/) and its DNS. The `www` address redirects to the root. See the [deployment guide](CHATGPT-DEPLOY.md) for release checks and the manual Netlify Drop alternative. Preserve the original export privately.
 

@@ -1,35 +1,25 @@
 # Deploy TownDollars
 
-Use GitHub for version history and Vercel Pro for the public site. The project name is `towndollars`, the source is [dennisxli/towndollars](https://github.com/dennisxli/towndollars), and the production branch is `main`. Use the existing project if it is already linked. Importing a second copy can leave two URLs serving different versions.
+Use the existing GitHub repository and linked Vercel Pro deployment. The production branch is `main`. Keep the domain and Git connection intact. Follow [INSTRUCTIONS.md](INSTRUCTIONS.md), the [current PRD](PRD.md) and the [HTML instructions](HTML-INSTRUCTIONS.md).
 
-Deploy the reviewed `index.html`. It includes the dated residential parcel data, FY 2026–27 tax rate, free guide and informational package comparison. Keep raw exports, rehearsal screens, credentials and resident data out of the repository. Keep `/tools/` in `.vercelignore`. Personal acknowledgment receipts on the production domain require the private Vercel Blob store. The calculator, budget and free guide work without it.
+Publish the reviewed site, matching disclosure function, versioned contract and dependency manifest together. Keep raw exports, credentials and resident records out of Git. Keep `/tools/` and `/supabase/` in `.vercelignore`. Do not run database migrations as part of a website deployment. Only the production domain saves anonymous disclosures to the private Vercel Blob store. Keep the private operations database and CRM disconnected. Never add their credentials to the public site.
 
 ## Publication checks
 
-Run `npm test` to verify the approved index digest, tax math, disclosure, calls to action and matching package components. If you edit the package templates, run `node tools/packages/build.cjs` before the checks. A revision to the town's PDF or mill rate requires a new review. Verify by parcel ID and source page. Test an amendment and restore it, confirm the original annual tax when changing only the proposed value, and check the printout. Check the package-specific disclosure on a narrow screen. On preview URLs acknowledgments stay in the tab. Production sends one narrow POST on checking. Never use a real resident acknowledgment for a deployment test. Test the private write, read and expiry using a synthetic record under checks/ and verify read requests to the production endpoint are rejected. Packages are informational. Keep customer contact, reservations, payments and filings out of this release.
+- Run `node tools/packages/build.cjs` after package template changes. Keep the client and server disclosure text, package prices and version synchronized. Run `npm test` before release.
+- Verify parcel source pages, the two household estimates, local amendments and restore, one-page print, budget toggles and the General Fund ledger. A revised town report or mill rate requires new review.
+- Exercise **Check availability** on each package, followed by **View availability without saving**. Verify focus moves to the availability heading. Confirm the [proposed deposits and balances](README.md#appeal-support-and-availability), first access, no guaranteed appointment and conditional refund. Check both sides of January 1 and January 16, 2027 at midnight Eastern.
+- Use previews and isolated tests to verify receipt download, retries with the original reference, duplicate clicks and returning to the selected package. Check that a background response cannot change a different package. Preview receipts stay local. In production, verify the view-only route and rejection of public reads. Test private write, read and expiry with synthetic records under `checks/` only. Never submit a resident acknowledgment as a deployment test.
+- Keep checkout, contacts, priority enrollment, bookings and refunds disabled. Opening sales requires a separate release decision covering business identity, qualifications, permitted scope, customer support, payment provider, separate contact and payment consent, offer deadlines, decline and cancellation rules, refunds and retention.
 
 ## Reusable ChatGPT deployment prompt
 
-The original December 17 handoff follows. Its static-only instructions predate the narrow Release 1.6 acknowledgment exception and the sourced General Fund. Its Porkbun instructions are historical. The domain is already registered and managed through Vercel. Use section C for the current setup. For future edits, follow the current [HTML instructions](HTML-INSTRUCTIONS.md) and committed `index.html` wherever the original prompt differs. Keep the root files, the `brand/` folder and the Vercel link. Follow INSTRUCTIONS.md and PRD.md first. Only West Hartford has a receipt in the current preview. Keep the other four towns marked “Coming soon” and withhold unverified dates.
-
 ```text
-You are my deployment engineer for a hobby static website called TownDollars.
+Deploy the approved TownDollars revision through the existing GitHub and Vercel connection. Read INSTRUCTIONS.md, PRD.md and HTML-INSTRUCTIONS.md first. Preserve the West Hartford receipt, sourced budget, illustrative household allocation, free appeal guide and “not a financial audit” disclaimer.
 
-I have attached `towndollars-mockup.html`, a self-contained concept mockup. Treat it as the reference implementation. Preserve its content order, interactions, wording, and visual design unless a change is required for valid HTML, accessibility, mobile layout, or deployment.
+Run the publication checks in CHATGPT-DEPLOY.md. Test all three package paths, voluntary disclosure, retries, availability, rounding and date cutoffs. Keep the public release informational. Leave checkout, customer enrollment, CRM sync and filings disabled.
 
-Your job, in order:
-
-1. Inspect the file and report: page title, external dependencies, JavaScript interactions, accessibility problems, broken links, and anything that would block static hosting. Do not redesign it.
-2. Keep the visible notice that the figures are illustrative mockup examples, not verified live West Hartford data. Do not remove the “not a financial audit” disclaimer.
-3. Prepare a deployable project. Prefer this structure: `index.html`, `README.md`, and, only if needed, separate `styles.css` and `app.js`. If you split the file, prove the split version behaves the same: town selector, home-value slider calculations, My Share / Whole Town toggle, and Alert me concept notice.
-4. Calculation check: assessed value = home value × 0.70; annual tax = assessed value ÷ 1,000 × mill rate. Test at least two home values and show me the expected and actual results.
-5. Run a local preview or the closest available check. Report console errors, mobile overflow, keyboard access, and contrast issues you found and fixed.
-6. Give me deployment steps for both options, with exact clicks, before changing any account: Option A, Netlify Drop for a fast preview; Option B, GitHub repository connected to Netlify or Vercel for ongoing edits. Recommend one for a hobby project and say why.
-7. When I confirm the host, prepare everything up to the point where I must sign in, connect an account, buy a domain, or change DNS. Stop at each of those points and tell me exactly what to click. Never ask me to paste a password, API key, or payment detail into chat.
-8. After the preview URL works, give me the custom-domain steps for `towndollars.com` at Porkbun and the DNS records the host provides. Do not invent DNS records; copy them from the host's domain screen. Include how to verify HTTPS is active.
-9. Finish with a short launch checklist: preview tested on phone and desktop, illustrative-data notice visible, disclaimer visible, HTTPS working, domain resolving, and a list of files changed.
-
-Ask me only when a choice changes cost, account access, or whether illustrative figures become public. Otherwise make the conservative choice and continue.
+Verify the intended production commit, HTTPS and domain redirect. Report changed files, expected and observed tax estimates, mobile and desktop checks, unresolved issues and any remaining human decisions. Leave sign-in, account connections, purchases and DNS changes to the owner. Never request secrets in chat.
 ```
 
 ## Manual route
@@ -45,9 +35,9 @@ The owner handles sign-in, account permissions, purchases and DNS edits directly
 ### B. GitHub and Vercel for ongoing edits
 
 1. In the [Vercel dashboard](https://vercel.com/dashboard), select the Pro team hosting TownDollars. If asked, choose **Log In → Continue with GitHub** and complete the provider's sign-in.
-2. If `towndollars` exists, open **Settings → Git** and check **Connected Git Repository**. It should read `dennisxli/towndollars`. If it matches, skip the import. If it is unlinked, choose **Connect Git Repository → GitHub**, find the exact repository and choose **Connect**. Do not disconnect a different repository without checking.
-3. Only for a new project, use **Add New → Project → Import Git Repository**. Choose the GitHub account `dennisxli`, find `towndollars`, and click **Import**. If access is missing, the owner selects **Configure GitHub App → Only select repositories**, adds `dennisxli/towndollars` while preserving existing selections, then clicks **Save** or **Install**. Return to Vercel.
-4. Set **Project Name** to `towndollars`, **Framework Preset** to **Other** and **Root Directory** to the repository root. Leave **Build Command** and **Install Command** on automatic settings with default output at the root. Keep the private store connected and credentials server-side. Never promote a temporary probe build. **Deploy** can publish the production branch. Use it when ready to publish the reviewed site.
+2. Open **Settings → Git** and check **Connected Git Repository** against the intended repository. For a missing connection, the owner selects **Connect Git Repository → GitHub** and confirms the intended repository. Keep unrelated connections intact.
+3. Check **Framework Preset → Other** and the repository root. Leave dependency installation and builds on automatic settings. Keep the private Blob store connected and all credentials server-side.
+4. Push reviewed changes to the approved branch. Never promote a temporary test build.
 5. Open **Deployments**. Match the branch and commit to GitHub. Wait for **Ready**, open the deployment, and check whether the target is Preview or Production. A protected preview may ask the owner to sign in. Keep protection in place. Pushes to the production branch deploy to production, and other branches can be tested in preview.
 6. For a reviewed preview that should go live, use **Deployments → selected deployment → … → Promote to Production** and review the target before confirming. Skip this if the intended commit is already in production. Recheck the production URL. For a bad release, revert the change in Git and verify the replacement deployment.
 
@@ -55,7 +45,7 @@ The owner handles sign-in, account permissions, purchases and DNS edits directly
 
 Vercel manages registration and DNS for [towndollars.com](https://towndollars.com/). The production project serves that address. [www.towndollars.com](https://www.towndollars.com/) redirects permanently to the root using HTTP 308. Routine releases require no domain purchase or DNS edits.
 
-1. Open **Vercel → towndollars → Settings → Domains**. Check both domain names on the existing production project. If either is missing, first confirm the team and project.
+1. Open **Vercel → existing project → Settings → Domains**. Check both domain names on the existing production project. If either is missing, first confirm the team and project.
 2. Open both addresses in a private browser window. Confirm HTTPS, no sign-in or certificate warning, the redirect from `www` to the root, and the correct receipt page. Compare the live version with the intended commit on `main`.
 3. If a domain reports a configuration problem, inspect that domain's Vercel instructions. Only the owner should change DNS. Use the exact records shown for this project and preserve mail and unrelated records.
 
@@ -68,6 +58,6 @@ Vercel manages registration and DNS for [towndollars.com](https://towndollars.co
 - [ ] Copy and print the household receipt. Confirm calculation basis and year on both. Test the correction note without GitHub.
 - [ ] Check all budget source links, totals, the school search and the illustrative household notice. The Board link and “not a financial audit” remain visible.
 - [ ] The host URL uses HTTPS. Check custom DNS, both certificates and redirect separately if connected.
-- [ ] Keep fictional allocations isolated and labeled until the [sourced publication gates](PRD.md) pass. Preserve the original export privately and the deployable version in Git.
+- [ ] Check the dated availability and proposed refund text. Verify that viewing availability creates no signup or payment. Preserve the original export privately and the deployable version in Git.
 
-Provider references: [Vercel Git](https://vercel.com/docs/git), [static settings](https://vercel.com/docs/builds/configure-a-build), [Pro plan](https://vercel.com/docs/plans/pro-plan), [domains](https://vercel.com/docs/domains/working-with-domains/add-a-domain) and [Netlify Drop](https://docs.netlify.com/start/choose-your-path/).
+Provider references include [Vercel Git](https://vercel.com/docs/git), [static settings](https://vercel.com/docs/builds/configure-a-build), [Pro plan](https://vercel.com/docs/plans/pro-plan), [domains](https://vercel.com/docs/domains/working-with-domains/add-a-domain) and [Netlify Drop](https://docs.netlify.com/start/choose-your-path/).

@@ -69,16 +69,34 @@
     }
     const csv=budgetCSV();test(csv.split("\r\n").filter(row=>row.startsWith('"Detail"')).length===598,"CSV");
     test(csv.includes('5112')&&csv.includes('81528591')&&csv.includes(ledger.sources[0].sha256),"provenance");
+    const prices={evaluation:[4999,2500,2499],proposal:[9999,5000,4999],consult:[29900,14950,14950]};
     for(const btn of document.querySelectorAll("[data-plan]")){
       btn.click();
-      test(!$("disclosurePanel").hidden&&!$("acknowledge").checked,"initial disclosure");
+      test(!$("disclosurePanel").hidden&&!$("acknowledge").checked&&document.activeElement===$("scopeTitle"),"initial disclosure");
       test($("scopePlan").textContent.includes(btn.closest("article").querySelector(".plan-price").textContent),"package price");
       layout("terms");
+      $("viewOnly").click();
+      test(!$("availabilityStep").hidden&&$("termsStep").hidden&&document.activeElement===$("availabilityTitle"),"availability without saving");
+      test($("savedCopy").hidden&&$("saveConfirmation").hidden&&!acknowledgmentCopies.has(btn.dataset.plan),"no passive consent");
+      const [price,deposit,balance]=prices[btn.dataset.plan];
+      test(cents($("packagePrice"))===price&&cents($("depositPrice"))===deposit&&cents($("balancePrice"))===balance,"50% credit "+btn.dataset.plan);
+      test($("centNote").hidden===(price%2===0),"rounding note");
+      test($("depositTerms").hidden===!offerWindow(Date.now()).current,"offer cutoff");
+      test($("availabilityStep").textContent.includes("January 15, 2027")&&$("availabilityStep").textContent.includes("No payment today.")&&$("freeNext").hash==="#deadlines","free path + terms");
+      layout("availability");
+      $("reviewAgain").click();
+      test(!$("termsStep").hidden&&$("availabilityStep").hidden&&!$("acknowledge").checked,"back to disclosure");
       if(location.protocol==="file:"){
         $("acknowledge").click();
-        test(!$("ackDownload").hidden&&!!$("ackStatus").textContent,"local acknowledgment");
+        test(!$("ackDownload").hidden&&!$("savedCopy").hidden&&$("savedStatus").textContent.includes("No record was sent.")&&!$("availabilityStep").hidden,"local acknowledgment");
         const record=acknowledgmentCopies.get(btn.dataset.plan);
         test(record.checked&&!!record.reference&&record.terms[1].includes("No outcome")&&!JSON.stringify(record).includes("725000"),"receipt scope");
+        layout("saved copy");
+        $("reviewAgain").click();
+        test(!$("resumeTerms").hidden&&$("acknowledge").checked,"resume");
+        $("resumeTerms").click();
+        test(document.activeElement===$("availabilityTitle")&&acknowledgmentCopies.get(btn.dataset.plan)===record,"receipt retained");
+        $("reviewAgain").click();
         $("acknowledge").click();test($("ackDownload").hidden,"clear local");
       }
       $("closeDisclosure").click();test(document.activeElement===btn,"return focus");

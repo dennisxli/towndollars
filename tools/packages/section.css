@@ -82,3 +82,30 @@
   #ackDownload,#closeDisclosure{margin:.6rem .4rem 0 0;color:var(--green)}
   #services [data-plan][aria-expanded=true]{background:var(--green);color:var(--on-green)}
   @media(max-width:22rem){#disclosurePanel label{display:block}#ackDownload,#closeDisclosure{margin-right:0}}
+  #disclosurePanel #availabilityTitle{margin:.45rem 0}
+  #disclosurePanel #ackStatus:empty{display:none}
+  #disclosurePanel .save-failed{color:var(--error);font-weight:600}
+  #disclosurePanel .text-btn{margin:.45rem .7rem 0 0;text-underline-offset:.2rem;text-decoration:underline;color:var(--green)}
+  #disclosurePanel .primary{display:flex;width:100%;margin:.8rem 0 0;color:var(--on-green)}
+  #disclosurePanel .offer-card{margin:.9rem 0;padding:clamp(.75rem,2vw,1.2rem);border-radius:.6rem;background:var(--bg)}
+  #disclosurePanel h4{font:700 1.25rem/1.35 "Public Sans",sans-serif;margin:0}
+  #disclosurePanel dl{margin:.45rem 0 .85rem}
+  #disclosurePanel dl div{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.1rem .65rem;padding:.55rem 0}
+  #disclosurePanel dt{margin-right:.35rem;color:var(--ink);font-weight:500}
+  #disclosurePanel dd{font:700 1.075rem/1.4 var(--digits);color:var(--ink)}
+  #disclosurePanel dl div:nth-child(2) :is(dt,dd){color:var(--green);font-weight:700}
+  #disclosurePanel .no-booking{padding:.8rem .95rem;background:var(--soft);border-radius:.5rem}
+  #disclosurePanel .saved-copy{margin-top:1rem;border-top:1px dashed var(--track);padding-top:.95rem;overflow-wrap:anywhere}
+  #disclosurePanel #savedStatus{font-size:.96rem;color:var(--muted)}
+  #disclosurePanel #ackDownload{margin:.55rem 0 .15rem}
+  #services [data-plan]{background:var(--green);color:var(--on-green);padding:.85rem .45rem}
+  #services [data-plan]:hover{background:var(--green);text-decoration:underline;text-underline-offset:.2rem}
+  #services [data-plan]:disabled{cursor:default}
+  #disclosurePanel label:has(input:disabled){cursor:default}
+  #scopeTitle,#availabilityTitle{scroll-margin-top:1rem}
+  @media(max-width:28rem){
+    #disclosurePanel #ackDownload{width:100%}
+    #disclosurePanel .text-btn{display:flex;margin:.35rem 0;width:100%}
+    #disclosurePanel .offer-card{margin-left:-.35rem;margin-right:-.35rem}
+    #disclosurePanel .no-booking{padding:.75rem}
+  }
