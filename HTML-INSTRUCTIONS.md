@@ -10,7 +10,7 @@ The [source artwork](brand/) includes light and dark versions with outlined lett
 
 ## Path through the site
 
-1. Keep the town selector and links to My bill, Appeals, Spending and About visible at phone and desktop widths.
+1. Keep the town selector, My bill, Packages, Spending and About visible at phone and desktop widths. Put **Get appeal help** at the upper right and link to the free appeal guide. Keep unavailable towns separate from West Hartford results.
 2. Place manual entry beside the address label. Follow the search field with one full-width **Understand my tax bill** button and an outlined **Appeal my assessment** link. Link back to the appeal guide from the calculated receipt. Show the paper receipt alongside on desktop and below on phones.
 3. Keep the Tax Office, Assessor and Board links together. The no-cost checklist covers the property card, comparable sales and requested corrections. The Board handles dates, forms and filing.
 4. Offer town budget links and a separate, labeled example that never uses a visitor's address or household amount. Show the spending toggle within that example. Keep the reminder preview and local correction note in the resources section.
@@ -19,7 +19,7 @@ The [source artwork](brand/) includes light and dark versions with outlined lett
 ## Input and calculation rules
 
 - All lookups stay in memory. Search numbered residential records by street, abbreviated suffix, unit and PID. Use a listbox with expanded state, live counts, arrow navigation, explicit selection and Escape. Never infer a parcel from a fuzzy or ambiguous match. Reconcile all records with the source page. Hide previous figures immediately when editing a query.
-- The launch directory links to the official November 10 PDF by page. Values entered by a resident must be distinguished from any later approved prefill. For a revised assessment, use the latest notice. Correct a source error in the review register before replacing a public figure.
+- On selection, show the matching November 10 report page and parcel ID. Immediately fill prior and proposed market values, calculate the assessments and show the receipt. The editable rate defaults to 46.77 mills, cited to PDF page 470 of the adopted FY 2026–27 budget. If a later notice differs, **Edit values** changes this receipt only. Identify the specific edits, show the baseline and support **Restore town values**. Keep the original public report unchanged.
 - Input whole dollars with optional commas or dollar sign. Preserve typed values between or beyond slider stops. Hide stale outputs on missing or invalid numbers. Show a comparison without tax if the rate is absent.
 - Calculate assessments as market value × 70%. Show the changes in market and assessed value. Compute the annual estimate using only the earlier assessment ÷ 1,000 × matching real estate rate. Do not project tax with the October 2026 value. Exclude exemptions and credits and link to the actual bill. Divide the unrounded annual estimate by 12 or 365 for averages.
 - Keep comparisons, calculations and source information in printed and copied summaries. Omit parcel IDs, resident addresses and personal information. Keep correction notes local unless shared deliberately.
@@ -35,4 +35,4 @@ The [source artwork](brand/) includes light and dark versions with outlined lett
 
 ## Package comparison
 
-The comparison build adds **Packages** to navigation, **Compare packages** next to the appeal link and a link from the free appeal guide. Show the three prices in parallel on larger screens. Provide a compact list of jump links above the stacked phone cards. Each card explains what the service includes and what evidence to gather. Keep these links local. No booking, outcome claim, data collection or submission. Keep commercial components outside the free release.
+The site includes **Packages** to navigation, **Compare packages** next to the appeal link and a link from the free appeal guide. Show the three prices in parallel on larger screens. Provide a compact list of jump links above the stacked phone cards. Each card explains what the service includes and what evidence to gather. Keep these links local. No booking, outcome claim, data collection or submission. The package list is informational. Keep the free guide and official filing links accessible independently.

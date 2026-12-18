@@ -1,14 +1,12 @@
 # Deploy TownDollars
 
-Use GitHub for version history and Vercel Hobby for the non-commercial concept. The project name is `towndollars`, the source is [dennisxli/towndollars](https://github.com/dennisxli/towndollars), and the production branch is `main`. Use the existing project if it is already linked. Importing a second copy can leave two URLs serving different versions.
+Use GitHub for version history and Vercel Pro for the public site. The project name is `towndollars`, the source is [dennisxli/towndollars](https://github.com/dennisxli/towndollars), and the production branch is `main`. Use the existing project if it is already linked. Importing a second copy can leave two URLs serving different versions.
 
-Publish the free release only. Keep local valuation exports, private previews and customer data out of the repository. Check the [Release 1.5 requirements](PRD.md) and the active hosting agreement before any commercial launch. Keep the original export private. The committed page opens on the West Hartford property finder with the town selector under **Change town**. Use this version for previews. Do not upload a whole downloads folder or any credentials.
+Deploy the reviewed `index.html`. It includes the dated residential parcel data, FY 2026–27 tax rate, free guide and informational package comparison. Keep raw exports, rehearsal screens, credentials and resident data out of the repository. Keep `/tools/` in `.vercelignore`. No external data service is required at runtime.
 
-## Package comparison
+## Publication checks
 
-The [Hobby terms](https://vercel.com/legal/terms) limit the current site to noncommercial use. Leave `/tools/` in `.vercelignore`. Run `node tools/check.cjs` and `node tools/packages/build.cjs` locally. The generated page at `tools/packages/Packages-Preview.html` uses the same free parcel directory and has no reservation, contact or checkout features. Keep the generated file out of Git.
-
-When the owner decides to pay for commercial hosting, use the [team dashboard](https://vercel.com/dennis-lis-projects), then **Settings → Billing → Plan → Upgrade**. Only the owner reviews the price, seats, usage controls and payment method and confirms the upgrade. Check [current Pro pricing](https://vercel.com/docs/plans/pro-plan) first. Once the hosting and service scope checks in the PRD are complete, use the generated comparison as the new static entry point in a reviewed release and revise the free-only checks. Recheck the project, SHA, HTTPS, mobile links and price cards. Leave payment and booking off.
+Run `node tools/check.cjs` to verify the approved index digest, tax math, disclosure, calls to action and matching package components. If you edit the package templates, run `node tools/packages/build.cjs` before the checks. A revision to the town's PDF or mill rate requires a new review. Verify by parcel ID and source page. Test an amendment and restore it, confirm the original annual tax when changing only the proposed value, and check the printout. Packages are informational. Keep customer contact, reservations, payments and filings out of this release.
 
 ## Reusable ChatGPT deployment prompt
 
@@ -46,10 +44,10 @@ The owner handles sign-in, account permissions, purchases and DNS edits directly
 
 ### B. GitHub and Vercel for ongoing edits
 
-1. In the [Vercel dashboard](https://vercel.com/dashboard), select the personal Hobby team. If asked, choose **Log In → Continue with GitHub** and complete the provider's sign-in.
+1. In the [Vercel dashboard](https://vercel.com/dashboard), select the Pro team hosting TownDollars. If asked, choose **Log In → Continue with GitHub** and complete the provider's sign-in.
 2. If `towndollars` exists, open **Settings → Git** and check **Connected Git Repository**. It should read `dennisxli/towndollars`. If it matches, skip the import. If it is unlinked, choose **Connect Git Repository → GitHub**, find the exact repository and choose **Connect**. Do not disconnect a different repository without checking.
 3. Only for a new project, use **Add New → Project → Import Git Repository**. Choose the GitHub account `dennisxli`, find `towndollars`, and click **Import**. If access is missing, the owner selects **Configure GitHub App → Only select repositories**, adds `dennisxli/towndollars` while preserving existing selections, then clicks **Save** or **Install**. Return to Vercel.
-4. Set **Project Name** to `towndollars`, **Framework Preset** to **Other** and **Root Directory** to the repository root. Leave the **Build Command** override empty, no install command, no environment variables and the default static output at the root. **Deploy** can publish the production branch. Use it when ready to publish the clearly labeled concept.
+4. Set **Project Name** to `towndollars`, **Framework Preset** to **Other** and **Root Directory** to the repository root. Leave the **Build Command** override empty, no install command, no environment variables and the default static output at the root. **Deploy** can publish the production branch. Use it when ready to publish the reviewed site.
 5. Open **Deployments**. Match the branch and commit to GitHub. Wait for **Ready**, open the deployment, and check whether the target is Preview or Production. A protected preview may ask the owner to sign in. Keep protection in place. Pushes to the production branch deploy to production, and other branches can be tested in preview.
 6. For a reviewed preview that should go live, use **Deployments → selected deployment → … → Promote to Production** and review the target before confirming. Skip this if the intended commit is already in production. Recheck the production URL. For a bad release, revert the change in Git and verify the replacement deployment.
 
@@ -58,7 +56,7 @@ The owner handles sign-in, account permissions, purchases and DNS edits directly
 Vercel manages registration and DNS for [towndollars.com](https://towndollars.com/). The production project serves that address. [www.towndollars.com](https://www.towndollars.com/) redirects permanently to the root using HTTP 308. Routine releases require no domain purchase or DNS edits.
 
 1. Open **Vercel → towndollars → Settings → Domains**. Check both domain names on the existing production project. If either is missing, first confirm the team and project.
-2. Open both addresses in a private browser window. Confirm HTTPS, no sign-in or certificate warning, the redirect from `www` to the root, and the correct concept page. Compare the live version with the intended commit on `main`.
+2. Open both addresses in a private browser window. Confirm HTTPS, no sign-in or certificate warning, the redirect from `www` to the root, and the correct receipt page. Compare the live version with the intended commit on `main`.
 3. If a domain reports a configuration problem, inspect that domain's Vercel instructions. Only the owner should change DNS. Use the exact records shown for this project and preserve mail and unrelated records.
 
 ## Launch checklist
@@ -72,4 +70,4 @@ Vercel manages registration and DNS for [towndollars.com](https://towndollars.co
 - [ ] The host URL uses HTTPS. Check custom DNS, both certificates and redirect separately if connected.
 - [ ] Keep fictional allocations isolated and labeled until the [sourced publication gates](PRD.md) pass. Preserve the original export privately and the deployable version in Git.
 
-Provider references: [Vercel Git](https://vercel.com/docs/git), [static settings](https://vercel.com/docs/builds/configure-a-build), [Hobby limits](https://vercel.com/docs/plans/hobby), [domains](https://vercel.com/docs/domains/working-with-domains/add-a-domain) and [Netlify Drop](https://docs.netlify.com/start/choose-your-path/).
+Provider references: [Vercel Git](https://vercel.com/docs/git), [static settings](https://vercel.com/docs/builds/configure-a-build), [Pro plan](https://vercel.com/docs/plans/pro-plan), [domains](https://vercel.com/docs/domains/working-with-domains/add-a-domain) and [Netlify Drop](https://docs.netlify.com/start/choose-your-path/).

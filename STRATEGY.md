@@ -42,7 +42,7 @@ The recurring formats are **Your Town Receipt**, **The 60-Second Budget**, **Wha
 
 Keep budgets, receipts, comparisons, dates and sources free. Test paid help in this order, only after the relevant [release gates](PRD.md).
 
-1. Test the three packages with homeowners using the local comparison. The $49.99 evaluation checks the records. The $99.99 simple proposal adds a written draft and evidence index. The $299 review adds comparable sales and a 30-minute consultation. Check that homeowners can explain what each adds and find the free option. Resolve commercial hosting and scope before promoting these services. No deposit amount or refund policy is set.
+1. Test the three packages with homeowners using the [public comparison](https://towndollars.com/#services). The $49.99 evaluation checks the records. The $99.99 simple proposal adds a written draft and evidence index. The $299 review adds comparable sales and a 30-minute consultation. Check that homeowners can explain what each adds and find the free option. The project is on Pro. Confirm the operating scope and booking terms before taking orders. No deposit amount or refund policy is set.
 2. Consider disclosed, legally reviewed referrals for complex cases.
 3. Bundle homeowner alerts only after they demonstrate repeat value.
 4. Label local sponsorships and protect editorial independence.

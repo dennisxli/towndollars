@@ -1,4 +1,5 @@
-// A local comparison based on the current free site. Never publish this automatically.
+// Keep the two package components in the static page in sync with their sources.
+// Running this tool writes a local file only. It never deploys or calls an API.
 const fs = require('node:fs');
 const path = require('node:path');
 const read = file => fs.readFileSync(path.join(__dirname, file),'utf8');
@@ -11,23 +12,22 @@ function withPackages(page) {
     '<a href="#'+id+'"><span>'+name+'</span><b>'+price+'</b></a>').join('');
   const comparison=section.replace('<!-- package-jumps -->',() =>
     '<div class="package-jumps" role="group" aria-label="Jump to a package">'+links+'</div>');
-  const slots = [
-    ['</style>\n</head>',read('section.css')+'\n</style>\n</head>'],
-    ['<a href="#budget">Spending</a>', '<a href="#services">Packages</a><a href="#budget">Spending</a>'],
-    ['<!-- package-action -->','<a id="packageLink" href="#services">Compare packages <svg aria-hidden="true"><use href="#arrow"/></svg></a>'],
-    ['<!-- package-guide -->','<a href="#services" class="help">Compare packages from $49.99 →</a>'],
-    ['<!-- package-comparison -->',comparison]
-  ];
-  for (const [slot,content] of slots) {
-    if(page.split(slot).length!==2) throw Error('Expected one slot for '+slot);
-    page=page.replace(slot,()=>content);
+  const css='/* packages:start */\n'+read('section.css')+'/* packages:end */';
+  const cardsHtml='<!-- packages:start -->\n'+comparison+'<!-- packages:end -->';
+  function update(start,end,content) {
+    const a=page.indexOf(start), b=page.indexOf(end);
+    if(a<0 || b<=a || page.lastIndexOf(start)!==a || page.lastIndexOf(end)!==b)
+      throw Error('Missing or duplicated component '+start);
+    page=page.slice(0,a)+content+page.slice(b+end.length);
   }
+  update('/* packages:start */','/* packages:end */',css);
+  update('<!-- packages:start -->','<!-- packages:end -->',cardsHtml);
   return page;
 }
 module.exports=withPackages;
 if(require.main===module) {
   const result=withPackages(read('../../index.html'));
-  const file=path.join(__dirname,'Packages-Preview.html');
-  fs.writeFileSync(file,result);
-  console.log(file);
+  const file=path.join(__dirname,'../../index.html');
+  if(fs.readFileSync(file,'utf8')!==result) fs.writeFileSync(file,result);
+  console.log('Package section synchronized.');
 }
