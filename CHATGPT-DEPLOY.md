@@ -2,11 +2,11 @@
 
 Use GitHub for version history and Vercel Hobby for the non-commercial concept. The project name is `towndollars`, the source is [dennisxli/towndollars](https://github.com/dennisxli/towndollars), and the production branch is `main`. Use the existing project if it is already linked. Importing a second copy can leave two URLs serving different versions.
 
-Keep the original export private. The repository version removes the prefilled street address, embeds the fonts, adds the audit disclaimer and corrects town matching. Use the committed page for previews. Do not upload a whole downloads folder or any credentials.
+Keep the original export private. The committed page opens on the West Hartford calculator with the town selector under **Change town**. Use this version for previews. Do not upload a whole downloads folder or any credentials.
 
 ## Reusable ChatGPT deployment prompt
 
-The original December 17 handoff follows. Its Porkbun instructions are historical. The domain is already registered and managed through Vercel. Use section C for the current setup. For future edits to this repository, supply the current `index.html` alongside the private export. Keep the eight root files and the Vercel link. Follow INSTRUCTIONS.md and PRD.md first. Only West Hartford has a receipt in the current preview. Keep the other four towns marked “Coming soon” and withhold unverified dates.
+The original December 17 handoff follows. Its Porkbun instructions are historical. The domain is already registered and managed through Vercel. Use section C for the current setup. For future edits, follow the current [HTML instructions](HTML-INSTRUCTIONS.md) and committed `index.html` wherever the original prompt differs. Keep the eight root files and the Vercel link. Follow INSTRUCTIONS.md and PRD.md first. Only West Hartford has a receipt in the current preview. Keep the other four towns marked “Coming soon” and withhold unverified dates.
 
 ```text
 You are my deployment engineer for a hobby static website called TownDollars.
@@ -58,9 +58,11 @@ Vercel manages registration and DNS for [towndollars.com](https://towndollars.co
 ## Launch checklist
 
 - [ ] Latest intended Git commit matches the deployment and the environment is correct.
-- [ ] Phone and desktop load without overflow, console errors or hidden keyboard focus.
-- [ ] Both [calculation examples](README.md#verify-the-receipt) pass. Test town selection, slider, views, comparison, packet, copy and alert.
-- [ ] The concept badge, illustrative notice, mock date warning and “not a financial audit” remain visible.
+- [ ] Phone and desktop load without overflow, console errors or hidden keyboard focus. Check section links and text at 200% enlargement.
+- [ ] Both [calculation examples](README.md#verify-the-receipt) pass. Check exact entry, slider, invalid values, town selection, return and both spending views.
+- [ ] Check Tax Office, Assessor and appeals links. Verify both the reminder and checklist say what they do before activation. No reminder, charge or filing occurs.
+- [ ] Copy and print the household receipt. Confirm sample status and year on both. Test the correction note without GitHub.
+- [ ] The illustrative notice, deadline warning and “not a financial audit” remain visible.
 - [ ] The host URL uses HTTPS. Check custom DNS, both certificates and redirect separately if connected.
 - [ ] Keep the mockup labeled until the [sourced publication gates](PRD.md) pass. Preserve the original export privately and the deployable version in Git.
 
