@@ -19,8 +19,15 @@ with sync_playwright() as ctx:
   p.route('**/*',route)
   p.goto('https://towndollars.com/#municipalities')
   l=p.locator
-  l('footer a[href="#corrections"]').click()
+  l('footer a[href="#feedback"]').click()
+  p.wait_for_function("document.title.startsWith('Share feedback')")
+  p.goto('https://towndollars.com/#corrections')
+  p.wait_for_url('**/#feedback')
   l('#feedbackForm').wait_for()
+  btn=l('#sendFeedback').bounding_box()
+  assert l('#feedback details').bounding_box()['y']-btn['y']-btn['height']>=16
+  assert abs(l('#feedbackConsent').bounding_box()['y']-l('.feedbackPermission').bounding_box()['y'])<8
+  assert l('#feedbackConsent').bounding_box()['height']<=24
   assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
   l('#sendFeedback').click();assert not calls
   for category in ['Suggestion','Correction','Feedback']:

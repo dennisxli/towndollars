@@ -192,7 +192,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   #changeTown{color:var(--green);border-color:var(--green);font-size:.975rem;padding:.625rem .9rem}
   [aria-expanded="true"] svg{transform:rotate(180deg)}
   #townPicker{padding-top:.5rem;padding-bottom:1.2rem}
-  #townPicker select,#corrections select{margin-top:.5rem}
+  #townPicker select,#feedback select{margin-top:.5rem}
   #townChips,.actions{display:flex;gap:.75rem;flex-wrap:wrap;margin-top:1rem}
   #townChips button{flex-direction:column;gap:.1rem;flex:1 1 10rem}
   #townChips small{font-weight:400;color:inherit}
@@ -399,12 +399,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .about details{border-top:1px solid var(--line)}
   .about summary{padding:1.15rem 0;font-size:1.09rem}
   .about p{max-width:48rem}
-  #compareList,#corrections label,#note,#noteStatus{margin-top:1rem}
+  #compareList,#feedback label,#note,#noteStatus{margin-top:1rem}
   #compareList{max-width:37rem}
-  #corrections textarea{display:block;width:100%;max-width:40rem;min-height:5rem;padding:.7rem;margin-top:.4rem;resize:vertical;color:var(--ink);background:var(--panel);border:1px solid var(--muted);border-radius:.45rem;font:inherit}
+  #feedback textarea{display:block;width:100%;max-width:40rem;min-height:5rem;padding:.7rem;margin-top:.4rem;resize:vertical;color:var(--ink);background:var(--panel);border:1px solid var(--muted);border-radius:.45rem;font:inherit}
   #noteStatus,#note{white-space:pre-line}
   #note{padding:1rem;background:var(--soft);border-radius:.6rem}
-  #corrections button{color:var(--green)}
+  #feedback button{color:var(--green)}
   .back{margin-top:1.25rem;padding-left:0}
   footer{background:var(--soft);padding:2rem 0 max(2rem,env(safe-area-inset-bottom));font-size:.9375rem;color:var(--muted)}
   footer strong{color:var(--ink)}
@@ -906,9 +906,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #budget.withYears :is(.fund-head>div:first-child,#basisNote,#stackBar,.fund-note,.fund-amount,.currentOnly,#fundHistory,#fundMethod,#exploreGuide),#budget.withYears> :is(.lede,.eyebrow),#budget.withYears #catList summary small,#budget.withYears.onlySchool :is(#municipal,#capital,#totalYears>a){display:none}
 #budget.withYears .fund-head{justify-content:flex-end}
 </style><style>
-#corrections{padding:clamp(1rem,3vw,2rem);margin-top:2rem;border-radius:1rem;background:var(--panel);border:1px solid var(--line)}
-#corrections .eyebrow{margin:0 0 .6rem}
-#feedbackForm{max-width:43rem;margin-top:1rem}
+#feedback{padding:clamp(1rem,3vw,2rem);margin-top:2rem;border-radius:1rem;background:var(--panel);border:1px solid var(--line)}
+#feedback .eyebrow{margin:0 0 .6rem}
+#feedbackForm{max-width:43rem;margin:1rem 0 1.5rem}
+#feedbackResult:empty{display:none}
+#feedbackResult:not(:empty){margin:0 0 1.5rem}
 #feedbackForm fieldset{margin:0;padding:0;border:none;min-width:0}
 #feedbackForm legend{font-weight:700}
 #feedbackForm fieldset label{display:inline-flex;align-items:center;gap:.45rem;margin:.3rem 1rem 0 0;min-height:44px}
@@ -918,8 +920,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #feedbackForm .contactPair input,#feedbackForm select,#feedbackForm textarea{display:block;width:100%;max-width:none;min-width:0;margin-top:.35rem;font-size:1rem;color:var(--ink);background:var(--panel);border:1px solid var(--muted);border-radius:.5rem;padding:.7rem}
 #feedbackForm .contactPair>div{min-width:0}
 #feedbackForm .feedbackPermission{display:flex;align-items:flex-start;gap:.7rem;font-weight:400;margin:1rem 0}
-#feedbackConsent{margin-top:.16rem!important}
-#corrections #sendFeedback{color:var(--on-green)}
+#feedbackForm #feedbackConsent{min-height:0;align-self:flex-start;margin-top:.2rem}
+#feedback #sendFeedback{color:var(--on-green)}
 #feedbackResult{font-weight:700;overflow-wrap:anywhere}
 #note{overflow-wrap:anywhere}
 </style></head>
@@ -1365,7 +1367,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <p><strong>My share.</strong> Multiply your estimated annual tax by a line’s share of its parent, starting with the General Fund. At each level, leftover cents go to the largest fractional remainders. This keeps each breakdown equal to its displayed total. The household method is awaiting independent finance review.</p>
         <p>Without a current estimate we use an example home worth $500,000 at 70% assessment and <a href="https://resources.finalsite.net/images/v1783610653/westhartfordctgov/lahwkjkujprrnqq3wnf0/AdoptedBudgetFY27.pdf#page=470" target="_blank" rel="noopener">46.77 mills</a>. We never apply this rate to the proposed revaluation.</p>
         <p><strong>Source history · December 18, 2026.</strong> First edition of the FY 2026–27 breakdown, replacing the fictional example. The project owner approved publication on December 18, 2026. The file includes the source edition, page, account, parent and document fingerprint for each line. Sum only the rows marked “Detail” to avoid counting a subtotal twice.</p>
-        <a href="#corrections">Feedback &amp; corrections</a>
+        <a href="#feedback">Share feedback</a>
       </details>
       <div class="fund-proof">
         <span class="small">Sources checked December 18, 2026 · <a href="https://resources.finalsite.net/images/v1783610653/westhartfordctgov/lahwkjkujprrnqq3wnf0/AdoptedBudgetFY27.pdf#page=45" target="_blank" rel="noopener">Town budget</a> · <a href="https://drive.google.com/file/d/1Q4zSm4gCqY_jOVwf7h5r6b1FWYa9z0DP/view?usp=sharing#page=5" target="_blank" rel="noopener">School budget</a></span>
@@ -1398,9 +1400,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <div id="alertToast" hidden><p><strong>Sample reminder</strong></p><p>“Considering an assessment appeal? Check the current filing instructions with the West Hartford board.”</p><p>This example does not create a reminder.</p></div>
       </div>
 </details>
-      <section id="corrections" tabindex="-1" aria-labelledby="feedbackTitle">
+      <section id="feedback" tabindex="-1" aria-labelledby="feedbackTitle">
         <p class="eyebrow">TownDollars · West Hartford</p>
-        <h2 id="feedbackTitle">What could we do better?</h2>
+        <h2 id="feedbackTitle">Share feedback</h2>
         <p>Tell us what helped, suggest a feature or flag a number that looks wrong. Your message goes to TownDollars, not Town Hall. This won’t file an appeal.</p>
         <form id="feedbackForm" method="post">
           <fieldset><legend>What would you like to share?</legend>
@@ -1467,7 +1469,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </main>
 <footer><div class="wrap">
   <a href="#main" class="footer-brand" aria-label="TownDollars home"><svg class="td-logo" width="340" height="64" viewBox="0 0 340 64" aria-hidden="true"><use href="#td-logo"/></svg></a>
-  <div class="baseline"><strong>© 2026 TownDollars</strong><a href="#about">About</a><a href="#municipalities">Partner with TownDollars</a><a href="#corrections">Feedback &amp; corrections</a><a href="#privacy">Privacy</a></div>
+  <div class="baseline"><strong>© 2026 TownDollars</strong><a href="#about">About</a><a href="#municipalities">Partner with TownDollars</a><a href="#feedback">Share feedback</a><a href="#privacy">Privacy</a></div>
   <p>TownDollars is software and an expert network. It is not a law firm or an appraiser and does not give legal or appraisal advice.</p><p>TownDollars is not affiliated with any town or the State of Connecticut. This is not a financial audit.</p>
   <details id="privacy"><summary>How your information is handled</summary><p>Searches, calculations and changes to values run in this tab. TownDollars does not save your search, send your address to a server or sell your information. Links to official sites open their own services. Anyone you share a tax receipt with can see the values it contains.</p>
   <p>Feedback is held privately in Supabase until it is copied to our separate Notion feedback table. We use your email only to respond to your message. Sending feedback does not subscribe you to alerts or marketing.</p><p>A separate Board reminder request stores only your email, consent, request ID and dates until cancellation, 90 days or the end of filing day, whichever comes first. We use it for one deadline email only. <a href="#boardSignup">Manage a reminder</a>.</p><p>Opening notifications are optional. We store your name, email, phone number, package, consent and time privately for 90 days. We use the list only for appointment availability. We don’t sell it. The appeal questionnaire stays in this tab. If you check the separate disclosure box on TownDollars.com, we store an anonymous acknowledgment in private Vercel storage for 730 days, with deletion at the next UTC midnight. The receipt holds only the package and price, disclosure and version, checkbox action, time, random reference and checksum. It does not identify who checked the box. Our hosting provider processes ordinary network information to serve the site. Keep your downloaded copy if you need the reference later.</p></details>
@@ -2353,19 +2355,20 @@ if(window.ResizeObserver){
   for(const id of ["main","receipt","budget","deadlines"])watch.observe(byId(id));
 }
 function showPage(){
+  if(location.hash==="#corrections")history.replaceState(history.state,"","#feedback");
   queueNav();
   const about=["#about","#municipalities"].includes(location.hash), west=activeTown==="west-hartford";
   show("municipalities",location.hash==="#municipalities");show("about",location.hash==="#about");show("townContent",!about&&west);show("unavailable",!about&&!west);
   byId("sectionLinks").classList.toggle("switch-only",!about&&!west);
   show("topAppeal",about||west);
-  document.title=location.hash==="#municipalities"?"Town partnerships | TownDollars":about?"About TownDollars":"TownDollars | West Hartford property tax and assessments";
+  document.title=location.hash==="#feedback"?"Share feedback | TownDollars":location.hash==="#municipalities"?"Town partnerships | TownDollars":about?"About TownDollars":"TownDollars | West Hartford property tax and assessments";
   expand(picker,false);search.close();
   if(about){
     if(!west){activeTown="west-hartford";byId("townSelect").value=activeTown;document.querySelectorAll("[data-town]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.town===activeTown)))}
     jumpTo(byId(location.hash.slice(1)));return
   }
-  if(!west && !["#privacy","#corrections"].includes(location.hash)){jumpTo(byId("unavailable"));return}
-  if(!west && location.hash==="#corrections"){chooseTown("west-hartford");byId("corrections").scrollIntoView();return}
+  if(!west && !["#privacy","#feedback"].includes(location.hash)){jumpTo(byId("unavailable"));return}
+  if(!west && location.hash==="#feedback"){chooseTown("west-hartford");history.replaceState(null,"","#feedback");showPage();return}
   const target=byId(location.hash.slice(1));
   if(!location.hash||location.hash==="#main")window.scrollTo(0,0);
   if(target && (target.tagName==="DETAILS"))target.open=true;
