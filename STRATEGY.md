@@ -42,7 +42,7 @@ The recurring formats are **Your Town Receipt**, **The 60-Second Budget**, **Wha
 
 Keep budgets, receipts, comparisons, dates and sources free. Test paid help in this order, only after the relevant [release gates](PRD.md).
 
-1. Test a $49 to $99 DIY evidence packet and optional case review. This is a pricing hypothesis.
+1. Privately test an evaluation for $49.99, a basic appeal proposal for $99.99, and an in-depth review with a 30-minute consultation for $299. Show scope and total price before the booking rehearsal. No deposit amount or refund policy is set.
 2. Consider disclosed, legally reviewed referrals for complex cases.
 3. Bundle homeowner alerts only after they demonstrate repeat value.
 4. Label local sponsorships and protect editorial independence.
@@ -64,4 +64,4 @@ Stop or change direction if outrage draws views without completed checks, high c
 
 **Review rules.** Sample official structured state feeds, spot-check town PDFs and spreadsheets, and always require human approval for material figures, causes, comparisons, named people, vendors, deadlines and appeal judgments. Track review time without compromising the [publication gates](PRD.md). If review costs stay high, a local publication may be more viable than statewide software.
 
-Open decisions include domain purchase and trademark clearance, test towns, DIY versus partner services, and the long-term organizational model.
+Open decisions include trademark clearance, test towns, DIY versus partner services, and the long-term organizational model.

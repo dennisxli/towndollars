@@ -16,3 +16,13 @@ Desktop.ini
 .netlify/
 .env
 .env.*
+
+# Private review and local exports
+__pycache__/
+*.pyc
+*.pdf
+*.xlsx
+*.csv
+*-Preview.html
+directory.json
+full.json

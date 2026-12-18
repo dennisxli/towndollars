@@ -5,11 +5,11 @@
 
 **Your tax dollars, explained.**
 
-TownDollars turns a home value and a sample town budget into a personal receipt. [Try West Hartford](https://towndollars.com/). Enter the **market value** from a property notice. The calculator applies the 70% assessment factor for you. Explore the spending breakdown, print or copy the receipt, and follow town links to check a bill, property record or filing requirement.
+Find a residential parcel, read the relevant page of the [West Hartford revaluation report](https://www.westhartfordct.gov/town-departments/assessment/revaluation), compare assessments and work through a free appeal checklist. [Find a property](https://towndollars.com/) · [Prepare for an appeal](https://towndollars.com/#deadlines) · [About](https://towndollars.com/#about)
 
-> **Concept only.** Every dollar figure, rate, share, change and date in this demo is illustrative. These are unverified examples, including the West Hartford figures. Check the town's official budget, Assessor and Board of Assessment Appeals pages before acting. This is **not a financial audit**.
+The public directory matches numbered residential addresses to parcel IDs and report pages. Enter the prior and proposed market values and current bill's real estate rate to calculate an estimate. The November 10 report may differ from a later notice. Use the latest record. No estimate is a balance due, appraisal or legal determination. This is **not a financial audit**.
 
-West Hartford is the only active preview. Glastonbury, Farmington, Hartford and Simsbury show **Coming soon** without a rate or receipt. The next step is a reviewed FY 2026–27 General Fund receipt. See the [publication gates](PRD.md#release-2--one-real-west-hartford-budget-cycle). The [town’s financial records](https://www.westhartfordct.gov/town-departments/financial-services) are separate from the sample calculations.
+The public site contains no owner names, private valuation evidence, payment entry, reservations or accounts. The separate sample spending explanation is **illustrative**. It uses a fictitious budget and an example home independently of the parcel search. Publication of household allocations depends on [review gates](PRD.md#release-2--one-real-west-hartford-budget-cycle). Other towns remain marked **Coming soon**.
 
 ## Open it locally
 
@@ -26,9 +26,11 @@ python3 -m http.server 8000 --bind 127.0.0.1
 | File | Purpose |
 | --- | --- |
 | [INSTRUCTIONS.md](INSTRUCTIONS.md) | Working rules and reading order |
-| [index.html](index.html) | Complete static site, including both color schemes and the illustrative town records |
+| [index.html](index.html) | Static site with an inline parcel directory, local calculator, About view and free appeal guide |
 | [brand/](brand/) | Scalable logos, town hall and receipt mark, profile image and link preview |
 | [favicon.svg](favicon.svg), [favicon.ico](favicon.ico), [apple-touch-icon.png](apple-touch-icon.png) | Browser and home screen icons |
+| [tools/parcel_index.py](tools/parcel_index.py) | Build the local search index from the dated town report |
+| [tools/check.cjs](tools/check.cjs) | Check index integrity, tax arithmetic and sample allocation |
 | [README.md](README.md) | Local preview, checks and hosting |
 | [PRD.md](PRD.md) | Three releases, users, evidence and acceptance tests |
 | [HTML-INSTRUCTIONS.md](HTML-INSTRUCTIONS.md) | Reference order, controls, math and accessibility |
@@ -38,19 +40,23 @@ python3 -m http.server 8000 --bind 127.0.0.1
 
 ## Verify the receipt
 
-The page opens on West Hartford. At the **illustrative** 44.42 mills, multiply market value by 0.70, then divide assessed value by 1,000 and multiply by 44.42. The monthly and daily amounts use the unrounded annual tax.
+Run `node tools/check.cjs`. For manual testing, open **Enter values manually**. Use the [real estate mill rate from the Tax Office](https://www.westhartfordct.gov/town-departments/tax-office/faqs) for the 2025 Grand List. Enter 46.77 in the rate field for these two test cases. Apply only to the prior market value for FY 2026–27. The next valuation is never used to forecast the future bill.
 
-| Market value | Assessed | Annual before rounding | Receipt per year | Monthly | Daily |
-| ---: | ---: | ---: | ---: | ---: | ---: |
-| $500,000 | $350,000 | $15,547.00 | $15,547 | $1,296 | $42.59 |
-| $620,000 | $434,000 | $19,278.28 | $19,278 | $1,607 | $52.82 |
+| Test market value | Calculated assessment | Expected annual estimate |
+| ---: | ---: | ---: |
+| $500,000 | $350,000 | $16,369.50 |
+| $620,000 | $434,000 | $20,298.18 |
 
-1. Enter `$515,000` and `150000`. The receipt should use each exact amount even when the slider cannot represent it. Enter `49000` and press Tab. The attempted value and an explanation should stay visible. Correct it before continuing.
-2. Under **Change town**, try Hartford and the other three unavailable towns. Confirm each shows **Coming soon** with no receipt. Return to West Hartford and check the value and view.
-3. Switch between **My share** and **Town budget**. Shares should stay fixed and dollars should sum to the selected total. Copy and print the household receipt. Verify the fiscal year and illustrative label on both.
-4. Check the official links and preview the reminder and appeal checklist. Nothing is scheduled, filed or charged. Prepare a correction note without signing in or entering personal details.
+1. Try a partial address, then a full address with an abbreviated street suffix, a condo unit and a parcel ID. Check keyboard selection and confirm an ambiguous street never automatically selects a parcel.
+2. Check the town source page. Switch properties and verify no stale comparisons, print content or selections remain. Verify the resident's address never appears in the URL or copied text.
+3. Try custom values, a malformed number and the slider. Change only the proposed value. The current annual estimate must stay unchanged. Copy and print the calculation, then try each unavailable town and return.
+4. Open the separately labeled spending example and switch between **My share** and **Town budget**. The totals must reconcile. Check the reminder preview, appeal checklist, About and the local correction note.
 
-See [HTML instructions](HTML-INSTRUCTIONS.md) for accessibility and display checks. The [homeowner study](PRD.md#release-1--west-hartford-concept) is a separate test with five residents.
+## Refresh the parcel directory
+
+Use the [town file](https://www.westhartfordct.gov/fs/resource-manager/view/11dc3381-39a3-4a34-b74f-439e185fb47c) dated November 10, 2026. Keep the PDF outside the website. Run `python3 tools/parcel_index.py /path/to/report.pdf /tmp/directory.json` with Poppler installed. The directory in the `parcels` script in index.html is this JSON verbatim. Confirm the document hash, exact records, source pages, ambiguous addresses and review status before replacing it.
+
+Two parsers independently checked all 22,450 source rows. Excluding commercial records, repeated parcel IDs and unnumbered lots yields 21,435 numbered residential parcels and 21,071 distinct property addresses. 131 addresses have multiple IDs. Never infer omitted units, attach owner data, scrape a listing service, or publish the review-only values export without approval.
 
 ## Hosting
 
@@ -60,9 +66,9 @@ Vercel manages [towndollars.com](https://towndollars.com/) and its DNS. The `www
 
 ## Guardrails
 
-- Keep the illustrative notice, mock source labels, deadline warning and audit disclaimer visible. Never convert this page into a factual guide by changing the labels alone.
-- Keep the page static. No backend, database, address lookup, accounts, signup, analytics, payment, filing or live LLM. Town selection and math run in the browser. Keep names, addresses and other personal data out of correction notes.
-- Use deterministic code for calculations. Human review is required before publishing material facts. Never label spending as waste or fraud or predict an appeal outcome.
-- Keep credentials and payment details out of chat, Git, issues and sample data. Use provider sign-in and checkout screens directly.
+- Keep the free information service separate from paid services. A commercial launch requires suitable hosting, business and service review and an explicit decision about bookings, refunds and payments.
+- Run searches and calculations in the tab. Never retain a query, send it to third parties or sell resident data. Keep names, addresses and private evidence out of corrections.
+- Link to the official Board for current requirements. Never decide eligibility, judge an appeal or promise a tax reduction. Preserve the audit disclaimer and the illustrative warning on any sample data.
+- Keep credentials and payment details out of chat, source control and issue reports.
 
 The embedded fonts are subsets of [Newsreader](https://github.com/google/fonts/tree/main/ofl/newsreader), [Public Sans](https://github.com/google/fonts/tree/main/ofl/publicsans) and [IBM Plex Mono](https://github.com/google/fonts/tree/main/ofl/ibmplexmono) (renamed Receipt Mono). Copyright notices and the SIL Open Font License are in the HTML.

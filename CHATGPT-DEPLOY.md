@@ -2,7 +2,7 @@
 
 Use GitHub for version history and Vercel Hobby for the non-commercial concept. The project name is `towndollars`, the source is [dennisxli/towndollars](https://github.com/dennisxli/towndollars), and the production branch is `main`. Use the existing project if it is already linked. Importing a second copy can leave two URLs serving different versions.
 
-Keep the original export private. The committed page opens on the West Hartford calculator with the town selector under **Change town**. Use this version for previews. Do not upload a whole downloads folder or any credentials.
+Publish the free release only. Keep local valuation exports, private previews and customer data out of the repository. Check the [Release 1.5 requirements](PRD.md) and the active hosting agreement before any commercial launch. Keep the original export private. The committed page opens on the West Hartford property finder with the town selector under **Change town**. Use this version for previews. Do not upload a whole downloads folder or any credentials.
 
 ## Reusable ChatGPT deployment prompt
 
@@ -61,9 +61,9 @@ Vercel manages registration and DNS for [towndollars.com](https://towndollars.co
 - [ ] Phone and desktop load without overflow, console errors or hidden keyboard focus. Check section links and text at 200% enlargement.
 - [ ] Both [calculation examples](README.md#verify-the-receipt) pass. Check exact entry, slider, invalid values, town selection, return and both spending views.
 - [ ] Check Tax Office, Assessor and appeals links. Verify both the reminder and checklist say what they do before activation. No reminder, charge or filing occurs.
-- [ ] Copy and print the household receipt. Confirm sample status and year on both. Test the correction note without GitHub.
-- [ ] The illustrative notice, deadline warning and “not a financial audit” remain visible.
+- [ ] Copy and print the household receipt. Confirm calculation basis and year on both. Test the correction note without GitHub.
+- [ ] The spending example carries its illustrative notice. The Board link and “not a financial audit” remain visible.
 - [ ] The host URL uses HTTPS. Check custom DNS, both certificates and redirect separately if connected.
-- [ ] Keep the mockup labeled until the [sourced publication gates](PRD.md) pass. Preserve the original export privately and the deployable version in Git.
+- [ ] Keep fictional allocations isolated and labeled until the [sourced publication gates](PRD.md) pass. Preserve the original export privately and the deployable version in Git.
 
 Provider references: [Vercel Git](https://vercel.com/docs/git), [static settings](https://vercel.com/docs/builds/configure-a-build), [Hobby limits](https://vercel.com/docs/plans/hobby), [domains](https://vercel.com/docs/domains/working-with-domains/add-a-domain) and [Netlify Drop](https://docs.netlify.com/start/choose-your-path/).
