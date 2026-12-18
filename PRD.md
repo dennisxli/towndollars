@@ -18,23 +18,26 @@ A resident should be able to explain a town budget like a receipt. Public PDFs s
 
 ## Release 1 · West Hartford concept
 
-Test comprehension and interest with one static page. The five sample towns demonstrate the comparison. No town has verified coverage in this release.
+Test comprehension and interest with one static page. West Hartford is the only sample receipt. No town has verified coverage in this release.
 
 **Required**
 
-- Default to West Hartford. Keep the selector, town shortcuts, browser-only town match, home-value slider, numeric input and personal receipt.
-- Show assessed value, mill rate and estimated tax per year, month and day. Reconcile school and town categories in My share and Whole town.
-- Include three change explanations with mock source labels and compare the same home in West Hartford, Glastonbury, Farmington, Hartford and Simsbury.
-- Show a clearly illustrative appeal deadline, the three-step packet idea, a concept-only alert, and the seasonal calendar.
-- Explain the limits of AI, allocation method, corrections and official sources. Keep “not a financial audit” visible. Support keyboard, phone and desktop use without horizontal scrolling.
+- Open directly on West Hartford. Put the exact home market value, quick slider, annual estimate and a link to the real bill together. Keep the sample warning above the input. Move the selector and town shortcuts under “Change town.” Remove the address prompt.
+- Explain which line on a notice to use and why the calculator applies 70%. Show assessment, illustrative fiscal year and mill rate, annual tax and average monthly and daily amounts. Never infer a personal change from one value.
+- Use an exact typed value even between slider stops or beyond their range. Explain slider approximations. Keep invalid entries, show the correction needed and prevent a stale calculation being mistaken for a new receipt.
+- Put My share and Town budget (the whole town) above the breakdown. Label share of spending separately from the annual change in each category. Place a mock source beside each of three explanations.
+- Link residents directly to the Tax Office, Assessor and Board of Assessment Appeals. Withhold unverified dates. Show the seasonal calendar as guidance only. Identify the checklist and reminder as previews before activation. Neither action submits, schedules, charges or files anything.
+- Make it easy to navigate on a phone, use a keyboard, enlarge text and print a one-page household receipt or copy a summary with its sample label and year. Include a way to prepare and share a correction without a GitHub account. Keep editorial limits, allocation method, independent status and “not a financial audit” visible or easy to find.
 
 **Excluded** are parcel lookup, address storage, accounts, analytics, email collection, payments, applications, filing, live AI, a server and a database. No unlabeled illustrative facts, automated accusations or decisions about appeal merit.
 
 **Gate.** Observe five West Hartford homeowners for two minutes each without coaching. At least four must explain their receipt, biggest change and next deadline. At least two must ask to be notified when reviewed data is available. Record interest during interviews. The mock alert collects nothing. Technical verification cannot substitute for this study.
 
+**Homeowner study after the UX revision.** Include at least two residents aged 65+ and working-age homeowners. Use a fictitious notice with both market and assessed values. While the date is withheld, record finding the official verification route separately and repeat the deadline task with a verified date before a sourced release. Retest any confusion about official bills, filing or alert registration. Keep results anonymous.
+
 ### West Hartford rollout · December 17, 2026
 
-The public preview now covers West Hartford only. This scope change supersedes the public five-town comparison above. Keep the original five-town concept in project history. The selector, shortcuts and comparison must mark Glastonbury, Farmington, Hartford and Simsbury “Coming soon.” Do not calculate or expose figures for them. A request for an unavailable town must explain its status without showing a mismatched receipt. Switching back restores the West Hartford estimate and the user's home value.
+The public preview now covers West Hartford only. Keep the original five-town concept in project history. The selector, shortcuts and comparison must mark Glastonbury, Farmington, Hartford and Simsbury “Coming soon.” Do not calculate or expose figures for them. A request for an unavailable town must explain its status without showing a mismatched receipt. Switching back restores the West Hartford estimate and the user's home value.
 
 Keep the West Hartford receipt illustrative until the following review gates pass. Show official sources separately from estimates, link the assessor and appeals board, and withhold unverified dates. Preserve the two-minute homeowner test and record outstanding evidence. The next release uses the FY 2026–27 adopted General Fund, its FY 2025–26 adopted baseline and a separate FY 2026–27 proposal. Never infer a bill from a subsequent revaluation using an earlier fiscal year's rate. Other towns need their own comparable, approved data before activation.
 
