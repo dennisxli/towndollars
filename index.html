@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://towndollars.com/api/acknowledgment https://towndollars.com/api/openings; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://towndollars.com/api/acknowledgment https://towndollars.com/api/openings https://towndollars.com/api/board; form-action 'none'; base-uri 'none'">
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlRvd25Eb2xsYXJzIiA+PHRpdGxlPlRvd25Eb2xsYXJzPC90aXRsZT48c3R5bGU+QG1lZGlhKHByZWZlcnMtY29sb3Itc2NoZW1lOmRhcmspey5he2ZpbGw6IzhCRTVCMX0uYntmaWxsOiMxMDJCMjB9fTwvc3R5bGU+PHBhdGggY2xhc3M9ImEiIGZpbGw9IiMwRDVBM0YiIGQ9Ik04IDAgMTYgNVY2SDBWNVpNMiA3SDE0VjE2TDEyIDE0LjUgMTAgMTYgOCAxNC41IDYgMTYgNCAxNC41IDIgMTZaIi8+PHBhdGggY2xhc3M9ImIiIGZpbGw9IiNGRkZERjUiIGQ9Ik00IDlIOVYxMEg0Wk00IDEySDhWMTNINFoiLz48Y2lyY2xlIGN4PSI4IiBjeT0iMy43IiByPSIxLjM1IiBjbGFzcz0iYiIgZmlsbD0iI0Y0Qjg0NiIvPjxwYXRoIGNsYXNzPSJiIiBmaWxsPSIjRjRCODQ2IiBkPSJNMTAgOUgxMlYxMEgxMFpNMTAgMTJIMTJWMTNIMTBaIi8+PC9zdmc+">
@@ -832,7 +832,24 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #receipt.editing #billCompare:not([open]){display:none}
 @media(max-width:53rem){.routes{grid-template-columns:1fr} .homeTitle br:first-child{display:none}.homeTitle{font-size:clamp(2.1rem,9vw,3.25rem)}}
 </style>
-</head>
+<style>
+#sectionLinks #taxRoute{color:var(--green);font-weight:700;display:inline-flex;gap:0;text-decoration:underline;text-underline-offset:.26rem}
+#sectionLinks.switch-only #taxRoute{display:none}
+@media(max-width:53rem){#sectionLinks #taxRoute span{display:none}#sectionLinks #taxRoute{text-transform:capitalize}}
+#whatIf,.sampleBox{border-radius:.85rem;padding:clamp(.85rem,2vw,1.45rem);background:var(--soft);color:var(--ink);min-width:0}
+#ticket #whatIf{background:#edf1df;color:#192f24;margin:.8rem 0}
+#whatIf summary,.sampleBox summary{padding:.8rem 0}
+#cases>div{padding:.65rem 0;border-top:1px solid var(--line);display:grid;gap:.18rem;font-size:1rem}
+#boardSignup,#previewHelp{align-items:start}
+#boardEmail,#exampleRate{display:block;width:100%;padding:.78rem;border:1px solid var(--muted);background:var(--panel);color:var(--ink);font:inherit;font-size:1rem;border-radius:.45rem;margin:.45rem 0}
+#exampleRate{max-width:10rem}
+.boardCheck{display:flex;gap:.7rem;align-items:flex-start;margin:.8rem 0}
+#boardConsent{flex:none;width:1.35rem;height:1.35rem;accent-color:var(--green);margin:.12rem 0}
+#removeBoard,#neutralRate{min-height:44px;text-decoration:underline}
+#removeBoard{margin:.35rem}
+#services #proposalPackage{outline:2px solid var(--green);outline-offset:1px}
+#boardStatus{font-weight:600}
+</style></head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
@@ -853,7 +870,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <div class="wrap nav">
     <a href="#main" class="brand" aria-label="TownDollars home"><svg class="td-logo" width="340" height="64" viewBox="0 0 340 64" aria-hidden="true"><use href="#td-logo"/></svg></a>
     <nav id="sectionLinks" aria-label="Page sections">
-      <a href="#receipt">My bill</a><a href="#budget">Spending</a><a href="#about">About</a>
+      <a href="#receipt">My bill</a><a href="#budget" id="taxRoute" aria-label="Where your tax dollars go"><span>Your&nbsp;</span>tax dollars</a><a href="#about">About</a>
     <button id="changeTown" aria-expanded="false" aria-controls="townPicker" aria-label="Change town"><span class="townLabel">Change town</span><span class="compactTown" aria-hidden="true">Town</span> <svg aria-hidden="true"><use href="#down"/></svg></button>
     </nav>
     <a class="primary" id="topAppeal" href="#deadlines">Free appeal guide <svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -886,10 +903,10 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <section id="receipt" aria-labelledby="headline" tabindex="-1">
       <div class="entry">
         <div class="eyebrow"><svg aria-hidden="true"><use href="#pin"/></svg>West Hartford, CT</div>
-        <h1 id="headline"><span class="homeTitle">My assessment <br>went up.<br><em>Will my taxes?</em></span><span id="editTitle">Edit your values</span></h1>
-        <p class="intro"><strong>Not necessarily.</strong> A higher assessment alone can’t tell you how much you’ll owe. Check what changed for your home and what you can do if it looks wrong.</p>
+        <h1 id="headline"><span class="homeTitle">Assessment up? <br><em>Will your tax bill rise?</em></span><span id="editTitle">Edit your values</span></h1>
+        <p class="intro"><strong>A higher assessment doesn’t always mean higher taxes.</strong> Look up your West Hartford home to compare values and see what could change your bill.</p>
         <div id="searchWrap">
-          <div class="searchHeading"><label for="address">Find your home</label>
+          <div class="searchHeading"><label for="address">Find your home for free</label>
             <button class="text-btn" id="manual" aria-controls="inputs" aria-expanded="false">Enter values manually</button>
           </div>
           <div class="searchbox">
@@ -1001,7 +1018,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <div class="difference"><span>Assessed change</span><strong id="assessedGap"></strong></div>
             <p class="small"><strong>This is a change in assessed value.</strong> Your next tax bill depends on the new rate, too. The current estimate uses the prior value.</p>
           </div>
-          <div class="lines" id="singleValues"><div><span>Market value</span><b id="rMarket"></b></div><div><span>Calculated assessment (70%)</span><b id="rAssessed"></b></div></div>
+          <div id="whatIf" hidden>
+<p class="eyebrow">Illustrative · How the rate matters</p>
+<strong id="scenarioSummary"></strong>
+<p class="small">A lower rate can offset a higher assessment. Compare examples against your current gross estimate. These are not forecasts.</p>
+<details><summary>Compare three mill rates</summary>
+<label for="exampleRate">Middle rate in mills</label>
+<input type="number" step="0.01" min="0.02" max="900" id="exampleRate" inputmode="decimal">
+<button type="button" id="neutralRate" class="text-btn">Reset to break-even rate</button>
+<p class="small">We start near the rate that keeps your annual estimate unchanged, rounded to 0.01 mill. Low and high use 10% less and more than the middle rate. These aren’t probability bounds.</p>
+<div id="cases" aria-live="polite"></div></details></div>
+<div class="lines" id="singleValues"><div><span>Market value</span><b id="rMarket"></b></div><div><span>Calculated assessment (70%)</span><b id="rAssessed"></b></div></div>
           <div class="appealPrompt">
             <div><strong>Does the value look off?</strong><span>We’ll help you check the facts.</span></div>
             <a href="#deadlines" class="primary" id="receiptAppeal">Check my next steps <svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -1036,9 +1063,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <section id="deadlines" class="section two" tabindex="-1" aria-labelledby="deadlineTitle">
       <div class="appeals">
         <p class="eyebrow">Free appeal guide</p>
-        <h2 id="deadlineTitle">We’re on your side.</h2>
+        <h2 id="deadlineTitle">Check your next step</h2>
         <p id="appealSummary">If your assessment seems off, start with the facts. We’ll help you check the town’s records and put your evidence in order.</p>
-        <p>You can prepare your own appeal for free and file directly with West Hartford’s Board of Assessment Appeals. The Board decides your case.</p>
+        <p><strong>Now</strong> · Compare your notice with your property card. Ask the assessor about errors and informal review availability.</p>
+<p id="boardDate" hidden><strong>File by February 22, 2027</strong><br>West Hartford’s Board of Assessment Appeals expects applications in February for the October 2026 Grand List. Verify the form and delivery instructions below before filing.</p>
+<p><strong>After filing</strong> · Save proof of submission and watch for hearing instructions. You can file yourself for free. Only the Board decides your appeal.</p>
+<p class="small">Source · West Hartford Board of Assessment Appeals, checked December 18, 2026.</p>
         <a class="primary" href="https://www.westhartfordct.gov/government-services/boards-commisions/board-of-assessment-appeals">Check filing dates and forms <svg aria-hidden="true"><use href="#out"/></svg></a>
         <a href="#services" class="help">Compare packages from $49.99 <svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
@@ -1049,7 +1079,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <li><h3>Find similar sales</h3><p>Look for three to five homes with a similar location, size and condition in the <a href="https://www.westhartfordct.gov/town-departments/assessment/revaluation">town’s sales reports</a>. For this revaluation, exclude sales after October 1, 2026.</p></li>
           <li><h3>Explain your requested change</h3><p>List each difference and support it with records, dated photos or relevant sales. A large increase alone doesn’t establish an error.</p></li>
         </ol>
-        <button class="preview" id="packetBtn" aria-expanded="false" aria-controls="checklist">My appeal checklist <svg aria-hidden="true"><use href="#down"/></svg></button>
+        <a href="#boardSignup">Save the checklist or request a reminder</a>
+        <button class="preview" id="packetBtn" aria-expanded="false" aria-controls="checklist">Free appeal checklist <svg aria-hidden="true"><use href="#down"/></svg></button>
         <div id="checklist" hidden>
           <label><input type="checkbox"> I checked my notice and property card.</label>
           <label><input type="checkbox"> I gathered sales and supporting documents.</label>
@@ -1058,6 +1089,37 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         </div>
       </div>
     </section>
+    <section class="section two" id="boardSignup" aria-labelledby="freeTitle">
+<div><p class="eyebrow">Free · No package needed</p>
+<h2 id="freeTitle">Keep your appeal checklist</h2>
+<p>Save the steps, evidence list and town links. You don’t need to give us your email.</p>
+<button type="button" class="primary" id="saveGuide">Download checklist (.txt)</button>
+<button type="button" class="preview" id="saveDate" hidden>Add a February 15 reminder (.ics)</button></div>
+<div><form id="boardForm" hidden method="post" autocomplete="off">
+<h3>Want a deadline reminder?</h3>
+<p>Request one email from our team. Delivery is manual and isn’t guaranteed. Keep your own calendar reminder, too.</p>
+<label for="boardEmail">Email address</label>
+<input type="email" id="boardEmail" required maxlength="254" autocomplete="email" placeholder="you@example.com">
+<label class="boardCheck"><input type="checkbox" id="boardConsent" required> <span>Email me once about the West Hartford filing deadline. No marketing or appointment emails.</span></label>
+<p class="small">We keep this request for up to 90 days, through filing day at most. To cancel, enter the same email and choose Remove.</p>
+<button class="primary" type="submit">Request reminder</button>
+<button class="text-btn" type="button" id="removeBoard">Remove reminder</button>
+</form><p id="boardStatus" role="status"></p></div></section>
+<section class="section two" id="previewHelp" aria-labelledby="previewTitle">
+<div><p class="eyebrow">Compare your options</p><h2 id="previewTitle">How much help do you need?</h2>
+<p><strong>Do it yourself · Free</strong><br>Check the town’s records, select sales and write your own explanation.</p>
+<p><strong>Automated packet</strong><br>A self-service tool can organize your answers. Check how it chose comparable homes and what it may have missed.</p>
+<p><strong>TownDollars · Planned human review</strong><br>A reviewer would explain which evidence supports your request, what weakens it and what is still missing. You retain control of filing.</p></div>
+<div class="sampleBox"><p class="eyebrow">Illustrative · Fictional home</p>
+<h3>Preview a written evaluation</h3>
+<p><strong>Finding</strong> · The card lists a two-car garage. The homeowner reports that one bay was converted to storage.</p>
+<details><summary>Read the sample review</summary>
+<p><strong>Check the record.</strong> Compare the town sketch with dated photographs, measurements and any permit records. Confirm when the change occurred.</p>
+<p><strong>Weigh the sales.</strong> A similar colonial with one usable bay is worth investigating. A larger renovated home nearby has an extra bath and more parking, so it is a weaker comparison.</p>
+<p><strong>What’s missing?</strong> The photos show current use, but cannot establish the layout on the valuation date. Ask the assessor how the garage was classified before requesting a change. The evidence does not yet support a specific dollar adjustment.</p>
+<p class="small">Illustration only. No appraisal, legal advice or guaranteed result.</p></details>
+<details><summary>How we check the numbers</summary><p>Our <a href="https://www.westhartfordct.gov/town-departments/assessment/revaluation">November 10, 2026 town records</a> are a snapshot. Use your latest notice to amend them. We calculate 70% of market value, then multiply by the mill rate divided by 1,000. The adopted budget and its source pages appear in <a href="#budget">Your tax dollars</a>.</p><a href="#about">Why I built TownDollars</a></details>
+</div></section>
     <!-- packages:start -->
 <section id="services" class="section" tabindex="-1" aria-labelledby="servicesTitle">
   <div class="eyebrow">West Hartford · Appeal support</div>
@@ -1075,7 +1137,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <strong class="plan-price">$49.99</strong>
       <ul>
         <li>You complete a short questionnaire about what looks wrong.</li>
-        <li>Our team compares your property card with your valuation notice.</li>
+        <li>Our team compares your property card, valuation notice and relevant nearby sales.</li>
         <li>You get a written review of what supports a change, what’s missing and what to ask the assessor.</li>
       </ul>
       <details>
@@ -1104,14 +1166,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <article id="proposalPackage" tabindex="-1" aria-labelledby="proposalName">
       <div class="plan-line">
         <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M21 4H6v28h22v-9M11 10h8m-8 5h5m-5 12h12M15 23l1-5L29 5l4 4-13 13zM26 8l4 4"/><path class="light" d="m27 7 2-2 4 4-2 2z"/></svg>
-        <span>Put it in writing</span>
+        <span>Featured · Written appeal</span>
       </div>
       <h3 id="proposalName">Simple appeal proposal</h3>
       <strong class="plan-price">$99.99</strong>
       <ul>
         <li>Everything in the evaluation.</li>
         <li>We draft the change you’re requesting, explain why and identify other evidence to gather.</li>
-        <li>You get a packet with the draft and an index of exhibits to review, sign and submit yourself.</li>
+        <li>You get a packet with the draft and an index of exhibits and hearing preparation notes. You review, sign and submit it yourself.</li>
       </ul>
       <details>
         <summary>What to gather<span class="sr-only"> for the proposal</span></summary>
@@ -1245,8 +1307,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <div><dt>Mar – May</dt><dd>Follow budget hearings and compare the proposal with the adopted budget.</dd></div>
           <div><dt>Jun – Jul</dt><dd>Check the adopted mill rate and your actual tax bill.</dd></div>
         </dl>
-        <p class="small">Sample only. No reminder will be scheduled.</p>
-        <button id="alertBtn" class="preview" aria-expanded="false" aria-controls="alertToast">Preview a deadline reminder <svg aria-hidden="true"><use href="#down"/></svg></button>
+        <p><a href="#boardSignup">Free checklist and reminder options</a></p>
+        <button id="alertBtn" class="preview" aria-expanded="false" aria-controls="alertToast">See a sample reminder <svg aria-hidden="true"><use href="#down"/></svg></button>
         <div id="alertToast" hidden><p><strong>Sample reminder</strong></p><p>“Considering an assessment appeal? Check the current filing instructions with the West Hartford board.”</p><p>This example does not create a reminder.</p></div>
       </div>
 </details>
@@ -1272,7 +1334,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <div class="eyebrow">About TownDollars</div>
     <h1>Where do our <em>tax dollars go?</em></h1>
     <p class="standfirst">A property tax bill tells you what you owe. It takes a lot more digging to understand how the town got there or what to do if something looks wrong.</p>
-    <p>We started TownDollars in West Hartford out of frustration with that gap. The answers were scattered across assessment notices, property cards, meeting records and hundreds of pages of budget tables. We wanted a resident to be able to sit down at the kitchen table and work through the numbers in a few minutes.</p>
+    <p>When my own West Hartford notice arrived, I kept coming back to one question. How do you compare two similar houses when one has a shared driveway and limited parking? I started TownDollars to make it easier for neighbors to check the same records I had to dig through. The answers were scattered across assessment notices, property cards, meeting records and hundreds of pages of budget tables. We wanted a resident to be able to sit down at the kitchen table and work through the numbers in a few minutes.</p>
     <h2>A receipt for your town</h2>
     <p>We show how a home’s market value becomes an assessment, how the mill rate turns that assessment into a bill, and how town budgets fund schools, public services and long-term projects. A town pools its revenue, so a breakdown can explain priorities without tracing individual payments.</p>
     <h2>A clearer way to question a value</h2>
@@ -1286,9 +1348,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <footer><div class="wrap">
   <a href="#main" class="footer-brand" aria-label="TownDollars home"><svg class="td-logo" width="340" height="64" viewBox="0 0 340 64" aria-hidden="true"><use href="#td-logo"/></svg></a>
   <div class="baseline"><strong>© 2026 TownDollars</strong><a href="#about">About</a><a href="#corrections">Suggest a correction</a><a href="#privacy">Privacy</a></div>
-  <p>Independent of the Town of West Hartford. This is not a financial audit, appraisal or legal advice.</p>
+  <p>TownDollars is software and an expert network. It is not a law firm or an appraiser and does not give legal or appraisal advice.</p><p>TownDollars is not affiliated with any town or the State of Connecticut. This is not a financial audit.</p>
   <details id="privacy"><summary>How your information is handled</summary><p>Searches, calculations and changes to values run in this tab. TownDollars does not save your search, send your address to a server or sell your information. Links to official sites open their own services. Anyone you share a tax receipt with can see the values it contains.</p>
-  <p>Opening notifications are optional. We store your name, email, phone number, package, consent and time privately for 90 days. We use the list only for appointment availability. We don’t sell it. The appeal questionnaire stays in this tab. If you check the separate disclosure box on TownDollars.com, we store an anonymous acknowledgment in private Vercel storage for 730 days, with deletion at the next UTC midnight. The receipt holds only the package and price, disclosure and version, checkbox action, time, random reference and checksum. It does not identify who checked the box. Our hosting provider processes ordinary network information to serve the site. Keep your downloaded copy if you need the reference later.</p></details>
+  <p>A separate Board reminder request stores only your email, consent, request ID and dates until cancellation, 90 days or the end of filing day, whichever comes first. We use it for one deadline email only. <a href="#boardSignup">Manage a reminder</a>.</p><p>Opening notifications are optional. We store your name, email, phone number, package, consent and time privately for 90 days. We use the list only for appointment availability. We don’t sell it. The appeal questionnaire stays in this tab. If you check the separate disclosure box on TownDollars.com, we store an anonymous acknowledgment in private Vercel storage for 730 days, with deletion at the next UTC midnight. The receipt holds only the package and price, disclosure and version, checkbox action, time, random reference and checksum. It does not identify who checked the box. Our hosting provider processes ordinary network information to serve the site. Keep your downloaded copy if you need the reference later.</p></details>
 </div></footer>
 <div id="printReceipt"></div>
 <div id="printCorrection"><h1><span class="sr-only">TownDollars </span><svg class="td-logo" width="340" height="64" viewBox="0 0 340 64" aria-hidden="true"><use href="#td-logo"/></svg>Correction note</h1><p id="printedNote"></p><p>This is a local draft. No report has been submitted.</p></div>
@@ -1723,7 +1785,7 @@ function setupSearch(rows, onPick, onEdit) {
   return {clear,close};
 }
 
-// Reviewed, dated market values. Never use the new value to forecast tax.
+// Reviewed, dated market values. New values only support explicit hypothetical scenarios.
 const CURRENT_RATE = 46.77;
 const REPORT = "https://resources.finalsite.net/images/v1794328178/westhartfordctgov/yg9aiv1djoxkkg826f1t/2026revaluationvalues.pdf";
 const rows = [];
@@ -1748,7 +1810,89 @@ function clearDraft(){
   expand(byId("packetBtn"),false);
   document.querySelectorAll("#checklist input,.plan-questions input").forEach(el=>el.checked=false);
 }
+let scenarioBase=null;
+function paintCases(reset=false){
+  if(!scenarioBase)return;
+  const {next,annual}=scenarioBase,input=byId("exampleRate"),host=byId("cases");
+  host.replaceChildren();
+  if(reset)input.value=(annual*1000/(next*.7)).toFixed(2);
+  const middle=input.valueAsNumber;
+  if(!Number.isFinite(middle)||!input.validity.valid){
+    put("scenarioSummary","Enter a middle rate of 0.02–900 mills with up to two decimals.");
+    byId("scenarioSummary").removeAttribute("data-trend");return;
+  }
+  ["Low","Middle","High"].forEach((name,i)=>{
+    const rate=Math.round(middle*100*(9+i)/10)/100;
+    const total=taxFor(next,rate).annual;
+    const delta=(Math.round(total*100)-Math.round(annual*100))/100;
+    const wording=delta?annualFmt(Math.abs(delta))+(delta>0?" more":" less")+" per year · "+annualFmt(Math.abs(delta)/12)+" per month":"No change";
+    const row=appendTo(host,"div","");
+    appendTo(row,"b",name+" · "+rate.toFixed(2)+" mills · "+annualFmt(total));
+    const diff=appendTo(row,"span",reset&&i===1?"About the same as today (rounded rate)":wording);
+    diff.dataset.trend=reset&&i===1?"flat":delta>0?"higher":delta<0?"lower":"flat";
+    if(i===1){
+      const perMill=taxFor(next,1).annual;
+      put("scenarioSummary",reset?"Break-even rate ≈ "+rate.toFixed(2)+" mills. Each extra mill adds "+annualFmt(perMill)+" a year or "+annualFmt(perMill/12)+" a month.":rate.toFixed(2)+" mills · "+annualFmt(total)+" annually. "+wording);
+      byId("scenarioSummary").dataset.trend=reset?"flat":diff.dataset.trend;
+    }
+  });
+}
+byId("exampleRate").oninput=()=>paintCases();
+byId("neutralRate").onclick=()=>paintCases(true);
+const boardClose=Date.parse("2027-02-23T00:00:00-05:00");
+function boardClock(){
+  const now=Date.now(),open=now<boardClose;
+  show("boardDate",open);show("boardForm",open);
+  for(const el of boardForm.querySelectorAll(".boardCheck,button[type=submit]"))el.hidden=now>=boardClose-86400000;
+  show("saveDate",now<Date.parse("2027-02-15T09:00:00-05:00"));
+  if(now>=boardClose-86400000)put("boardStatus","Reminder requests are closed. Check the Board’s current instructions directly.");
+}
+
+byId("saveGuide").onclick=()=>downloadText("West-Hartford-checklist.txt",[
+ "TownDollars | West Hartford | October 2026 Grand List",
+ "[ ] Confirm filing requirements and dates with the Board. "+document.querySelector(".appeals a.primary").href,
+ "[ ] Compare your latest notice with your property card, especially area, condition, bathrooms and garage.",
+ "[ ] Identify comparable sales. Record date, price, location, size, condition and reasons for including or excluding each.",
+ "https://www.westhartfordct.gov/town-departments/assessment/revaluation",
+ "[ ] Gather dated photos, floor plans and supporting records.",
+ "[ ] Explain the correction you request and number each supporting exhibit.",
+ "[ ] Review and submit the official form yourself. Keep a copy and delivery proof. Watch for hearing instructions.",
+ "Independent checklist only. This is not a filing, appraisal or legal advice."
+].join("\n"),"text/plain;charset=utf-8");
+byId("saveDate").onclick=()=>downloadText("West-Hartford-board.ics",[
+ "BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//TownDollars//West Hartford//EN","BEGIN:VEVENT",
+ "UID:weha-2026-followup@towndollars.com","DTSTAMP:20261218T170000Z","DTSTART:20270215T140000Z","DTEND:20270215T143000Z",
+ "SUMMARY:Check West Hartford appeal paperwork","DESCRIPTION:Verify the February 22 filing date and instructions.",
+ "URL:https://www.westhartfordct.gov/government-services/boards-commisions/"," board-of-assessment-appeals",
+ "BEGIN:VALARM","TRIGGER:PT0M","ACTION:DISPLAY","DESCRIPTION:Check filing requirements","END:VALARM","END:VEVENT","END:VCALENDAR",""
+].join("\r\n"),"text/calendar;charset=utf-8");
+const boardForm=byId("boardForm");
+boardClock();setInterval(boardClock,60000);
+async function requestBoard(consent){
+  const field=byId("boardEmail"),email=field.value.trim();
+  if(!field.reportValidity())return;
+  if(!/^[^@\s]+@[^@\s]+\.[a-z]{2,63}$/i.test(email)||email.includes("..")||email.includes(".@")||email.startsWith(".")||email.split("@")[0].length>64){
+    put("boardStatus","Enter a complete email address, such as name@example.com.");field.focus();return;
+  }
+  if(consent&&(Date.now()>=boardClose-86400000||!byId("boardConsent").checked))return;
+  if(boardForm.getAttribute("aria-busy")==="true")return;
+  boardForm.setAttribute("aria-busy","true");
+  for(const el of boardForm.elements)el.disabled=true;
+  put("boardStatus","Saving…");
+  try{
+    const res=await fetch("/api/board",{method:"POST",credentials:"omit",mode:"same-origin",redirect:"error",referrerPolicy:"strict-origin",headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({email,consent,version:"board-1"}),signal:AbortSignal.timeout(12000)});
+    if(!res.ok||!(await res.json()).accepted)throw Error();
+    boardForm.reset();
+    put("boardStatus",consent?"Request saved. Keep your own reminder too. No filing or booking was made.":"Any reminder for this email has been removed.");
+  }catch{put("boardStatus","We couldn’t confirm your request. Try again or check the Board’s instructions directly.")}
+  finally{for(const el of boardForm.elements)el.disabled=false;boardForm.removeAttribute("aria-busy")}
+}
+boardForm.onsubmit=e=>{e.preventDefault();requestBoard(true)};
+byId("removeBoard").onclick=()=>requestBoard(false);
+
 function blank(){
+  scenarioBase=null;show("whatIf",false);byId("cases").replaceChildren();put("scenarioSummary","");
   if(billForShare!==null)setBudgetBill(null);
   receiptText="";
   show("estimateChange",false);put("estimateChange","");
@@ -1846,6 +1990,7 @@ function render(force=false){
     lines.push("2025 Grand List · "+rate.toFixed(2)+" mills","Estimated annual tax "+annualFmt(annual)+" before relief",annualFmt(annual/12)+" / month · "+annualFmt(annual/365)+" / day on average.");
   }else put("equation","The estimated assessment is 70% of the market value. Enter the real estate mill rate from the current bill to estimate annual tax.");
   if(next){
+    if(rate){scenarioBase={next,annual};show("whatIf",true);paintCases(true)}
     const change=next-old, percentage=" ("+(change>0?"+":"")+(change/old*100).toFixed(1)+"%)";
     const diff=signed(change)+percentage;
     const newA=next*7/10, delta=signed(change*7/10)+percentage;

@@ -46,3 +46,6 @@ Keep the package link in the free guide. Align prices on desktop. Provide quick 
 ## Color and meaning
 
 Use dark red with a plus sign and a label for an assessed increase. Mark a higher estimate only relative to the original same-year receipt on a selected parcel. Show the comparison and clear it on restore. The adopted rate is never applied to the proposed market value. Use amber for increases in market value or adopted spending. Neither establishes a higher bill by itself. Keep standalone dollar amounts neutral, lower assessments green and prices independent of these signals. Test dark mode, enlarged text and high contrast.
+
+## Release 1.11, December 18
+The Tax dollars header link targets #budget at all widths. Keep the current bill and hypothetical rates distinct. Start the middle example at annual current gross estimate × 1,000 / proposed calculated assessment. Round rates to hundredths. Show annual and monthly changes, with positive changes in red and a text cue. Do not apply a scenario to budget allocations. Provide ungated downloads and an independent opt-in. Never send parcel values with a request. The Board source controls filing dates.

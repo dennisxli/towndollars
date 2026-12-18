@@ -112,3 +112,6 @@ Vercel manages [towndollars.com](https://towndollars.com/) and its DNS. The `www
 - Keep credentials and payment details out of chat, source control and issue reports.
 
 The embedded fonts are subsets of [Newsreader](https://github.com/google/fonts/tree/main/ofl/newsreader), [Public Sans](https://github.com/google/fonts/tree/main/ofl/publicsans) and [IBM Plex Mono](https://github.com/google/fonts/tree/main/ofl/ibmplexmono) (renamed Receipt Mono). Copyright notices and the SIL Open Font License are in the HTML.
+
+## Board reminder operations
+The free guide and calendar file work locally. Production uses /api/board and the existing private intake configuration with migration 202612180004. The Board list is separate from appointment leads. No mail is sent automatically. Before manual fulfillment, recheck the official Board page, confirm owner authorization and use only unexpired, still opted-in requests. Remove fulfilled records to avoid a repeat send. Cancellation removes a pending request. New requests stop at the start of February 22, 2027 Eastern. Remaining records expire at the end of that day or 90 days after signup, whichever is earlier, with the hourly cleanup job. Review the date and downloads for each cycle.
