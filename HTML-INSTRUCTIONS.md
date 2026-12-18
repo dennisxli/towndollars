@@ -52,3 +52,6 @@ The Tax dollars header link targets #budget at all widths. Keep the current bill
 
 ## Release 1.12
 Use “Show yearly figures” in the General Fund breakdown. Open a category to see its own dated schedule, followed by its children. Yearly figures are whole-town dollars in either mode. Keep town appropriations separate from district comparison budgets, label actuals, and preserve missing values. Verify history with python3 tools/history.py town.pdf schools.pdf using the pinned PDF editions. Only use --write when rebuilding a reviewed ledger. Then synchronize with node tools/budget-build.cjs and run npm test.
+
+### Year selection and partnerships
+Use a dedicated Town partnerships page on the same website, linked from the header, About and footer. Explain the proposed collaboration, public trust, staff workload and resident participation without implying endorsement or sharing leads. In yearly view, let residents choose any nonempty subset of the four fiscal years, defaulting to the two latest. FY 2023–24 covers schools only. Show only selected years and compare changes only between two selected budgets. Return to the current receipt for My share. Keep the complete export labeled separately.

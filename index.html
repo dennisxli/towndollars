@@ -870,6 +870,31 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 #municipalities h2{margin-top:0}
 #municipalities a{font-weight:700}
 #servicesTitle,#deadlineTitle{overflow-wrap:anywhere;text-wrap:balance}
+</style><style>
+#municipalities{max-width:48rem;margin:1.5rem auto 3rem;background:transparent;padding:1rem 0}
+#municipalities h1{font-size:clamp(2.45rem,5.4vw,4.6rem);max-width:16ch}
+#municipalities h2{font-size:clamp(1.65rem,3vw,2.25rem);margin:2rem 0 .65rem}
+#municipalities p{line-height:1.6;font-size:1.1rem}
+#municipalities .standfirst{font-size:1.23rem;color:var(--muted)}
+#municipalities .primary{color:var(--on-green)}
+#partnerLink{gap:0}
+@media(max-width:30rem){#sectionLinks .compactTown{display:inline}#sectionLinks .townLabel{display:none}#sectionLinks #changeTown svg{display:inline-block;width:1em;margin-left:.1rem}}
+#municipalities .standfirst{margin:1rem 0 1.4rem}
+#municipalities h1{max-width:18ch}
+#partnerLink span{margin-right:.25em}
+@media(max-width:72rem){#partnerLink span{display:none}}
+@media(min-width:53.01rem) and (max-width:66rem){#sectionLinks{gap:.75rem}#sectionLinks a{margin:0}#sectionLinks .townLabel{display:none}#sectionLinks .compactTown{display:inline}}
+@media(max-width:24rem){#sectionLinks a,#sectionLinks #changeTown{font-size:.8rem}#sectionLinks{gap:.2rem}}
+#yearPick{border:0;margin:.8rem 0;padding:0;min-width:0}
+#yearPick legend{font-weight:700;padding:0;margin-bottom:.6rem}
+#yearPick>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,8rem),1fr));gap:.5rem}
+#yearPick label{cursor:pointer;border:1px solid var(--line);padding:.65rem .4rem;border-radius:.6rem;display:grid;grid-template-columns:auto 1fr;gap:.2rem .4rem;align-items:center;font-weight:700}
+#yearPick label:has(:checked){border-color:var(--green);background:var(--soft)}
+#yearPick input{accent-color:var(--green);margin:0;width:1.1rem;height:1.1rem}
+#yearPick small{grid-column:2;color:var(--muted);font-weight:400}
+#yearPick button{min-height:44px;margin-right:1rem;text-decoration:underline}
+#budget.withYears :is(.fund-head>div:first-child,#basisNote,#stackBar,.fund-note,.fund-amount,.currentOnly,#fundHistory,#fundMethod,#exploreGuide),#budget.withYears> :is(.lede,.eyebrow),#budget.withYears #catList summary small,#budget.withYears.onlySchool :is(#municipal,#capital,#totalYears>a){display:none}
+#budget.withYears .fund-head{justify-content:flex-end}
 </style></head>
 <body>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -891,7 +916,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <div class="wrap nav">
     <a href="#main" class="brand" aria-label="TownDollars home"><svg class="td-logo" width="340" height="64" viewBox="0 0 340 64" aria-hidden="true"><use href="#td-logo"/></svg></a>
     <nav id="sectionLinks" aria-label="Page sections">
-      <a href="#receipt">My bill</a><a href="#budget" id="taxRoute" aria-label="Where your tax dollars go"><span>Your&nbsp;</span>tax dollars</a><a href="#about">About</a>
+      <a href="#receipt">My bill</a><a href="#budget" id="taxRoute" aria-label="Where your tax dollars go"><span>Your&nbsp;</span>tax dollars</a><a id="partnerLink" href="#municipalities"><span>Town </span>Partnerships</a><a href="#about">About</a>
     <button id="changeTown" aria-expanded="false" aria-controls="townPicker" aria-label="Change town"><span class="townLabel">Change town</span><span class="compactTown" aria-hidden="true">Town</span> <svg aria-hidden="true"><use href="#down"/></svg></button>
     </nav>
     <a class="primary" id="topAppeal" href="#deadlines">Free appeal guide <svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -1283,8 +1308,17 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           </div>
         </div>
         <p id="basisNote"></p>
-        <button type="button" id="yearsBtn" aria-pressed="false" aria-controls="totalYears catList">Show yearly figures</button>
-        <div id="totalYears" hidden><p class="small">Fiscal years · Whole-town dollars in both views. Actuals are recorded spending. Budgets are plans. Open any row for more history. “Not shown” means unavailable, not zero.</p></div>
+        <button type="button" id="yearsBtn" aria-expanded="false" aria-pressed="false" aria-controls="totalYears catList">Show yearly figures</button>
+        <div id="totalYears" hidden>
+          <fieldset id="yearPick"><legend>Choose fiscal years</legend>
+          <div><label><input type="checkbox" value="0">2023–24 <small>School actuals only</small></label>
+          <label><input type="checkbox" value="1">2024–25 <small>Actual</small></label>
+          <label><input type="checkbox" value="2" checked>2025–26 <small>Budget</small></label>
+          <label><input type="checkbox" value="3" checked>2026–27 <small>Budget</small></label></div>
+          <button type="button" class="text-btn" id="recentYears">Latest two</button>
+          <button type="button" class="text-btn" id="allYears">All years</button>
+          <p role="status" id="yearStatus" class="small"></p></fieldset>
+          <p class="small">Whole-town dollars. Actuals show recorded spending. Budgets show plans. “Not shown” means the report has no figure for that year.</p></div>
         <div id="stackBar" aria-hidden="true"></div>
         <p class="small" id="exploreGuide">Open a row to explore expenses. Select “Show yearly figures” for up to four fiscal years.</p>
         <div id="catList" aria-describedby="exploreGuide"></div>
@@ -1308,7 +1342,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       </details>
       <div class="fund-proof">
         <span class="small">Sources checked December 18, 2026 · <a href="https://resources.finalsite.net/images/v1783610653/westhartfordctgov/lahwkjkujprrnqq3wnf0/AdoptedBudgetFY27.pdf#page=45" target="_blank" rel="noopener">Town budget</a> · <a href="https://drive.google.com/file/d/1Q4zSm4gCqY_jOVwf7h5r6b1FWYa9z0DP/view?usp=sharing#page=5" target="_blank" rel="noopener">School budget</a></span>
-        <button id="ledgerDownload">Download budget data (CSV)</button>
+        <button id="ledgerDownload">Download all years (CSV)</button>
       </div>
     </section>
     <section id="infoSection" class="section about" aria-labelledby="more">
@@ -1364,17 +1398,30 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
     <p>We show how a home’s market value becomes an assessment, how the mill rate turns that assessment into a bill, and how town budgets fund schools, public services and long-term projects. A town pools its revenue, so a breakdown can explain priorities without tracing individual payments.</p>
     <h2>A clearer way to question a value</h2>
     <p>We help residents compare notices, spot details worth checking, find comparable sales and organize evidence. You choose whether to appeal. The town sets the rules and decides the outcome.</p>
-    <section id="municipalities" tabindex="-1" aria-labelledby="municipalTitle">
-      <h2 id="municipalTitle">For municipalities</h2>
-      <p>Why did my assessment rise? What does that mean for my bill? Where does the money go?</p>
-      <p>We’re interested in working with municipal staff to identify questions residents ask most often, check our explanations against public records and make official forms easier to find.</p>
-      <p>TownDollars is independent. Residents can explore the budget and reach the town’s filing instructions without signing up or buying anything.</p>
-      <a href="#budget">Explore West Hartford’s budget</a>
-    </section>
+    <p><a href="#municipalities">How we could work with towns</a></p>
     <h2>Our commitments</h2>
     <p>Basic tax explanations and the appeal checklist are free. Searches stay in your browser. We don’t sell resident data, and the site does not submit an appeal for you.</p>
     <p>TownDollars is independent of the town. We provide educational tools. This is not a financial audit, appraisal or legal advice.</p>
     <a class="primary" href="#receipt">Check my assessment <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+  </article>
+  <article id="municipalities" tabindex="-1" hidden aria-labelledby="municipalTitle">
+    <div class="eyebrow">Town partnerships · A proposal</div>
+    <h1 id="municipalTitle">Trust starts with <em>a clear answer.</em></h1>
+    <p class="standfirst">A resident opens a revaluation notice and wonders, “Can I still afford to live here?” The first step toward an answer is knowing how the town arrived at the number and what still has to be decided. Both need a clear way to talk about what changed and what’s still undecided.</p>
+    <a class="primary" href="#budget">Explore West Hartford’s budget</a>
+    <h2>Give neighbors a common starting point</h2>
+    <p>Residents can disagree about what the town should spend and still work from the same facts. A parent asking about school spending can follow a number from the town budget to a salary line, compare years and open the source before a public meeting.</p>
+    <h2>Leave more time for individual questions</h2>
+    <p>Clear answers to routine questions could give staff more time for the ones that need a conversation. A homeowner who understands the difference between an assessment and a bill can take a property record error to the assessor and a payment question to the tax office.</p>
+    <h2>What a first pilot could look like</h2>
+    <ol class="process">
+      <li><h3>Listen to staff</h3><p>Choose three questions residents ask most often. Start with public records and examples that contain no personal information.</p></li>
+      <li><h3>Test with residents</h3><p>Ask neighbors to explain a change, find its source and identify the right office. Watch where the explanation falls short.</p></li>
+      <li><h3>Share what worked</h3><p>Compare how often residents find the right answer and how many questions need a second call. Publish corrections where the numbers appear.</p></li>
+    </ol>
+    <h2>Where we stand</h2>
+    <p>TownDollars is independent. We’re interested in a pilot with West Hartford. We have no agreement with the town. We offer free public tools and separately list optional paid assistance. No purchase or signup is needed to see the records or reach official appeal instructions. We won’t share resident leads with a town.</p>
+    <a href="#about">Meet TownDollars</a>
   </article>
 </main>
 <footer><div class="wrap">
@@ -1459,8 +1506,13 @@ function yearStrip(parent,row,source,series=historyFor(row,source)){
   const titles=source?["2023–24 actual","2024–25 actual","2025–26 budget","2026–27 budget"]:["2024–25 actual","2025–26 adopted","2026–27 adopted"];
   box.setAttribute("role","group");
   box.setAttribute("aria-label",row.label+" · "+(source?"WHPS":"Town")+" fiscal years, whole-town dollars");
-  const max=Math.max(...series);
+  const offset=4-series.length;
+  const max=Math.max(1,...series.filter((_,i)=>picked.has(i+offset)));
+  if(!source&&picked.size===1&&picked.has(0)){
+    appendTo(box,"span","Only school records are available for this year.");return;
+  }
   series.forEach((v,i)=>{
+    if(!picked.has(i+offset))return;
     const cell=appendTo(box,"div");
     appendTo(cell,"span",titles[i]);
     appendTo(cell,"b",v==null?"Not shown":fmt(v));
@@ -1470,22 +1522,46 @@ function yearStrip(parent,row,source,series=historyFor(row,source)){
     if(i<series.length-2)bar.className="past";
   });
   const prior=series.at(-2),last=series.at(-1);
-  if(prior>0){
+  if(prior>0&&picked.has(2)&&picked.has(3)){
     const delta=last-prior;
     const line=appendTo(box,"small");
     line.append(source?"WHPS budget change · ":"Adopted change · ");
     appendTo(line,"b",signed(delta)+" ("+(delta>0?"+":"")+(100*delta/prior).toFixed(1)+"%)",delta>0?"increase":"");
   }
 }
+const choices=Array.from(byId("yearPick").querySelectorAll("input"));
+let picked=new Set([2,3]);
+function refreshYears(){
+  picked=new Set(choices.filter(x=>x.checked).map(x=>+x.value));
+  for(const x of choices)x.disabled=x.checked&&picked.size===1;
+  const schoolOnly=picked.size===1&&picked.has(0);
+  put("yearStatus",schoolOnly?"Showing school actuals only. Select another year to compare.":picked.size+" of 4 years selected. Keep at least one checked.");
+  byId("budget").classList.toggle("onlySchool",schoolOnly);
+  if(schoolOnly)byId("schools").open=true;
+  byId("schools").querySelector(".yearNote p:last-child").hidden=!picked.has(0)&&!picked.has(1);
+  const panel=byId("totalYears");
+  byId("budget").querySelectorAll(".yearStrip").forEach(el=>el.remove());
+  if(!schoolOnly)yearStrip(panel,fund,0);
+  for(const paint of deferredHistory)paint();
+  for(const [id,n] of [["districtActual",1],["districtBudget",2]])show(id,picked.has(n));
+}
+function selectYears(start){
+  choices.forEach((el,i)=>el.checked=i>=start);
+  refreshYears();
+}
+byId("recentYears").onclick=()=>selectYears(2);
+byId("allYears").onclick=()=>selectYears(0);
+byId("yearPick").onchange=refreshYears;
 function switchYears(){
   const button=byId("yearsBtn"),enabled=button.getAttribute("aria-pressed")!=="true";
-  if(enabled&&!byId("totalYears").querySelector(".yearStrip")){
-    yearStrip(byId("totalYears"),fund,0);
-    byId("totalYears").append(sourceAnchor(0,45));
-    for(const paint of deferredHistory)paint();
+  if(enabled){
+    byId("segTown").click();
+    refreshYears();
+    if(!byId("totalYears").querySelector("a"))byId("totalYears").append(sourceAnchor(0,45));
   }
   button.setAttribute("aria-pressed",String(enabled));
-  button.textContent=enabled?"Hide yearly figures":"Show yearly figures";
+  button.setAttribute("aria-expanded",String(enabled));
+  button.textContent=enabled?"Back to current budget":"Show yearly figures";
   byId("budget").classList.toggle("withYears",enabled);
   show("totalYears",enabled);
 }
@@ -1511,7 +1587,7 @@ function mountBudget(){
     const share=percentage(row.amount,parent.amount)+" of "+(top?"the budget":parent.label);
     if(!branch){
       const detail=appendTo(name,"small");
-      detail.append((row.code?"Account "+row.code+" · ":"")+share+" · ",sourceAnchor(source,row.page));
+      detail.append((row.code?"Account "+row.code+" · ":""));appendTo(detail,"span",share+" · ","currentOnly");detail.append(sourceAnchor(source,row.page));
       deferredHistory.push(()=>yearStrip(node,row,source));
       if(row.code)node.dataset.search=(row.code+" "+row.label+" "+(row.original||"")+(row.code==="5112"?" teachers teaching":"")+(row.label==="Pupil Transportation"?" buses school bus":"")).toLowerCase();
       return;
@@ -1530,18 +1606,18 @@ function mountBudget(){
       trace.append("). ");
     }
     else trace.append("FY 2026–27 adopted "+fmt(row.amount)+". ");
-    trace.append(sourceAnchor(source,row.page));
+    const context=document.createElement("span");context.className="currentOnly";context.append(...trace.childNodes);trace.append(context,sourceAnchor(source,row.page));
     const years=appendTo(inside,"div");
-    deferredHistory.push(()=>yearStrip(years,row,source));
+    deferredHistory.push(()=>{if(!(top&&picked.size===1&&picked.has(0)))yearStrip(years,row,source)});
     if(node.id==="schools"){
       const explainer=appendTo(inside,"div",null,"yearNote");
       appendTo(explainer,"strong","District comparison · WHPS General Fund");
       const body=appendTo(explainer,"p","The town adopted $213,351,800 for 2025–26. The district’s $214,051,800 comparison matches the town’s revised estimate, including $700,000 carried forward. ");
-      body.append(sourceAnchor(0,33)," · ",sourceAnchor(0,45));
+      body.id="districtBudget";body.append(sourceAnchor(0,33)," · ",sourceAnchor(0,45));
       const districtYears=appendTo(explainer,"div");
       deferredHistory.push(()=>yearStrip(districtYears,row,1,ledger.history.district));
-      const note=appendTo(explainer,"p","For 2024–25, WHPS reports $200,062,772 spent, $6,800 above the town’s $200,055,972. The reports do not explain the difference. Both agree on the current budget. ");
-      note.append(sourceAnchor(1,7));
+      const note=appendTo(explainer,"p","For 2024–25, WHPS reports $200,062,772 spent, $6,800 above the town’s $200,055,972. The reports do not explain the difference. ");
+      note.id="districtActual";note.append(sourceAnchor(1,7));
       appendTo(explainer,"p","Below, WHPS figures cover accounts funded this year. Historical totals include former accounts 5511 and 5580. Some published subtotals differ by $1 from the sum of printed amounts.");
       const intro=appendTo(inside,"p","These are General Fund expenses across the district. Open a category or look up a school account.");
       const staffing=document.createElement("a");
@@ -2178,10 +2254,10 @@ byId("printBtn").onclick=()=>{if(receiptText){document.body.classList.remove("pr
 byId("copyBtn").onclick=()=>{if(receiptText)copyText(receiptText,byId("actionToast"),"Summary copied without your address or parcel ID.")};
 function showPage(){
   const about=["#about","#municipalities"].includes(location.hash), west=activeTown==="west-hartford";
-  show("about",about);show("townContent",!about&&west);show("unavailable",!about&&!west);
+  show("municipalities",location.hash==="#municipalities");show("about",location.hash==="#about");show("townContent",!about&&west);show("unavailable",!about&&!west);
   byId("sectionLinks").classList.toggle("switch-only",!about&&!west);
   show("topAppeal",about||west);
-  document.title=about?"About TownDollars":"TownDollars | West Hartford property tax and assessments";
+  document.title=location.hash==="#municipalities"?"Town partnerships | TownDollars":about?"About TownDollars":"TownDollars | West Hartford property tax and assessments";
   expand(picker,false);search.close();
   if(about){
     if(!west){activeTown="west-hartford";byId("townSelect").value=activeTown;document.querySelectorAll("[data-town]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.town===activeTown)))}
@@ -2406,6 +2482,7 @@ byId("ackDownload").onclick=()=>{
 mountBudget();
 for(const [id,mode] of [["segMine","mine"],["segTown","town"]]){
   byId(id).onclick=()=>{
+    if(mode==="mine"&&byId("budget").classList.contains("withYears"))switchYears();
     viewMode=mode;
     document.querySelectorAll(".seg button").forEach(b=>b.setAttribute("aria-pressed",String(b.id===id)));
     renderBudget();
