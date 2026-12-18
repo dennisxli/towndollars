@@ -1,6 +1,24 @@
 # TownDollars product requirements
 
-West Hartford first · Build handoff of December 17, 2026
+## Current requirements · Release 1.12 · December 18, 2026
+
+This summary governs conflicting historical instructions below. Release 1.11 remains the baseline. The older concept, deposit, optional-phone and terms-only descriptions are historical. Release 2 and 3 gates apply before expansion. No municipal partnership, endorsement or town-branded version is authorized.
+
+### Resident journey
+- West Hartford first. Keep other towns marked coming soon. From the header, reach My bill, Your tax dollars, About, town selection or the free appeal guide. Support phones, keyboards, zoom, print, dark mode and plain-language corrections.
+- Search the local November 10, 2026 snapshot, show source page, change values locally or restore. Calculate assessment as 70% of market value and annual gross tax as assessment divided by 1,000 times mill rate. Use 46.77 mills for FY 2026–27 on prior values. Compare actual bills separately. Show editable break-even examples, annual and monthly differences, never predict the new rate.
+- Show the owner-approved February 22, 2027 Board filing date with official instructions and expiry. Keep the checklist, calendar file, sample evaluation and service comparison free. Only the town decides appeals. Retain independence, no legal or appraisal advice, no guarantee and “not a financial audit” disclosures.
+
+### Financial history
+- Owner approved the two source series on December 18. Show dated General Fund history in the budget panel and drill-down. Use FY 2024–25 actual and FY 2025–26 and 2026–27 adopted town figures where published. Distinguish the FY 2025–26 town estimate. WHPS schedules use FY 2023–24 and 2024–25 actuals and FY 2025–26 and 2026–27 budgets. Show history through school accounts and preserve missing cells. Never substitute an estimate for an appropriation.
+- Display the two education series and their differences. Cite the source PDF page, verify both document hashes and compare every published historical cell to source. Preserve 598 funded lines, 68 current school accounts and the current adopted totals. Keep history in whole-town dollars even in My share, with an explicit label. Household allocations remain illustrative. Include separate columns in CSV.
+
+### Services and privacy
+- Planned evaluation $49.99, written proposal $99.99, in-depth review with 30 minutes $299. No checkout, deposit, filing or appointment booking. Separate optional anonymous receipt, one-time opening notification and deadline reminder. Require name, US phone, email and explicit email consent only for package openings. No permission for calls, texts or promotions. Exclude test cases from outreach.
+- Store opening requests privately for 90 days. Notion uses opaque IDs for real leads. Board reminders use only email, request ID, timestamps and versioned consent. Allow cancellation, close enrollment at the start of filing day Eastern, expire by day end or 90 days, whichever comes first. Manual fulfillment only. No CRM sync of Board reminders. No resident profiling, search retention, data sale, accounts, analytics or live AI.
+- Verify mobile and desktop flows, local edits, both modes, tax math at two values, school search and reconciliation, privacy, dates and disclosures before publishing. Require human approval for material facts and deadlines. Data errors need dated, traceable corrections.
+
+## Release history and detailed requirements
 
 A resident should be able to explain a town budget like a receipt. Public PDFs scatter the evidence across fiscal years, funds and versions. A household needs a dollar amount, a reason for the change and a chance to act while the decision is open.
 

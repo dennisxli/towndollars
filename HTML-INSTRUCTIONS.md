@@ -49,3 +49,6 @@ Use dark red with a plus sign and a label for an assessed increase. Mark a highe
 
 ## Release 1.11, December 18
 The Tax dollars header link targets #budget at all widths. Keep the current bill and hypothetical rates distinct. Start the middle example at annual current gross estimate × 1,000 / proposed calculated assessment. Round rates to hundredths. Show annual and monthly changes, with positive changes in red and a text cue. Do not apply a scenario to budget allocations. Provide ungated downloads and an independent opt-in. Never send parcel values with a request. The Board source controls filing dates.
+
+## Release 1.12
+Use “Show yearly figures” in the General Fund breakdown. Open a category to see its own dated schedule, followed by its children. Yearly figures are whole-town dollars in either mode. Keep town appropriations separate from district comparison budgets, label actuals, and preserve missing values. Verify history with python3 tools/history.py town.pdf schools.pdf using the pinned PDF editions. Only use --write when rebuilding a reviewed ledger. Then synchronize with node tools/budget-build.cjs and run npm test.

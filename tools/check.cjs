@@ -116,3 +116,20 @@ const validator=fs.readFileSync(require('node:path').join(__dirname,'../lib/open
 assert(html.includes(validator));
 assert(html.includes('id="leadPhone" required'));
 assert(html.includes("Email me once if an appointment opens for this package within 90 days. I’m not agreeing to calls, texts or other marketing. No purchase is required."));
+
+const history=ledger.history;
+assert.deepEqual(history.district,[190158676,200062772,214051800,226156566]);
+assert.deepEqual(history['5']['5112'],[72945106,74855930,77784910]);
+assert.equal(history['5']['5151'][1],null);
+assert.equal(history.town.length,580);
+const recorded=new Set(history.town.map(row=>JSON.stringify(row.slice(0,3))));
+assert.equal(recorded.size,580);
+function checkSeries(row,source=0){
+  source=row.source??source;
+  if(source===1)assert.equal(history[row.page][row.code||row.label].length,3);
+  else if(row.actual==null)assert(recorded.delete(JSON.stringify([row.page,row.label,row.amount])));
+  (row.children||[]).forEach(r=>checkSeries(r,source));
+}
+checkSeries(root);
+assert(!recorded.size);
+console.log('PASS · historical schedules, no duplicate town keys or implicit zeros');
