@@ -513,7 +513,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
             <button id="segMine" aria-pressed="true">My share</button>
             <button id="segTown" aria-pressed="false">Town budget</button>
           </div>
-          <div id="stackTotal"></div><span class="sr-only" role="status" id="viewStatus"></span>
+          <div id="stackTotal"></div>
         </div>
         <div id="stackBar" aria-hidden="true"></div>
         <div class="cat headings" aria-hidden="true"><span>Services</span><span>Budget share</span><span>Annual change</span><span id="amountHeading">My share / year</span></div>
@@ -723,6 +723,7 @@ function renderReceipt(announce = true) {
   renderComparison(annual);
   renderPrint(assessed,annual);
   clearTimeout(announceTimer);
+  byId("receiptStatus").textContent = "";
   if (announce) announceTimer = setTimeout(() => {
     byId("receiptStatus").textContent = valid ?
       "Illustrative estimate for " + fmt(market) + ". Assessed value " + fmt(assessed) + ". Annual tax " + fmt(annual) + "." :
@@ -783,7 +784,10 @@ for (const [id,mode] of [["segMine","mine"],["segTown","town"]]) {
     viewMode = mode;
     document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed",String(b.id === id)));
     renderBudget(taxFor(market,town.mill).annual);
-    byId("viewStatus").textContent = byId("stackTotal").textContent;
+    clearTimeout(announceTimer);
+    byId("receiptStatus").textContent = mode === "town" ?
+      "Showing total town spending for each service." :
+      (valid ? "Showing your estimated annual share of each service." : "Fix the home value to see your share.");
   });
 }
 
