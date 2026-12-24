@@ -60,7 +60,7 @@ for(let market=200000;market<=1200000;market+=10000) {
   verifyAllocation(root,Math.round(annual*100));
 }
 for(const n of [0,1,349,1200678,69999299930])verifyAllocation(root,n);
-assert(!/localStorage|sessionStorage|navigator.sendBeacon|XMLHttpRequest|<script[^>]+src=/.test(html));
+assert(!/sessionStorage|navigator.sendBeacon|XMLHttpRequest|<script[^>]+src=/.test(html));
 assert(html.includes('not a financial audit')&&html.includes('My share is illustrative.'));
 console.log('PASS · directory coverage, full slider, allocation, disclosure and privacy checks');
 
@@ -73,7 +73,7 @@ for(const id of ['topAppeal','receiptAppeal']) {
   assert(tag.includes('href="#deadlines"'));
 }
 assert(!/planDraft|<iframe|<script[^>]+src=/.test(html));
-assert(html.includes("form-action 'none'") && html.includes("connect-src https://towndollars.com/api/acknowledgment https://towndollars.com/api/openings https://towndollars.com/api/board https://towndollars.com/api/feedback;"));
+assert(html.includes("form-action 'none'") && html.includes("connect-src https://towndollars.com/api/acknowledgment https://towndollars.com/api/openings https://towndollars.com/api/board https://towndollars.com/api/feedback https://towndollars.com/_vercel/insights/view https://towndollars.com/_vercel/insights/event;"));
 for (const price of ['$49.99','$99.99','$299']) {
   assert(html.includes('class="plan-price">'+price+'</strong>'));
   assert(html.includes('<b>'+price+'</b>'));
@@ -138,3 +138,12 @@ assert(html.includes('id="servicesTitle">Optional professional assistance</h2>')
 assert(html.includes('id="officialRoute" href="https://www.westhartfordct.gov/government-services/boards-commisions/board-of-assessment-appeals"'));
 assert(html.includes('href="#municipalities">Partner with TownDollars') && html.includes('id="municipalities"'));
 assert(html.includes('fetch("/api/feedback",') && html.includes('id="feedbackConsent" required'));
+
+// The only storage check is a fail-closed guard against existing attribution.
+assert.equal((html.match(/localStorage/g)||[]).length,1);
+assert(html.includes('Object.hasOwn(window.localStorage,"__va_attribution")'));
+assert(html.includes("script-src 'unsafe-inline' https://towndollars.com/_vercel/insights/script.js;"));
+assert(html.includes('client.src="/_vercel/insights/script.js"'));
+assert(html.includes('window.va("beforeSend"'));
+assert(html.includes('client.dataset.disableAutoTrack="1"'));
+assert(!/window\.va\("(identify|group|enableCookie)"/.test(html));

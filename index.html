@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src https://towndollars.com/api/acknowledgment https://towndollars.com/api/openings https://towndollars.com/api/board https://towndollars.com/api/feedback; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline' https://towndollars.com/_vercel/insights/script.js; connect-src https://towndollars.com/api/acknowledgment https://towndollars.com/api/openings https://towndollars.com/api/board https://towndollars.com/api/feedback https://towndollars.com/_vercel/insights/view https://towndollars.com/_vercel/insights/event; form-action 'none'; base-uri 'none'">
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="favicon.ico" sizes="16x16 24x24 32x32 48x48 64x64">
 <link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNiAxNiIgd2lkdGg9IjE2IiBoZWlnaHQ9IjE2IiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IlRvd25Eb2xsYXJzIiA+PHRpdGxlPlRvd25Eb2xsYXJzPC90aXRsZT48c3R5bGU+QG1lZGlhKHByZWZlcnMtY29sb3Itc2NoZW1lOmRhcmspey5he2ZpbGw6IzhCRTVCMX0uYntmaWxsOiMxMDJCMjB9fTwvc3R5bGU+PHBhdGggY2xhc3M9ImEiIGZpbGw9IiMwRDVBM0YiIGQ9Ik04IDAgMTYgNVY2SDBWNVpNMiA3SDE0VjE2TDEyIDE0LjUgMTAgMTYgOCAxNC41IDYgMTYgNCAxNC41IDIgMTZaIi8+PHBhdGggY2xhc3M9ImIiIGZpbGw9IiNGRkZERjUiIGQ9Ik00IDlIOVYxMEg0Wk00IDEySDhWMTNINFoiLz48Y2lyY2xlIGN4PSI4IiBjeT0iMy43IiByPSIxLjM1IiBjbGFzcz0iYiIgZmlsbD0iI0Y0Qjg0NiIvPjxwYXRoIGNsYXNzPSJiIiBmaWxsPSIjRjRCODQ2IiBkPSJNMTAgOUgxMlYxMEgxMFpNMTAgMTJIMTJWMTNIMTBaIi8+PC9zdmc+">
@@ -1472,6 +1472,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <div class="baseline"><strong>© 2026 TownDollars</strong><a href="#about">About</a><a href="#municipalities">Partner with TownDollars</a><a href="#feedback">Share feedback</a><a href="#privacy">Privacy</a></div>
   <p>TownDollars is software and an expert network. It is not a law firm or an appraiser and does not give legal or appraisal advice.</p><p>TownDollars is not affiliated with any town or the State of Connecticut. This is not a financial audit.</p>
   <details id="privacy"><summary>How your information is handled</summary><p>Searches, calculations and changes to values run in this tab. TownDollars does not save your search, send your address to a server or sell your information. Links to official sites open their own services. Anyone you share a tax receipt with can see the values it contains.</p>
+  <p>We use Vercel Web Analytics to count visits, referring sites and actions such as selecting a property, viewing the budget, appeal guide or prices, choosing a service, and starting or submitting an opening request. We send only the action name, never the address, search, amounts or form entries. We don’t link analytics to contact records or use analytics cookies.</p>
   <p>Feedback is held privately in Supabase until it is copied to our separate Notion feedback table. We use your email only to respond to your message. Sending feedback does not subscribe you to alerts or marketing.</p><p>A separate Board reminder request stores only your email, consent, request ID and dates until cancellation, 90 days or the end of filing day, whichever comes first. We use it for one deadline email only. <a href="#boardSignup">Manage a reminder</a>.</p><p>Opening notifications are optional. We store your name, email, phone number, package, consent and time privately for 90 days. We use the list only for appointment availability. We don’t sell it. The appeal questionnaire stays in this tab. If you check the separate disclosure box on TownDollars.com, we store an anonymous acknowledgment in private Vercel storage for 730 days, with deletion at the next UTC midnight. The receipt holds only the package and price, disclosure and version, checkbox action, time, random reference and checksum. It does not identify who checked the box. Our hosting provider processes ordinary network information to serve the site. Keep your downloaded copy if you need the reference later.</p></details>
 </div></footer>
 <div id="printReceipt"></div>
@@ -1940,6 +1941,7 @@ function setupSearch(rows, onPick, onEdit) {
     close();
     status.textContent = "West Hartford, CT · PID " + selected[0];
     onPick(selected);
+    recordStep("property_selected");
   }
   function show() {
     close();
@@ -2454,7 +2456,7 @@ openingForm.onsubmit=async event=>{
   try{
     const r=await fetch("/api/openings",{method:"POST",credentials:"omit",mode:"same-origin",redirect:"error",
       referrerPolicy:"strict-origin",headers:{"Content-Type":"application/json"},body,signal:controller.signal});
-    if(r.ok&&(await r.json()).accepted===true)joined.add(plan);
+    if(r.ok&&(await r.json()).accepted===true){joined.add(plan);recordStep("opening_submitted")}
   }catch{}finally{
     clearTimeout(timeout);joining.delete(plan);
     if(selectedPlan&&selectedPlan.dataset.plan===plan){
@@ -2483,7 +2485,10 @@ function selectDisclosure(button){
   displayAcknowledgment();
   focusPanel("scopeTitle");
 }
-for(const plan of plans)plan.onclick=()=>selectDisclosure(plan);
+for(const plan of plans)plan.onclick=()=>{
+  selectDisclosure(plan);
+  recordStep("package_"+plan.dataset.plan);
+};
 byId("closeDisclosure").onclick=()=>{
   const last=selectedPlan;
   selectDisclosure(null);
@@ -2619,6 +2624,73 @@ function compareBills(){
   put("billDiff",d===0?"Your annual total stayed the same.":annualFmt(Math.abs(d)/100)+direction+" per year ("+(Math.abs(d)*100/x).toFixed(1)+"%). That averages "+annualFmt(Math.abs(d)/1200)+direction+" per month.");
 }
 for(const id of ["pastBill","nowBill"])byId(id).oninput=compareBills;
+
+// Web Analytics is optional. Only fixed milestones may leave this page.
+function startMeasurement(){
+  const canonical="https://towndollars.com/";
+  if(location.origin+"/"!==canonical || window.top!==window ||
+    navigator.globalPrivacyControl || navigator.doNotTrack==="1")return;
+  // Vercel sends the referring URL separately from the page URL.
+  if(document.referrer){
+    const from=new URL(document.referrer);
+    if(!/^https?:$/.test(from.protocol) || document.referrer!==from.origin+"/")return;
+  }
+  // Do not load the client if there is existing user or group attribution.
+  if(Object.hasOwn(window.localStorage,"__va_attribution"))return;
+  const allowed=new Set(["property_selected","budget_viewed","guide_viewed","pricing_viewed",
+    "package_evaluation","package_proposal","package_consult","opening_started","opening_submitted"]);
+  const counted=new Set();
+  window.vaq=[];
+  window.va=(...args)=>window.vaq.push(args);
+  window.va("beforeSend",event=>{
+    if(event.type==="pageview")return {type:"pageview",url:canonical};
+    const name=event.payload?.name;
+    if(event.type==="event" && allowed.has(name))return {type:"event",url:canonical,payload:{name}};
+    return null;
+  });
+  const client=document.createElement("script");
+  client.src="/_vercel/insights/script.js";
+  client.referrerPolicy="no-referrer";
+  client.dataset.disableAutoTrack="1";
+  window.va("pageview",{});
+  document.head.appendChild(client);
+  recordStep=name=>{
+    if(!allowed.has(name)||counted.has(name))return;
+    counted.add(name);
+    try{window.va("event",{name})}catch{/* The receipt works without analytics. */}
+  };
+  openingForm.addEventListener("input",event=>{
+    if(event.isTrusted && selectedPlan && !byId("availabilityStep").hidden)recordStep("opening_started");
+  });
+  if(!("IntersectionObserver" in window))return;
+  // Require at least half a heading or price on a visible tab for a full second.
+  const targets=new Map([[byId("budgetTitle"),"budget_viewed"],[byId("deadlineTitle"),"guide_viewed"]]);
+  for(const price of document.querySelectorAll("#services .plan-price, #services .package-jumps b"))
+    targets.set(price,"pricing_viewed");
+  const timers=new Map();
+  const observer=new IntersectionObserver(entries=>{
+    for(const entry of entries){
+      const el=entry.target,name=targets.get(el);
+      clearTimeout(timers.get(el));
+      if(document.hidden || entry.intersectionRatio<0.5 || !entry.isIntersecting || counted.has(name))continue;
+      timers.set(el,setTimeout(()=>{
+        if(document.hidden || !el.getClientRects().length)return;
+        recordStep(name);
+        observer.unobserve(el);
+      },1000));
+    }
+  },{threshold:0.5});
+  function watch(){
+    observer.disconnect();
+    timers.forEach(timer=>clearTimeout(timer));
+    timers.clear();
+    if(!document.hidden)for(const [el,name] of targets)if(!counted.has(name))observer.observe(el);
+  }
+  document.addEventListener("visibilitychange",watch);
+  watch();
+}
+let recordStep=()=>{};
+try{startMeasurement()}catch{/* Privacy settings or browser restrictions can block measurement. */}
 
 
 
