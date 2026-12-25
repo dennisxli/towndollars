@@ -80,6 +80,10 @@ for (const price of ['$49.99','$99.99','$299']) {
 }
 assert(html.includes('30-minute consultation'));
 assert(html.includes('href="#services" class="help"'));
+assert(html.includes('id="receiptOffer" hidden') && html.includes('href="#evaluationPackage">See the planned $49.99 evaluation'));
+assert(html.includes('id="evaluationSample"') && html.includes('href="#evaluationSample">Read a fictional sample evaluation'));
+assert(html.includes('class="primary" id="viewOnly">Continue to notification form without saving'));
+assert.equal((html.match(/>Request opening notification<span/g)||[]).length,3);
 assert.equal(html.match(/<a [^>]*href="#services"/g).length,1);
 assert(html.includes('id="restore"') && html.includes('id="editReceipt"'));
 console.log('PASS · report digest, full coverage, editable receipt, appeal links and price cards');
