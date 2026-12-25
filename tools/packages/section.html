@@ -4,7 +4,7 @@
   <p class="lede">You can file directly with West Hartford for free. The packages below are for homeowners who want help reviewing evidence or preparing a draft.</p>
   <div class="freeRoute"><a class="primary" id="officialRoute" href="https://www.westhartfordct.gov/government-services/boards-commisions/board-of-assessment-appeals">Town filing dates and forms <svg aria-hidden="true"><use href="#out"/></svg></a><a href="#deadlines">Free appeal guide</a></div>
   <p class="sr-only">Package availability</p>
-  <p class="plan-availability"><strong id="availabilitySummary">Reservations are closed.</strong> <span id="availabilityIntro">Choose a package to get an email when a spot opens. Joining is free.</span></p>
+  <p class="plan-availability"><strong id="availabilitySummary">Reservations are closed.</strong> <span id="availabilityIntro">Choose a package to request one email if an opening becomes available within 90 days. No payment or purchase commitment.</span></p>
   <!-- package-jumps -->
   <div class="plan-options">
     <article id="evaluationPackage" tabindex="-1" aria-labelledby="evaluationName">
@@ -17,7 +17,7 @@
       <ul>
         <li>You complete a short questionnaire about what looks wrong.</li>
         <li>Our team compares your property card, valuation notice and relevant nearby sales.</li>
-        <li>You get a written review of what supports a change, what’s missing and what to ask the assessor.</li>
+        <li>You get a written review of what supports a change, what’s missing and what to ask the assessor. <a href="#evaluationSample">Read a fictional sample evaluation.</a></li>
       </ul>
       <details>
         <summary>Try the questionnaire</summary>
@@ -40,12 +40,12 @@
           <label><input type="checkbox" autocomplete="off">Repair estimates</label>
         </fieldset>
       </details>
-      <button type="button" data-plan="evaluation" aria-expanded="false" aria-controls="disclosurePanel">Check availability<span class="sr-only"> for the evaluation</span></button>
+      <button type="button" data-plan="evaluation" aria-expanded="false" aria-controls="disclosurePanel">Request opening notification<span class="sr-only"> for the evaluation</span></button>
     </article>
     <article id="proposalPackage" tabindex="-1" aria-labelledby="proposalName">
       <div class="plan-line">
         <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M21 4H6v28h22v-9M11 10h8m-8 5h5m-5 12h12M15 23l1-5L29 5l4 4-13 13zM26 8l4 4"/><path class="light" d="m27 7 2-2 4 4-2 2z"/></svg>
-        <span>Featured · Written appeal</span>
+        <span>Written appeal</span>
       </div>
       <h3 id="proposalName">Simple appeal proposal</h3>
       <strong class="plan-price">$99.99</strong>
@@ -58,7 +58,7 @@
         <summary>What to gather<span class="sr-only"> for the proposal</span></summary>
         <p>Bring the records for the evaluation, plus dated photos, measurements or other documents that support the change.</p>
       </details>
-      <button type="button" data-plan="proposal" aria-expanded="false" aria-controls="disclosurePanel">Check availability<span class="sr-only"> for the simple appeal proposal</span></button>
+      <button type="button" data-plan="proposal" aria-expanded="false" aria-controls="disclosurePanel">Request opening notification<span class="sr-only"> for the simple appeal proposal</span></button>
     </article>
     <article id="consultPackage" tabindex="-1" aria-labelledby="consultName">
       <div class="plan-line">
@@ -76,7 +76,7 @@
         <summary>What to gather<span class="sr-only"> for the review</span></summary>
         <p>Bring your proposal materials, recent nearby sales and the questions you’d like to discuss during the consultation.</p>
       </details>
-      <button type="button" data-plan="consult" aria-expanded="false" aria-controls="disclosurePanel">Check availability<span class="sr-only"> for the in-depth review</span></button>
+      <button type="button" data-plan="consult" aria-expanded="false" aria-controls="disclosurePanel">Request opening notification<span class="sr-only"> for the in-depth review</span></button>
     </article>
   </div>
   <p class="footnote">You decide whether to appeal and file directly with the town. We provide no legal advice, appraisal or representation. We can’t guarantee a lower assessment or tax bill.</p>
@@ -87,13 +87,15 @@
       <p id="scopeTerms">We use available records to help you understand how an assessor may have valued your home and organize facts for your appeal. We don’t speak for the assessor. We provide no legal advice, appraisal or representation.</p>
       <p id="scopeLimits"><strong>No outcome is guaranteed.</strong> Your assessment or tax bill may stay the same or increase. You decide whether to appeal, verify the evidence, check deadlines, sign and file with the town.</p>
       <p id="scopeStatus">Checking the box shows appointment availability. It does not sign you up, reserve a spot, authorize payment or file an appeal.</p>
+      <button type="button" class="primary" id="viewOnly">Continue to notification form without saving</button>
+      <div class="optionalAck">
       <p class="small" id="scopeRecord">Optional · We save the disclosure, package, price, time and a random receipt ID privately for 730 days. We exclude your name, address and questionnaire answers. You can download a copy.</p>
       <p class="small" id="scopeOffline" hidden>Preview only. Checking this box creates a personal copy in this tab. You can download it. TownDollars receives no record.</p>
       <label for="acknowledge"><input type="checkbox" id="acknowledge" autocomplete="off" aria-describedby="scopeRecord"><span id="scopeCheck">I’ve read and understand these limits. Save my acknowledgment and show availability.</span></label>
       <p id="ackStatus" role="status"></p>
       <button type="button" class="primary" id="retryAck" hidden>Retry and continue</button>
-      <button type="button" class="primary" id="resumeTerms" hidden>Continue to availability</button>
-      <button type="button" class="text-btn" id="viewOnly">View availability without saving</button>
+      <button type="button" class="primary" id="resumeTerms" hidden>Continue to notification form</button>
+      </div>
     </div>
     <div id="availabilityStep" hidden>
       <h3 id="availabilityTitle" tabindex="-1" aria-describedby="saveConfirmation availabilityNotice">Appointment availability</h3>
@@ -102,7 +104,7 @@
       <div class="offer-card" id="openingCard">
         <h4>Get the next opening by email</h4>
         <p id="openingPackage"></p>
-        <p class="small">Free to join. No payment required. Joining doesn’t reserve an appointment. We’ll email you once if a spot opens within 90 days.</p>
+        <p class="small">No payment today and no commitment to buy. We’ll send one email if a spot opens within 90 days. This request doesn’t reserve an appointment.</p>
         <form id="openingForm" method="post">
           <label>Full name<input id="leadName" required autocomplete="name" maxlength="100" pattern=".*\S.*"></label>
           <label>Email address<input id="leadEmail" required type="email" autocomplete="email" maxlength="254" pattern=".+@.+[.].+"></label>
@@ -119,7 +121,7 @@
         <p id="savedStatus" role="status"></p>
         <button type="button" id="ackDownload">Download acknowledgment</button>
       </div>
-      <a class="primary" id="freeNext" href="#deadlines">Use the free appeal guide</a>
+      <a class="text-btn" id="freeNext" href="#deadlines">Use the free appeal guide instead</a>
       <button type="button" id="reviewAgain" class="text-btn">Back to disclosure</button>
     </div>
     <button type="button" class="text-btn" id="closeDisclosure">Back to package</button>
