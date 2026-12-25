@@ -29,6 +29,16 @@ The owner approved Vercel Web Analytics on the included plan for the public Town
 - Use only the canonical site URL, safe referring origins where available and fixed event names. Never send property details, entered values, searches, contact details, questionnaire answers, receipt or case IDs, query strings, fragments or advertising click IDs to analytics. No tracking pixels from social networks, custom visitor identifiers, cookies for analytics, session replay or linking visits to contacts. Disclose the measurement in the privacy section.
 - Measure only on the production domain. Keep previews and offline use free of analytics. Verify the outgoing requests and make sure the receipt and forms work if measurement is blocked. Report unattributed traffic separately. A referral from Facebook does not establish which post a person saw.
 
+## Proposed release 1.14 · Conversion clarity · December 25, 2026
+
+Owner approved preparing this conversion test. Release 1.13 remains live until the revised journey is reviewed and production intake is healthy. The goal is to increase voluntary opening notifications, not to test purchases while bookings are closed.
+
+- After a valid proposed assessment is displayed, ask whether the value looks reasonable. Keep the free appeal guide the only primary action on the receipt; provide a quiet link to the planned $49.99 written evaluation. Do not assess appeal merit, imply savings, or use the search or values in analytics or intake.
+- Make the existing fictional sample evaluation directly accessible from the evaluation package. Show the specific written deliverable and the limits of the evidence, without requiring a signup. Keep the free guide and official filing route prominent.
+- Label package actions as opening notifications, not bookings. State there is no payment or purchase commitment. After the scope and limits, make continuing to the notification form without saving an acknowledgment the primary action; saving the anonymous acknowledgment remains separate and optional. Keep the exact consent wording, versions, prices, required fields, retention, privacy controls and server contracts unchanged.
+- Baseline for the first test: 102 pageviews, 86 distinct visitors, 66 property selection events, 51 guide views, 17 pricing views, zero observed package selections or form starts through December 25 at 9 a.m. Eastern. Not a person-level funnel or confirmed Facebook attribution. Review the next 100 visitors' aggregate signals using only existing fixed production events. No tracking additions, advertising spend, price changes, payments, or automatic outreach.
+- Gate production on a successful intake health check and owner review. Run the existing calculation, budget, privacy, disclosure and navigation tests, plus the new contextual receipt, sample and opening-notification paths on phone and desktop. Preview never sends data or analytics.
+
 ## Release history and detailed requirements
 
 A resident should be able to explain a town budget like a receipt. Public PDFs scatter the evidence across fiscal years, funds and versions. A household needs a dollar amount, a reason for the change and a chance to act while the decision is open.
