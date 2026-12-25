@@ -628,6 +628,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   .appealPrompt strong{font-size:1.15rem;margin-bottom:.15rem}
   .appealPrompt span{color:#43574c;font-size:.97rem}
   #ticket .appealPrompt a.primary{display:flex;margin-top:.75rem;color:#fff;background:#0d5a3f;min-height:2.95rem;padding:.7rem .8rem}
+  #ticket .receiptOffer{margin:.8rem 0 0;padding-top:.65rem;border-top:1px solid #c9ddcf;color:#43574c;font-size:.95rem;line-height:1.45}
+  #ticket .receiptOffer a{color:#0d5a3f;text-decoration:underline;font-weight:700;text-underline-offset:.14em}
   #ticket .paper-actions{padding-top:.85rem}
   #ticket #basis{border:0;padding-top:.22rem;line-height:1.46}
   #ticket:focus:not(:focus-visible){box-shadow:0 13px 28px -14px rgba(31,55,37,.24),0 2px 6px rgba(31,55,37,.04)}
@@ -776,6 +778,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   #disclosurePanel .save-failed{color:var(--error);font-weight:600}
   #disclosurePanel .text-btn{margin:.45rem .7rem 0 0;text-underline-offset:.2rem;text-decoration:underline;color:var(--green)}
   #disclosurePanel .primary{display:flex;width:100%;margin:.8rem 0 0;color:var(--on-green)}
+  #disclosurePanel .optionalAck{margin:1rem 0 0;padding-top:.75rem;border-top:1px solid var(--line)}
+  #disclosurePanel #freeNext{display:inline-flex;align-items:center;min-height:2.75rem}
   #disclosurePanel .offer-card{margin:.9rem 0;padding:clamp(.75rem,2vw,1.2rem);border-radius:.6rem;background:var(--bg)}
   #disclosurePanel h4{font:700 1.25rem/1.35 "Public Sans",sans-serif;margin:0}
   #disclosurePanel dl{margin:.45rem 0 .85rem}
@@ -1105,8 +1109,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <div id="cases" aria-live="polite"></div></details></div>
 <div class="lines" id="singleValues"><div><span>Market value</span><b id="rMarket"></b></div><div><span>Calculated assessment (70%)</span><b id="rAssessed"></b></div></div>
           <div class="appealPrompt">
-            <div><strong>Does the value look off?</strong><span>We’ll help you check the facts.</span></div>
-            <a href="#deadlines" class="primary" id="receiptAppeal">Check my next steps <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <div><strong id="receiptAppealHeading">Does the value look off?</strong><span>Check the town’s records and learn what evidence to gather.</span></div>
+            <a href="#deadlines" class="primary" id="receiptAppeal">Use the free appeal guide <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+            <p class="receiptOffer" id="receiptOffer" hidden>Prefer a written review? <a href="#evaluationPackage">See the planned $49.99 evaluation</a>. No payment to request an opening.</p>
           </div>
           <p id="basis" class="small"></p>
           <a href="#budget" id="budgetJump">See where your tax dollars go</a>
@@ -1186,13 +1191,13 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 <p><strong>Automated packet</strong><br>A self-service tool can organize your answers. Check how it chose comparable homes and what it may have missed.</p>
 <p><strong>TownDollars · Planned human review</strong><br>A reviewer would explain which evidence supports your request, what weakens it and what is still missing. You retain control of filing.</p></div>
 <div class="sampleBox"><p class="eyebrow">Illustrative · Fictional home</p>
-<h3>Preview a written evaluation</h3>
+<h3>What the written evaluation looks like</h3>
 <p><strong>Finding</strong> · The card lists a two-car garage. The homeowner reports that one bay was converted to storage.</p>
-<details><summary>Read the sample review</summary>
+<details id="evaluationSample"><summary>Read the fictional sample evaluation</summary>
 <p><strong>Check the record.</strong> Compare the town sketch with dated photographs, measurements and any permit records. Confirm when the change occurred.</p>
 <p><strong>Weigh the sales.</strong> A similar colonial with one usable bay is worth investigating. A larger renovated home nearby has an extra bath and more parking, so it is a weaker comparison.</p>
 <p><strong>What’s missing?</strong> The photos show current use, but cannot establish the layout on the valuation date. Ask the assessor how the garage was classified before requesting a change. The evidence does not yet support a specific dollar adjustment.</p>
-<p class="small">Illustration only. No appraisal, legal advice or guaranteed result.</p></details>
+<p class="small">Illustration only. No appraisal, legal advice or guaranteed result.</p><a href="#evaluationPackage">Return to the evaluation package</a></details>
 <details><summary>How we check the numbers</summary><p>Our <a href="https://www.westhartfordct.gov/town-departments/assessment/revaluation">November 10, 2026 town records</a> are a snapshot. Use your latest notice to amend them. We calculate 70% of market value, then multiply by the mill rate divided by 1,000. The adopted budget and its source pages appear in <a href="#budget">Your tax dollars</a>.</p><a href="#about">Why I built TownDollars</a></details>
 </div></section>
     <!-- packages:start -->
@@ -1202,7 +1207,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
   <p class="lede">You can file directly with West Hartford for free. The packages below are for homeowners who want help reviewing evidence or preparing a draft.</p>
   <div class="freeRoute"><a class="primary" id="officialRoute" href="https://www.westhartfordct.gov/government-services/boards-commisions/board-of-assessment-appeals">Town filing dates and forms <svg aria-hidden="true"><use href="#out"/></svg></a><a href="#deadlines">Free appeal guide</a></div>
   <p class="sr-only">Package availability</p>
-  <p class="plan-availability"><strong id="availabilitySummary">Reservations are closed.</strong> <span id="availabilityIntro">Choose a package to get an email when a spot opens. Joining is free.</span></p>
+  <p class="plan-availability"><strong id="availabilitySummary">Reservations are closed.</strong> <span id="availabilityIntro">Choose a package to request one email if an opening becomes available within 90 days. No payment or purchase commitment.</span></p>
   <div class="package-jumps" role="group" aria-label="Jump to a package"><a href="#evaluationPackage"><span>Evaluation</span><b>$49.99</b></a><a href="#proposalPackage"><span>Simple appeal proposal</span><b>$99.99</b></a><a href="#consultPackage"><span>In-depth review</span><b>$299</b></a></div>
   <div class="plan-options">
     <article id="evaluationPackage" tabindex="-1" aria-labelledby="evaluationName">
@@ -1215,7 +1220,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <ul>
         <li>You complete a short questionnaire about what looks wrong.</li>
         <li>Our team compares your property card, valuation notice and relevant nearby sales.</li>
-        <li>You get a written review of what supports a change, what’s missing and what to ask the assessor.</li>
+        <li>You get a written review of what supports a change, what’s missing and what to ask the assessor. <a href="#evaluationSample">Read a fictional sample evaluation.</a></li>
       </ul>
       <details>
         <summary>Try the questionnaire</summary>
@@ -1238,12 +1243,12 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
           <label><input type="checkbox" autocomplete="off">Repair estimates</label>
         </fieldset>
       </details>
-      <button type="button" data-plan="evaluation" aria-expanded="false" aria-controls="disclosurePanel">Check availability<span class="sr-only"> for the evaluation</span></button>
+      <button type="button" data-plan="evaluation" aria-expanded="false" aria-controls="disclosurePanel">Request opening notification<span class="sr-only"> for the evaluation</span></button>
     </article>
     <article id="proposalPackage" tabindex="-1" aria-labelledby="proposalName">
       <div class="plan-line">
         <svg viewBox="0 0 36 36" aria-hidden="true"><path d="M21 4H6v28h22v-9M11 10h8m-8 5h5m-5 12h12M15 23l1-5L29 5l4 4-13 13zM26 8l4 4"/><path class="light" d="m27 7 2-2 4 4-2 2z"/></svg>
-        <span>Featured · Written appeal</span>
+        <span>Written appeal</span>
       </div>
       <h3 id="proposalName">Simple appeal proposal</h3>
       <strong class="plan-price">$99.99</strong>
@@ -1256,7 +1261,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <summary>What to gather<span class="sr-only"> for the proposal</span></summary>
         <p>Bring the records for the evaluation, plus dated photos, measurements or other documents that support the change.</p>
       </details>
-      <button type="button" data-plan="proposal" aria-expanded="false" aria-controls="disclosurePanel">Check availability<span class="sr-only"> for the simple appeal proposal</span></button>
+      <button type="button" data-plan="proposal" aria-expanded="false" aria-controls="disclosurePanel">Request opening notification<span class="sr-only"> for the simple appeal proposal</span></button>
     </article>
     <article id="consultPackage" tabindex="-1" aria-labelledby="consultName">
       <div class="plan-line">
@@ -1274,7 +1279,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <summary>What to gather<span class="sr-only"> for the review</span></summary>
         <p>Bring your proposal materials, recent nearby sales and the questions you’d like to discuss during the consultation.</p>
       </details>
-      <button type="button" data-plan="consult" aria-expanded="false" aria-controls="disclosurePanel">Check availability<span class="sr-only"> for the in-depth review</span></button>
+      <button type="button" data-plan="consult" aria-expanded="false" aria-controls="disclosurePanel">Request opening notification<span class="sr-only"> for the in-depth review</span></button>
     </article>
   </div>
   <p class="footnote">You decide whether to appeal and file directly with the town. We provide no legal advice, appraisal or representation. We can’t guarantee a lower assessment or tax bill.</p>
@@ -1285,13 +1290,15 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <p id="scopeTerms">We use available records to help you understand how an assessor may have valued your home and organize facts for your appeal. We don’t speak for the assessor. We provide no legal advice, appraisal or representation.</p>
       <p id="scopeLimits"><strong>No outcome is guaranteed.</strong> Your assessment or tax bill may stay the same or increase. You decide whether to appeal, verify the evidence, check deadlines, sign and file with the town.</p>
       <p id="scopeStatus">Checking the box shows appointment availability. It does not sign you up, reserve a spot, authorize payment or file an appeal.</p>
+      <button type="button" class="primary" id="viewOnly">Continue to notification form without saving</button>
+      <div class="optionalAck">
       <p class="small" id="scopeRecord">Optional · We save the disclosure, package, price, time and a random receipt ID privately for 730 days. We exclude your name, address and questionnaire answers. You can download a copy.</p>
       <p class="small" id="scopeOffline" hidden>Preview only. Checking this box creates a personal copy in this tab. You can download it. TownDollars receives no record.</p>
       <label for="acknowledge"><input type="checkbox" id="acknowledge" autocomplete="off" aria-describedby="scopeRecord"><span id="scopeCheck">I’ve read and understand these limits. Save my acknowledgment and show availability.</span></label>
       <p id="ackStatus" role="status"></p>
       <button type="button" class="primary" id="retryAck" hidden>Retry and continue</button>
-      <button type="button" class="primary" id="resumeTerms" hidden>Continue to availability</button>
-      <button type="button" class="text-btn" id="viewOnly">View availability without saving</button>
+      <button type="button" class="primary" id="resumeTerms" hidden>Continue to notification form</button>
+      </div>
     </div>
     <div id="availabilityStep" hidden>
       <h3 id="availabilityTitle" tabindex="-1" aria-describedby="saveConfirmation availabilityNotice">Appointment availability</h3>
@@ -1300,7 +1307,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
       <div class="offer-card" id="openingCard">
         <h4>Get the next opening by email</h4>
         <p id="openingPackage"></p>
-        <p class="small">Free to join. No payment required. Joining doesn’t reserve an appointment. We’ll email you once if a spot opens within 90 days.</p>
+        <p class="small">No payment today and no commitment to buy. We’ll send one email if a spot opens within 90 days. This request doesn’t reserve an appointment.</p>
         <form id="openingForm" method="post">
           <label>Full name<input id="leadName" required autocomplete="name" maxlength="100" pattern=".*\S.*"></label>
           <label>Email address<input id="leadEmail" required type="email" autocomplete="email" maxlength="254" pattern=".+@.+[.].+"></label>
@@ -1317,7 +1324,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
         <p id="savedStatus" role="status"></p>
         <button type="button" id="ackDownload">Download acknowledgment</button>
       </div>
-      <a class="primary" id="freeNext" href="#deadlines">Use the free appeal guide</a>
+      <a class="text-btn" id="freeNext" href="#deadlines">Use the free appeal guide instead</a>
       <button type="button" id="reviewAgain" class="text-btn">Back to disclosure</button>
     </div>
     <button type="button" class="text-btn" id="closeDisclosure">Back to package</button>
@@ -2217,6 +2224,8 @@ function render(force=false){
   lines.push("Prior market value "+money(old)+" · Calculated assessment "+money(assessed));
   show("results",true);show("estimates",!!rate);show("editManual",!selectedRow);show("needRate",!rate);
   show("singleValues",!next);show("compareValues",!!next);
+  put("receiptAppealHeading",next?"Is your proposed assessment reasonable?":"Does the value look off?");
+  show("receiptOffer",!!next);
   const rateBasis=rate ? (rate===CURRENT_RATE?"Adopted rate":"Your rate")+" · "+rate.toFixed(2)+" mills on the prior value." : "";
   put("basis",[basis,rateBasis,headline].filter(Boolean).join(" "));
   if(rate) lines.push(rate===CURRENT_RATE ? "Adopted FY 2026–27 rate · Town budget, PDF page 470." : "Mill rate entered manually.");
@@ -2500,7 +2509,9 @@ function displayAcknowledgment(){
   const busy=saving.has(key),failed=!busy&&!receipt&&pendingIds.has(key);
   checkBox.checked=!!receipt||busy||failed;
   checkBox.disabled=busy||failed||!!(receipt&&keepReceipt);
-  put("viewOnly",failed?"View availability without retrying":"View availability without saving");
+  put("viewOnly",failed?"Continue without retrying":"Continue to notification form without saving");
+  byId("viewOnly").classList.toggle("primary",!failed);
+  byId("viewOnly").classList.toggle("text-btn",failed);
   put("saveConfirmation",receipt?(keepReceipt?"Acknowledgment saved. You can download your receipt below.":"Personal copy only. Nothing was sent."):"");
   show("saveConfirmation",!!receipt);
   show("ackDownload",!!receipt);
