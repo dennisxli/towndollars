@@ -33,6 +33,10 @@ The [source artwork](brand/) includes light and dark versions with outlined lett
 - Separate chart segments visually. Pair colors with text. Target 4.5:1 contrast for ordinary text and 3:1 for large text, focus indicators and control boundaries.
 - Test Tab, Enter, arrow keys, navigation, shortcuts, return, both views, invalid input, reminder, checklist, copy fallback, print and correction sharing. Check the two [reference receipts](README.md#verify-the-receipt), both category totals and the hosted page. Record physical-device, assistive technology and homeowner testing separately from simulations.
 
+## Conversion clarity · Proposed release 1.14
+
+In the valid assessment receipt, retain the free guide as the one primary action and expose a secondary text link to the evaluation when a proposed value exists. In the evaluation card, link directly to the existing fictional sample; the destination opens the sample details and retains the option to return to the package. No personalized claim about merit or savings. Package actions describe the opening notice and disclose that it costs nothing. Use a primary continue-without-saving action after the scope and limits, with the anonymous acknowledgment clearly optional below it. A failed receipt save still offers retry and continue without retrying. On the form, the existing explicit notification submit is primary. The free guide remains a visible text link; the exact scope and consent are unchanged.
+
 ## Package comparison and availability
 
 Keep the package link in the free guide. Align prices on desktop. Provide quick jumps above the phone cards. Explain the questionnaire and human evidence review, the draft and exhibits, and the 30-minute discussion. Keep practice answers in memory only and clear them on a property change.
