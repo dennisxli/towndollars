@@ -119,3 +119,5 @@
   #leadResult:empty{display:none}
   #openingForm button:disabled{opacity:.65}
   #openingForm label.opt span{overflow-wrap:anywhere}
+
+#services #evaluationPackage li a[href="#evaluationSample"]{display:flex;align-items:center;min-height:44px;width:fit-content;max-width:100%}
