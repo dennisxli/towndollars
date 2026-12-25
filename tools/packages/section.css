@@ -87,6 +87,8 @@
   #disclosurePanel .save-failed{color:var(--error);font-weight:600}
   #disclosurePanel .text-btn{margin:.45rem .7rem 0 0;text-underline-offset:.2rem;text-decoration:underline;color:var(--green)}
   #disclosurePanel .primary{display:flex;width:100%;margin:.8rem 0 0;color:var(--on-green)}
+  #disclosurePanel .optionalAck{margin:1rem 0 0;padding-top:.75rem;border-top:1px solid var(--line)}
+  #disclosurePanel #freeNext{display:inline-flex;align-items:center;min-height:2.75rem}
   #disclosurePanel .offer-card{margin:.9rem 0;padding:clamp(.75rem,2vw,1.2rem);border-radius:.6rem;background:var(--bg)}
   #disclosurePanel h4{font:700 1.25rem/1.35 "Public Sans",sans-serif;margin:0}
   #disclosurePanel dl{margin:.45rem 0 .85rem}
